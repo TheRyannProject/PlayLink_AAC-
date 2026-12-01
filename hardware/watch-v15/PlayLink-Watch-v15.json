@@ -1,0 +1,5994 @@
+{
+  "format": "solidcraft/75",
+  "name": "PlayLink-Watch-v15",
+  "units": "mm",
+  "params": [
+    {
+      "name": "BottomOpeningWidth",
+      "expr": "0.800 in",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "BottomOpeningHeight",
+      "expr": "0.400 in",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "StrapTopZ",
+      "expr": "1 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "OpeningCornerRadius",
+      "expr": "0.5 mm",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "RightOpeningWidth",
+      "expr": "1.150 in",
+      "unit": "mm",
+      "model": false
+    },
+    {
+      "name": "RightOpeningHeight",
+      "expr": "0.625 in",
+      "unit": "mm",
+      "model": false
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "name": "Fresh softly rounded shell",
+      "suppressed": false,
+      "body_names": [
+        "Sport shell"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        -25.2,
+        -21.7,
+        -1.4
+      ],
+      "length": "50.4",
+      "width": "43.4",
+      "height": "21.2",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Generous case corner curves",
+      "suppressed": false,
+      "param_names": [
+        "d4"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -25.2,
+            -21.7,
+            -1.4
+          ],
+          "max": [
+            25.2,
+            21.7,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -25.2,
+            -21.7,
+            -1.4
+          ],
+          "max": [
+            25.2,
+            21.7,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -25.2,
+            -21.7,
+            -1.4
+          ],
+          "max": [
+            25.2,
+            21.7,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -25.2,
+            -21.7,
+            -1.4
+          ],
+          "max": [
+            25.2,
+            21.7,
+            19.8
+          ]
+        }
+      ],
+      "edge_names": [
+        "F1:-x|F1:-y",
+        "F1:+y|F1:-x",
+        "F1:+x|F1:-y",
+        "F1:+x|F1:+y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -25.2,
+          -21.7,
+          9.0
+        ],
+        [
+          -25.2,
+          21.7,
+          9.0
+        ],
+        [
+          25.2,
+          -21.7,
+          9.0
+        ],
+        [
+          25.2,
+          21.7,
+          9.0
+        ]
+      ],
+      "radius": "10.5",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 3,
+      "name": "Pillowed upper frame",
+      "suppressed": false,
+      "param_names": [
+        "d5"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -25.2,
+            -21.7,
+            -1.4000000000000006
+          ],
+          "max": [
+            25.2,
+            21.7,
+            19.800000000000008
+          ]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          0.0,
+          21.7,
+          19.8
+        ]
+      ],
+      "radius": "1.8",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 4,
+      "name": "Print friendly lower comfort edge",
+      "suppressed": false,
+      "param_names": [
+        "d6"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -25.2,
+            -21.700000000000003,
+            -1.4000000000000006
+          ],
+          "max": [
+            25.200000000000003,
+            21.7,
+            19.800000000000004
+          ]
+        }
+      ],
+      "edge_names": [
+        "F1:+y|F1:-z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [
+          0.0,
+          21.7,
+          -1.4
+        ]
+      ],
+      "distance": "0.7",
+      "body": "Sport shell"
+    },
+    {
+      "id": 5,
+      "name": "Hardware clearance cavity",
+      "suppressed": false,
+      "body_names": [
+        "Pocket tool"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [
+        -22.5,
+        -19.0,
+        0.0
+      ],
+      "length": "45",
+      "width": "38",
+      "height": "18.2",
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "Cavity rounded corners",
+      "suppressed": false,
+      "param_names": [
+        "d10"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            0.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            18.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            0.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            18.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            0.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            18.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            0.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            18.2
+          ]
+        }
+      ],
+      "edge_names": [
+        "F5:-x|F5:-y",
+        "F5:+y|F5:-x",
+        "F5:+x|F5:-y",
+        "F5:+x|F5:+y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -22.5,
+          -19.0,
+          9.0
+        ],
+        [
+          -22.5,
+          19.0,
+          9.0
+        ],
+        [
+          22.5,
+          -19.0,
+          9.0
+        ],
+        [
+          22.5,
+          19.0,
+          9.0
+        ]
+      ],
+      "radius": "6.4",
+      "body": "Pocket tool",
+      "turn": "auto"
+    },
+    {
+      "id": 7,
+      "name": "Hollow protective shell",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Pocket tool"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 8,
+      "name": "Snap in aperture",
+      "suppressed": false,
+      "body_names": [
+        "Opening tool"
+      ],
+      "param_names": [
+        "d11",
+        "d12",
+        "d13"
+      ],
+      "type": "box",
+      "corner": [
+        -21.5,
+        -18.0,
+        18.2
+      ],
+      "length": "43",
+      "width": "36",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 9,
+      "name": "Soft aperture corners",
+      "suppressed": false,
+      "param_names": [
+        "d14"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -21.5,
+            -18.0,
+            18.2
+          ],
+          "max": [
+            21.5,
+            18.0,
+            23.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -21.5,
+            -18.0,
+            18.2
+          ],
+          "max": [
+            21.5,
+            18.0,
+            23.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -21.5,
+            -18.0,
+            18.2
+          ],
+          "max": [
+            21.5,
+            18.0,
+            23.2
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -21.5,
+            -18.0,
+            18.2
+          ],
+          "max": [
+            21.5,
+            18.0,
+            23.2
+          ]
+        }
+      ],
+      "edge_names": [
+        "F8:-x|F8:-y",
+        "F8:+y|F8:-x",
+        "F8:+x|F8:-y",
+        "F8:+x|F8:+y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -21.5,
+          -18.0,
+          20.0
+        ],
+        [
+          -21.5,
+          18.0,
+          20.0
+        ],
+        [
+          21.5,
+          -18.0,
+          20.0
+        ],
+        [
+          21.5,
+          18.0,
+          20.0
+        ]
+      ],
+      "radius": "5.4",
+      "body": "Opening tool",
+      "turn": "auto"
+    },
+    {
+      "id": 10,
+      "name": "Small retaining ledge",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Opening tool"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 11,
+      "name": "Angled insertion ramp",
+      "suppressed": false,
+      "param_names": [
+        "d15"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -25.200000000000014,
+            -21.700000000000003,
+            -1.400000000000149
+          ],
+          "max": [
+            25.200000000000003,
+            21.7,
+            19.800000000000004
+          ]
+        }
+      ],
+      "edge_names": [
+        "F1:+z|F8:+y"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [
+          0.0,
+          18.0,
+          19.8
+        ]
+      ],
+      "distance": "0.7",
+      "body": "Sport shell"
+    },
+    {
+      "id": 12,
+      "name": "Long sport band silhouette",
+      "suppressed": false,
+      "param_names": [
+        "d16"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-1.4"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [
+              22.5,
+              16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [
+              28.5,
+              16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [
+              39.5,
+              12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [
+              113.2,
+              12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [
+              113.2,
+              -12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [
+              39.5,
+              -12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [
+              28.5,
+              -16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [
+              22.5,
+              -16.0
+            ],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "Long sport band flexible web",
+      "suppressed": false,
+      "body_names": [
+        "Long sport band"
+      ],
+      "param_names": [
+        "d17"
+      ],
+      "type": "extrude",
+      "sketch": 12,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2.4",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 14,
+      "name": "Long sport band rounded tip",
+      "suppressed": false,
+      "param_names": [
+        "d18"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:side:l3|F13:side:l4",
+        "F13:side:l4|F13:side:l5"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          82.5,
+          12.0,
+          0.0
+        ],
+        [
+          82.5,
+          -12.0,
+          0.0
+        ]
+      ],
+      "radius": "6",
+      "body": "Long sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 15,
+      "name": "Long sport band flowing shoulder",
+      "suppressed": false,
+      "param_names": [
+        "d19"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:side:l1|F13:side:l2",
+        "F13:side:l6|F13:side:l7",
+        "F13:side:l2|F13:side:l3",
+        "F13:side:l5|F13:side:l6"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          28.5,
+          16.0,
+          0.0
+        ],
+        [
+          28.5,
+          -16.0,
+          0.0
+        ],
+        [
+          39.5,
+          12.0,
+          0.0
+        ],
+        [
+          39.5,
+          -12.0,
+          0.0
+        ]
+      ],
+      "radius": "5",
+      "body": "Long sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 16,
+      "name": "Long sport band soft upper perimeter",
+      "suppressed": false,
+      "param_names": [
+        "d20"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            22.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            1.0000000000000009
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:side:l5|F13:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          53.5,
+          -12.0,
+          1.0
+        ]
+      ],
+      "radius": "0.8",
+      "body": "Long sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 17,
+      "name": "Long sport band flat print edge",
+      "suppressed": false,
+      "param_names": [
+        "d21"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            22.499999999999996,
+            -16.000000000000007,
+            -1.4
+          ],
+          "max": [
+            82.5,
+            16.0,
+            0.9999999999999998
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:side:l5|F13:start"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [
+          53.5,
+          -12.0,
+          -1.4
+        ]
+      ],
+      "distance": "0.4",
+      "body": "Long sport band"
+    },
+    {
+      "id": 18,
+      "name": "Short sport band silhouette",
+      "suppressed": false,
+      "param_names": [
+        "d22"
+      ],
+      "type": "sketch",
+      "plane": {
+        "type": "offset",
+        "base": {
+          "type": "origin",
+          "name": "XY"
+        },
+        "distance": "-1.4"
+      },
+      "sketch": {
+        "points": [
+          {
+            "id": "origin",
+            "pos": [
+              0.0,
+              0.0
+            ],
+            "fixed": true
+          },
+          {
+            "id": "l1.start",
+            "pos": [
+              -22.5,
+              16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l1.end",
+            "pos": [
+              -28.5,
+              16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l2.end",
+            "pos": [
+              -39.5,
+              12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l3.end",
+            "pos": [
+              -90.5,
+              12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l4.end",
+            "pos": [
+              -90.5,
+              -12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l5.end",
+            "pos": [
+              -39.5,
+              -12.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l6.end",
+            "pos": [
+              -28.5,
+              -16.0
+            ],
+            "fixed": false
+          },
+          {
+            "id": "l7.end",
+            "pos": [
+              -22.5,
+              -16.0
+            ],
+            "fixed": false
+          }
+        ],
+        "curves": [
+          {
+            "id": "l1",
+            "type": "line",
+            "a": 1,
+            "b": 2,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "a": 2,
+            "b": 3,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "a": 3,
+            "b": 4,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l4",
+            "type": "line",
+            "a": 4,
+            "b": 5,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l5",
+            "type": "line",
+            "a": 5,
+            "b": 6,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l6",
+            "type": "line",
+            "a": 6,
+            "b": 7,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l7",
+            "type": "line",
+            "a": 7,
+            "b": 8,
+            "construction": false,
+            "fixed": true
+          },
+          {
+            "id": "l8",
+            "type": "line",
+            "a": 8,
+            "b": 1,
+            "construction": false,
+            "fixed": true
+          }
+        ],
+        "constraints": [],
+        "counters": {
+          "l": 8
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "Short sport band flexible web",
+      "suppressed": false,
+      "body_names": [
+        "Short sport band"
+      ],
+      "param_names": [
+        "d23"
+      ],
+      "type": "extrude",
+      "sketch": 18,
+      "profiles": {
+        "type": "all"
+      },
+      "extent": {
+        "distance": "2.4",
+        "convention": "total_distance",
+        "direction": "positive"
+      },
+      "operation": "new_body"
+    },
+    {
+      "id": 20,
+      "name": "Short sport band rounded tip",
+      "suppressed": false,
+      "param_names": [
+        "d24"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:side:l3|F19:side:l4",
+        "F19:side:l4|F19:side:l5"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -72.5,
+          12.0,
+          0.0
+        ],
+        [
+          -72.5,
+          -12.0,
+          0.0
+        ]
+      ],
+      "radius": "6",
+      "body": "Short sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 21,
+      "name": "Short sport band flowing shoulder",
+      "suppressed": false,
+      "param_names": [
+        "d25"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:side:l1|F19:side:l2",
+        "F19:side:l6|F19:side:l7",
+        "F19:side:l2|F19:side:l3",
+        "F19:side:l5|F19:side:l6"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -28.5,
+          16.0,
+          0.0
+        ],
+        [
+          -28.5,
+          -16.0,
+          0.0
+        ],
+        [
+          -39.5,
+          12.0,
+          0.0
+        ],
+        [
+          -39.5,
+          -12.0,
+          0.0
+        ]
+      ],
+      "radius": "5",
+      "body": "Short sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 22,
+      "name": "Short sport band soft upper perimeter",
+      "suppressed": false,
+      "param_names": [
+        "d26"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.5,
+            16.0,
+            1.0000000000000009
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:side:l5|F19:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -53.5,
+          -12.0,
+          1.0
+        ]
+      ],
+      "radius": "0.8",
+      "body": "Short sport band",
+      "turn": "auto"
+    },
+    {
+      "id": 23,
+      "name": "Short sport band flat print edge",
+      "suppressed": false,
+      "param_names": [
+        "d27"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.5,
+            -16.0,
+            -1.4
+          ],
+          "max": [
+            -22.499999999999996,
+            16.0,
+            0.9999999999999998
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:side:l5|F19:start"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [
+          -53.5,
+          -12.0,
+          -1.4
+        ]
+      ],
+      "distance": "0.4",
+      "body": "Short sport band"
+    },
+    {
+      "id": 24,
+      "name": "Unified sculpted shell and bands",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Long sport band",
+        "Short sport band"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 25,
+      "name": "Horizontal slot 40",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 40"
+      ],
+      "param_names": [
+        "d28",
+        "d29",
+        "d30"
+      ],
+      "type": "box",
+      "corner": [
+        72.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 26,
+      "name": "Slot ends 40",
+      "suppressed": false,
+      "param_names": [
+        "d31"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            41.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            45.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            41.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            45.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            41.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            45.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            41.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            45.300000000000004,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F25:+y|F25:-x",
+        "F25:-y|F25:-x",
+        "F25:+x|F25:+y",
+        "F25:-y|F25:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          41.7,
+          5.0,
+          0.0
+        ],
+        [
+          41.7,
+          -5.0,
+          0.0
+        ],
+        [
+          45.3,
+          5.0,
+          0.0
+        ],
+        [
+          45.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 40",
+      "turn": "auto"
+    },
+    {
+      "id": 27,
+      "name": "Band ventilation and adjustment 40",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 40"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 28,
+      "name": "Horizontal slot 46",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 46"
+      ],
+      "param_names": [
+        "d32",
+        "d33",
+        "d34"
+      ],
+      "type": "box",
+      "corner": [
+        78.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 29,
+      "name": "Slot ends 46",
+      "suppressed": false,
+      "param_names": [
+        "d35"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            47.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            51.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            47.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            51.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            47.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            51.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            47.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            51.300000000000004,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F28:+y|F28:-x",
+        "F28:-y|F28:-x",
+        "F28:+x|F28:+y",
+        "F28:-y|F28:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          47.7,
+          5.0,
+          0.0
+        ],
+        [
+          47.7,
+          -5.0,
+          0.0
+        ],
+        [
+          51.3,
+          5.0,
+          0.0
+        ],
+        [
+          51.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 46",
+      "turn": "auto"
+    },
+    {
+      "id": 30,
+      "name": "Band ventilation and adjustment 46",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 46"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 31,
+      "name": "Horizontal slot 52",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 52"
+      ],
+      "param_names": [
+        "d36",
+        "d37",
+        "d38"
+      ],
+      "type": "box",
+      "corner": [
+        84.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 32,
+      "name": "Slot ends 52",
+      "suppressed": false,
+      "param_names": [
+        "d39"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            53.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            57.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            53.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            57.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            53.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            57.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            53.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            57.300000000000004,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F31:+y|F31:-x",
+        "F31:-y|F31:-x",
+        "F31:+x|F31:+y",
+        "F31:-y|F31:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          53.7,
+          5.0,
+          0.0
+        ],
+        [
+          53.7,
+          -5.0,
+          0.0
+        ],
+        [
+          57.3,
+          5.0,
+          0.0
+        ],
+        [
+          57.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 52",
+      "turn": "auto"
+    },
+    {
+      "id": 33,
+      "name": "Band ventilation and adjustment 52",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 52"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 34,
+      "name": "Horizontal slot 58",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 58"
+      ],
+      "param_names": [
+        "d40",
+        "d41",
+        "d42"
+      ],
+      "type": "box",
+      "corner": [
+        90.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 35,
+      "name": "Slot ends 58",
+      "suppressed": false,
+      "param_names": [
+        "d43"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            59.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            63.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            59.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            63.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            59.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            63.300000000000004,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            59.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            63.300000000000004,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F34:+y|F34:-x",
+        "F34:-y|F34:-x",
+        "F34:+x|F34:+y",
+        "F34:-y|F34:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          59.7,
+          5.0,
+          0.0
+        ],
+        [
+          59.7,
+          -5.0,
+          0.0
+        ],
+        [
+          63.3,
+          5.0,
+          0.0
+        ],
+        [
+          63.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 58",
+      "turn": "auto"
+    },
+    {
+      "id": 36,
+      "name": "Band ventilation and adjustment 58",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 58"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 37,
+      "name": "Horizontal slot 64",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 64"
+      ],
+      "param_names": [
+        "d44",
+        "d45",
+        "d46"
+      ],
+      "type": "box",
+      "corner": [
+        96.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 38,
+      "name": "Slot ends 64",
+      "suppressed": false,
+      "param_names": [
+        "d47"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            65.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            69.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            65.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            69.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            65.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            69.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            65.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            69.3,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F37:+y|F37:-x",
+        "F37:-y|F37:-x",
+        "F37:+x|F37:+y",
+        "F37:-y|F37:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          65.7,
+          5.0,
+          0.0
+        ],
+        [
+          65.7,
+          -5.0,
+          0.0
+        ],
+        [
+          69.3,
+          5.0,
+          0.0
+        ],
+        [
+          69.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 64",
+      "turn": "auto"
+    },
+    {
+      "id": 39,
+      "name": "Band ventilation and adjustment 64",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 64"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 40,
+      "name": "Horizontal slot 70",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool 70"
+      ],
+      "param_names": [
+        "d48",
+        "d49",
+        "d50"
+      ],
+      "type": "box",
+      "corner": [
+        102.4,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 41,
+      "name": "Slot ends 70",
+      "suppressed": false,
+      "param_names": [
+        "d51"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            71.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            75.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            71.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            75.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            71.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            75.3,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            71.7,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            75.3,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F40:+y|F40:-x",
+        "F40:-y|F40:-x",
+        "F40:+x|F40:+y",
+        "F40:-y|F40:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          71.7,
+          5.0,
+          0.0
+        ],
+        [
+          71.7,
+          -5.0,
+          0.0
+        ],
+        [
+          75.3,
+          5.0,
+          0.0
+        ],
+        [
+          75.3,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool 70",
+      "turn": "auto"
+    },
+    {
+      "id": 42,
+      "name": "Band ventilation and adjustment 70",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool 70"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 43,
+      "name": "Horizontal slot -33",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool -33"
+      ],
+      "param_names": [
+        "d52",
+        "d53",
+        "d54"
+      ],
+      "type": "box",
+      "corner": [
+        -49.3,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 44,
+      "name": "Slot ends -33",
+      "suppressed": false,
+      "param_names": [
+        "d55"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -38.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -34.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -38.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -34.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -38.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -34.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -38.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -34.699999999999996,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F43:+y|F43:-x",
+        "F43:-y|F43:-x",
+        "F43:+x|F43:+y",
+        "F43:-y|F43:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -38.3,
+          5.0,
+          0.0
+        ],
+        [
+          -38.3,
+          -5.0,
+          0.0
+        ],
+        [
+          -34.7,
+          5.0,
+          0.0
+        ],
+        [
+          -34.7,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool -33",
+      "turn": "auto"
+    },
+    {
+      "id": 45,
+      "name": "Band ventilation and adjustment -33",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool -33"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 46,
+      "name": "Horizontal slot -40",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool -40"
+      ],
+      "param_names": [
+        "d56",
+        "d57",
+        "d58"
+      ],
+      "type": "box",
+      "corner": [
+        -56.3,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 47,
+      "name": "Slot ends -40",
+      "suppressed": false,
+      "param_names": [
+        "d59"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -45.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -41.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -45.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -41.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -45.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -41.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -45.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -41.699999999999996,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F46:+y|F46:-x",
+        "F46:-y|F46:-x",
+        "F46:+x|F46:+y",
+        "F46:-y|F46:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -45.3,
+          5.0,
+          0.0
+        ],
+        [
+          -45.3,
+          -5.0,
+          0.0
+        ],
+        [
+          -41.7,
+          5.0,
+          0.0
+        ],
+        [
+          -41.7,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool -40",
+      "turn": "auto"
+    },
+    {
+      "id": 48,
+      "name": "Band ventilation and adjustment -40",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool -40"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 49,
+      "name": "Horizontal slot -47",
+      "suppressed": false,
+      "body_names": [
+        "Slot tool -47"
+      ],
+      "param_names": [
+        "d60",
+        "d61",
+        "d62"
+      ],
+      "type": "box",
+      "corner": [
+        -70.3,
+        -5.0,
+        -2.0
+      ],
+      "length": "3.6",
+      "width": "10",
+      "height": "5",
+      "operation": "new_body"
+    },
+    {
+      "id": 50,
+      "name": "Slot ends -47",
+      "suppressed": false,
+      "param_names": [
+        "d63"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -52.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -48.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -52.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -48.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -52.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -48.699999999999996,
+            5.0,
+            3.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "min": [
+            -52.3,
+            -5.0,
+            -2.0
+          ],
+          "max": [
+            -48.699999999999996,
+            5.0,
+            3.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F49:+y|F49:-x",
+        "F49:-y|F49:-x",
+        "F49:+x|F49:+y",
+        "F49:-y|F49:+x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -52.3,
+          5.0,
+          0.0
+        ],
+        [
+          -52.3,
+          -5.0,
+          0.0
+        ],
+        [
+          -48.7,
+          5.0,
+          0.0
+        ],
+        [
+          -48.7,
+          -5.0,
+          0.0
+        ]
+      ],
+      "radius": "1.75",
+      "body": "Slot tool -47",
+      "turn": "auto"
+    },
+    {
+      "id": 51,
+      "name": "Band ventilation and adjustment -47",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Slot tool -47"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 52,
+      "name": "Integral clasp stem -56",
+      "suppressed": false,
+      "param_names": [
+        "d64",
+        "d65"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        -77.5,
+        -0.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.6",
+      "height": "2.7",
+      "operation": "join"
+    },
+    {
+      "id": 53,
+      "name": "Integral clasp head -56",
+      "suppressed": false,
+      "param_names": [
+        "d66",
+        "d67"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        -77.5,
+        -0.0,
+        3.7
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "2.6",
+      "height": "1.6",
+      "operation": "join"
+    },
+    {
+      "id": 54,
+      "name": "Smooth clasp cap -56",
+      "suppressed": false,
+      "param_names": [
+        "d68"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        }
+      ],
+      "edge_names": [
+        "F53:side|F53:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -59.5,
+          -2.6,
+          5.3
+        ]
+      ],
+      "radius": "0.8",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 55,
+      "name": "Clasp root strength -56",
+      "suppressed": false,
+      "param_names": [
+        "d69"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:top|F52:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -59.5,
+          -1.6,
+          1.0
+        ]
+      ],
+      "radius": "0.4",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 56,
+      "name": "Integral clasp stem -62",
+      "suppressed": false,
+      "param_names": [
+        "d70",
+        "d71"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        -83.5,
+        -0.0,
+        1.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.6",
+      "height": "2.7",
+      "operation": "join"
+    },
+    {
+      "id": 57,
+      "name": "Integral clasp head -62",
+      "suppressed": false,
+      "param_names": [
+        "d72",
+        "d73"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "cylinder",
+      "base": [
+        -83.5,
+        -0.0,
+        3.7
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "2.6",
+      "height": "1.6",
+      "operation": "join"
+    },
+    {
+      "id": 58,
+      "name": "Smooth clasp cap -62",
+      "suppressed": false,
+      "param_names": [
+        "d74"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        }
+      ],
+      "edge_names": [
+        "F57:side|F57:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -65.5,
+          -2.6,
+          5.3
+        ]
+      ],
+      "radius": "0.8",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 59,
+      "name": "Clasp root strength -62",
+      "suppressed": false,
+      "param_names": [
+        "d75"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        }
+      ],
+      "edge_names": [
+        "F19:top|F56:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -65.5,
+          -1.6,
+          1.0
+        ]
+      ],
+      "radius": "0.4",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 60,
+      "name": "Smooth case to band transitions",
+      "suppressed": false,
+      "param_names": [
+        "d76"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "min": [
+            -72.50000000000001,
+            -25.200000000000003,
+            -1.400000000000496
+          ],
+          "max": [
+            82.5,
+            25.200000000000014,
+            19.800000000000107
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:top|F1:+x",
+        "F19:top|F1:-x"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          25.2,
+          -0.0,
+          1.0
+        ],
+        [
+          -25.2,
+          -0.0,
+          1.0
+        ]
+      ],
+      "radius": "2",
+      "body": "Sport shell",
+      "turn": "auto",
+      "tangent_chain": false
+    },
+    {
+      "id": 140,
+      "name": "Integrated corner 1 1 pad",
+      "suppressed": false,
+      "body_names": [
+        "Integrated corner 1 1"
+      ],
+      "param_names": [
+        "d77",
+        "d78"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "12",
+      "height": "5.8",
+      "operation": "new_body"
+    },
+    {
+      "id": 141,
+      "name": "Integrated corner 1 1 clearance",
+      "suppressed": false,
+      "param_names": [
+        "d79",
+        "d80"
+      ],
+      "participants": [
+        "Integrated corner 1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        11.2,
+        13.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "8.6",
+      "height": "8",
+      "operation": "cut"
+    },
+    {
+      "id": 142,
+      "name": "Integrated corner 1 1 corner arc",
+      "suppressed": false,
+      "param_names": [
+        "d81",
+        "d82",
+        "d83"
+      ],
+      "participants": [
+        "Integrated corner 1 1"
+      ],
+      "type": "box",
+      "corner": [
+        14.7,
+        11.2,
+        13.0
+      ],
+      "length": "14",
+      "width": "14",
+      "height": "9",
+      "operation": "intersect"
+    },
+    {
+      "id": 143,
+      "name": "Integrated corner 1 1 side end",
+      "suppressed": false,
+      "param_names": [
+        "d84",
+        "d85"
+      ],
+      "participants": [
+        "Integrated corner 1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        25.0,
+        11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 144,
+      "name": "Integrated corner 1 1 front end",
+      "suppressed": false,
+      "param_names": [
+        "d86",
+        "d87"
+      ],
+      "participants": [
+        "Integrated corner 1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        21.5,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 145,
+      "name": "Integrated corner 1 1 pillowed top",
+      "suppressed": false,
+      "param_names": [
+        "d88"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            12.999999999999996,
+            9.499999999999996,
+            14.299999999999997
+          ],
+          "max": [
+            26.699999999999992,
+            23.2,
+            20.10000000000001
+          ]
+        }
+      ],
+      "edge_names": [
+        "F140:side#[F142:-x]|F140:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          23.18528137423857,
+          19.68528137423857,
+          20.1
+        ]
+      ],
+      "radius": "1.5",
+      "body": "Integrated corner 1 1",
+      "turn": "auto"
+    },
+    {
+      "id": 146,
+      "name": "Integrated corner 1 1 soft underside",
+      "suppressed": false,
+      "param_names": [
+        "d89"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            12.999999999999995,
+            9.499999999999998,
+            14.299999999999997
+          ],
+          "max": [
+            26.699999999999996,
+            23.2,
+            20.1
+          ]
+        }
+      ],
+      "edge_names": [
+        "F140:bottom|F140:side#[F142:-x]"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          23.18528137423857,
+          19.68528137423857,
+          14.3
+        ]
+      ],
+      "radius": "1.2",
+      "body": "Integrated corner 1 1",
+      "turn": "auto"
+    },
+    {
+      "id": 147,
+      "name": "Integrated corner -1 1 pad",
+      "suppressed": false,
+      "body_names": [
+        "Integrated corner -1 1"
+      ],
+      "param_names": [
+        "d90",
+        "d91"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "12",
+      "height": "5.8",
+      "operation": "new_body"
+    },
+    {
+      "id": 148,
+      "name": "Integrated corner -1 1 clearance",
+      "suppressed": false,
+      "param_names": [
+        "d92",
+        "d93"
+      ],
+      "participants": [
+        "Integrated corner -1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        11.2,
+        13.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "8.6",
+      "height": "8",
+      "operation": "cut"
+    },
+    {
+      "id": 149,
+      "name": "Integrated corner -1 1 corner arc",
+      "suppressed": false,
+      "param_names": [
+        "d94",
+        "d95",
+        "d96"
+      ],
+      "participants": [
+        "Integrated corner -1 1"
+      ],
+      "type": "box",
+      "corner": [
+        -28.7,
+        11.2,
+        13.0
+      ],
+      "length": "14",
+      "width": "14",
+      "height": "9",
+      "operation": "intersect"
+    },
+    {
+      "id": 150,
+      "name": "Integrated corner -1 1 side end",
+      "suppressed": false,
+      "param_names": [
+        "d97",
+        "d98"
+      ],
+      "participants": [
+        "Integrated corner -1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -25.0,
+        11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 151,
+      "name": "Integrated corner -1 1 front end",
+      "suppressed": false,
+      "param_names": [
+        "d99",
+        "d100"
+      ],
+      "participants": [
+        "Integrated corner -1 1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        21.5,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 152,
+      "name": "Integrated corner -1 1 pillowed top",
+      "suppressed": false,
+      "param_names": [
+        "d101"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -26.7,
+            9.499999999999998,
+            14.299999999999997
+          ],
+          "max": [
+            -13.004997430817186,
+            23.200000000000003,
+            20.10000000000001
+          ]
+        }
+      ],
+      "edge_names": [
+        "F147:side|F147:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -23.18528137423857,
+          19.68528137423857,
+          20.1
+        ]
+      ],
+      "radius": "1.5",
+      "body": "Integrated corner -1 1",
+      "turn": "auto"
+    },
+    {
+      "id": 153,
+      "name": "Integrated corner -1 1 soft underside",
+      "suppressed": false,
+      "param_names": [
+        "d102"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -26.7,
+            9.499999999999998,
+            14.299999999999997
+          ],
+          "max": [
+            -13.003828567655967,
+            23.200000000000003,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F147:bottom|F147:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -23.18528137423857,
+          19.68528137423857,
+          14.3
+        ]
+      ],
+      "radius": "1.2",
+      "body": "Integrated corner -1 1",
+      "turn": "auto"
+    },
+    {
+      "id": 154,
+      "name": "Integrated corner -1 -1 pad",
+      "suppressed": false,
+      "body_names": [
+        "Integrated corner -1 -1"
+      ],
+      "param_names": [
+        "d103",
+        "d104"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        -11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "12",
+      "height": "5.8",
+      "operation": "new_body"
+    },
+    {
+      "id": 155,
+      "name": "Integrated corner -1 -1 clearance",
+      "suppressed": false,
+      "param_names": [
+        "d105",
+        "d106"
+      ],
+      "participants": [
+        "Integrated corner -1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        -11.2,
+        13.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "8.6",
+      "height": "8",
+      "operation": "cut"
+    },
+    {
+      "id": 156,
+      "name": "Integrated corner -1 -1 corner arc",
+      "suppressed": false,
+      "param_names": [
+        "d107",
+        "d108",
+        "d109"
+      ],
+      "participants": [
+        "Integrated corner -1 -1"
+      ],
+      "type": "box",
+      "corner": [
+        -28.7,
+        -25.2,
+        13.0
+      ],
+      "length": "14",
+      "width": "14",
+      "height": "9",
+      "operation": "intersect"
+    },
+    {
+      "id": 157,
+      "name": "Integrated corner -1 -1 side end",
+      "suppressed": false,
+      "param_names": [
+        "d110",
+        "d111"
+      ],
+      "participants": [
+        "Integrated corner -1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -25.0,
+        -11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 158,
+      "name": "Integrated corner -1 -1 front end",
+      "suppressed": false,
+      "param_names": [
+        "d112",
+        "d113"
+      ],
+      "participants": [
+        "Integrated corner -1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        -14.7,
+        -21.5,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 159,
+      "name": "Integrated corner -1 -1 pillowed top",
+      "suppressed": false,
+      "param_names": [
+        "d114"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -26.7,
+            -23.200000000000003,
+            14.299999999999997
+          ],
+          "max": [
+            -13.004997430817188,
+            -9.500016220454214,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F154:side|F154:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -23.18528137423857,
+          -19.68528137423857,
+          20.1
+        ]
+      ],
+      "radius": "1.5",
+      "body": "Integrated corner -1 -1",
+      "turn": "auto"
+    },
+    {
+      "id": 160,
+      "name": "Integrated corner -1 -1 soft underside",
+      "suppressed": false,
+      "param_names": [
+        "d115"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -26.7,
+            -23.20000000000001,
+            14.299999999999997
+          ],
+          "max": [
+            -13.003828567655969,
+            -9.5000017081443,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F154:bottom|F154:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -23.18528137423857,
+          -19.68528137423857,
+          14.3
+        ]
+      ],
+      "radius": "1.2",
+      "body": "Integrated corner -1 -1",
+      "turn": "auto"
+    },
+    {
+      "id": 161,
+      "name": "Integrated corner 1 -1 pad",
+      "suppressed": false,
+      "body_names": [
+        "Integrated corner 1 -1"
+      ],
+      "param_names": [
+        "d116",
+        "d117"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        -11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "12",
+      "height": "5.8",
+      "operation": "new_body"
+    },
+    {
+      "id": 162,
+      "name": "Integrated corner 1 -1 clearance",
+      "suppressed": false,
+      "param_names": [
+        "d118",
+        "d119"
+      ],
+      "participants": [
+        "Integrated corner 1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        -11.2,
+        13.5
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "8.6",
+      "height": "8",
+      "operation": "cut"
+    },
+    {
+      "id": 163,
+      "name": "Integrated corner 1 -1 corner arc",
+      "suppressed": false,
+      "param_names": [
+        "d120",
+        "d121",
+        "d122"
+      ],
+      "participants": [
+        "Integrated corner 1 -1"
+      ],
+      "type": "box",
+      "corner": [
+        14.7,
+        -25.2,
+        13.0
+      ],
+      "length": "14",
+      "width": "14",
+      "height": "9",
+      "operation": "intersect"
+    },
+    {
+      "id": 164,
+      "name": "Integrated corner 1 -1 side end",
+      "suppressed": false,
+      "param_names": [
+        "d123",
+        "d124"
+      ],
+      "participants": [
+        "Integrated corner 1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        25.0,
+        -11.2,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 165,
+      "name": "Integrated corner 1 -1 front end",
+      "suppressed": false,
+      "param_names": [
+        "d125",
+        "d126"
+      ],
+      "participants": [
+        "Integrated corner 1 -1"
+      ],
+      "type": "cylinder",
+      "base": [
+        14.7,
+        -21.5,
+        14.3
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radius": "1.7",
+      "height": "5.8",
+      "operation": "join"
+    },
+    {
+      "id": 166,
+      "name": "Integrated corner 1 -1 pillowed top",
+      "suppressed": false,
+      "param_names": [
+        "d127"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            12.999999999999995,
+            -23.199999999999992,
+            14.299999999999997
+          ],
+          "max": [
+            26.699999999999992,
+            -9.500016220454214,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F161:side|F161:top"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          23.18528137423857,
+          -19.68528137423857,
+          20.1
+        ]
+      ],
+      "radius": "1.5",
+      "body": "Integrated corner 1 -1",
+      "turn": "auto"
+    },
+    {
+      "id": 167,
+      "name": "Integrated corner 1 -1 soft underside",
+      "suppressed": false,
+      "param_names": [
+        "d128"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            12.999999999999995,
+            -23.200000000000006,
+            14.299999999999997
+          ],
+          "max": [
+            26.699999999999996,
+            -9.500001708144298,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F161:bottom|F161:side"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          23.18528137423857,
+          -19.68528137423857,
+          14.3
+        ]
+      ],
+      "radius": "1.2",
+      "body": "Integrated corner 1 -1",
+      "turn": "auto"
+    },
+    {
+      "id": 168,
+      "name": "One piece with rounded corner accents",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Integrated corner 1 1",
+        "Integrated corner -1 1",
+        "Integrated corner -1 -1",
+        "Integrated corner 1 -1"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 169,
+      "name": "Keeper outer bridge",
+      "suppressed": false,
+      "body_names": [
+        "Keeper"
+      ],
+      "param_names": [
+        "d129",
+        "d130",
+        "d131"
+      ],
+      "type": "box",
+      "corner": [
+        -63.5,
+        -14.8,
+        -1.4
+      ],
+      "length": "6",
+      "width": "29.6",
+      "height": "8",
+      "operation": "new_body"
+    },
+    {
+      "id": 170,
+      "name": "Keeper strap passage",
+      "suppressed": false,
+      "param_names": [
+        "d132",
+        "d133",
+        "d134"
+      ],
+      "participants": [
+        "Keeper"
+      ],
+      "type": "box",
+      "corner": [
+        -64.5,
+        -12.8,
+        1.0
+      ],
+      "length": "8",
+      "width": "25.6",
+      "height": "3.6",
+      "operation": "cut"
+    },
+    {
+      "id": 171,
+      "name": "Keeper softened outer roof",
+      "suppressed": false,
+      "param_names": [
+        "d135"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6
+          ]
+        },
+        {
+          "dir": [
+            -1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6
+          ]
+        },
+        {
+          "dir": [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6
+          ]
+        }
+      ],
+      "edge_names": [
+        "F169:+z|F169:-x",
+        "F169:+x|F169:+z",
+        "F169:+z|F169:+y",
+        "F169:-y|F169:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -41.5,
+          -0.0,
+          6.6
+        ],
+        [
+          -35.5,
+          -0.0,
+          6.6
+        ],
+        [
+          -38.5,
+          14.8,
+          6.6
+        ],
+        [
+          -38.5,
+          -14.8,
+          6.6
+        ]
+      ],
+      "radius": "0.7",
+      "body": "Keeper",
+      "turn": "auto"
+    },
+    {
+      "id": 172,
+      "name": "Keeper smooth strap entry",
+      "suppressed": false,
+      "param_names": [
+        "d136"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6000000000000005
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "min": [
+            -41.5,
+            -14.8,
+            -1.4
+          ],
+          "max": [
+            -35.5,
+            14.8,
+            6.6000000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F169:-x|F170:+z",
+        "F169:+x|F170:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -41.5,
+          -0.0,
+          4.6
+        ],
+        [
+          -35.5,
+          -0.0,
+          4.6
+        ]
+      ],
+      "radius": "0.5",
+      "body": "Keeper",
+      "turn": "auto"
+    },
+    {
+      "id": 173,
+      "name": "Integral nub-side strap keeper",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Keeper"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 174,
+      "name": "Upper frame reinforcement blank",
+      "suppressed": false,
+      "body_names": [
+        "Frame reinforcement"
+      ],
+      "param_names": [
+        "d137",
+        "d138",
+        "d139"
+      ],
+      "type": "box",
+      "corner": [
+        -27.7,
+        -24.2,
+        8.0
+      ],
+      "length": "55.4",
+      "width": "48.4",
+      "height": "11.8",
+      "operation": "new_body"
+    },
+    {
+      "id": 175,
+      "name": "Reinforcement rounded corners",
+      "suppressed": false,
+      "param_names": [
+        "d140"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -27.7,
+            -24.2,
+            8.0
+          ],
+          "max": [
+            27.7,
+            24.2,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -27.7,
+            -24.2,
+            8.0
+          ],
+          "max": [
+            27.7,
+            24.2,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -27.7,
+            -24.2,
+            8.0
+          ],
+          "max": [
+            27.7,
+            24.2,
+            19.8
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -27.7,
+            -24.2,
+            8.0
+          ],
+          "max": [
+            27.7,
+            24.2,
+            19.8
+          ]
+        }
+      ],
+      "edge_names": [
+        "F174:-x|F174:-y",
+        "F174:+y|F174:-x",
+        "F174:+x|F174:-y",
+        "F174:+x|F174:+y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -27.7,
+          -24.2,
+          13.9
+        ],
+        [
+          -27.7,
+          24.2,
+          13.9
+        ],
+        [
+          27.7,
+          -24.2,
+          13.9
+        ],
+        [
+          27.7,
+          24.2,
+          13.9
+        ]
+      ],
+      "radius": "13",
+      "body": "Frame reinforcement",
+      "turn": "auto"
+    },
+    {
+      "id": 176,
+      "name": "Preserve original cavity clearance",
+      "suppressed": false,
+      "body_names": [
+        "Reinforcement clearance"
+      ],
+      "param_names": [
+        "d141",
+        "d142",
+        "d143"
+      ],
+      "type": "box",
+      "corner": [
+        -22.5,
+        -19.0,
+        7.0
+      ],
+      "length": "45",
+      "width": "38",
+      "height": "14",
+      "operation": "new_body"
+    },
+    {
+      "id": 177,
+      "name": "Match original cavity corners",
+      "suppressed": false,
+      "param_names": [
+        "d144"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            7.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            21.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            7.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            21.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            7.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            21.0
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "min": [
+            -22.5,
+            -19.0,
+            7.0
+          ],
+          "max": [
+            22.5,
+            19.0,
+            21.0
+          ]
+        }
+      ],
+      "edge_names": [
+        "F176:-x|F176:-y",
+        "F176:+y|F176:-x",
+        "F176:+x|F176:-y",
+        "F176:+x|F176:+y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -22.5,
+          -19.0,
+          14.0
+        ],
+        [
+          -22.5,
+          19.0,
+          14.0
+        ],
+        [
+          22.5,
+          -19.0,
+          14.0
+        ],
+        [
+          22.5,
+          19.0,
+          14.0
+        ]
+      ],
+      "radius": "6.4",
+      "body": "Reinforcement clearance",
+      "turn": "auto"
+    },
+    {
+      "id": 178,
+      "name": "Continuous reinforcement ring",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Frame reinforcement",
+      "tools": [
+        "Reinforcement clearance"
+      ],
+      "operation": "cut",
+      "keep_tools": false
+    },
+    {
+      "id": 179,
+      "name": "Soft reinforcement upper rim",
+      "suppressed": false,
+      "param_names": [
+        "d145"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -27.7,
+            -24.2,
+            7.999999999999999
+          ],
+          "max": [
+            27.7,
+            24.2,
+            19.800000000000008
+          ]
+        }
+      ],
+      "edge_names": [
+        "F174:+y|F174:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          0.0,
+          24.2,
+          19.8
+        ]
+      ],
+      "radius": "1",
+      "body": "Frame reinforcement",
+      "turn": "auto"
+    },
+    {
+      "id": 180,
+      "name": "Taper reinforcement into existing walls",
+      "suppressed": false,
+      "param_names": [
+        "d146"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -27.700000000000003,
+            -24.2,
+            7.999999999999999
+          ],
+          "max": [
+            27.700000000000003,
+            24.2,
+            19.800000000000004
+          ]
+        }
+      ],
+      "edge_names": [
+        "F174:+y|F174:-z"
+      ],
+      "type": "chamfer",
+      "edges": [
+        [
+          0.0,
+          24.2,
+          8.0
+        ]
+      ],
+      "distance": "2.5",
+      "body": "Frame reinforcement"
+    },
+    {
+      "id": 181,
+      "name": "Reinforced continuous upper frame",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Sport shell",
+      "tools": [
+        "Frame reinforcement"
+      ],
+      "operation": "join",
+      "keep_tools": false
+    },
+    {
+      "id": 182,
+      "name": "Bottom wall opening above strap",
+      "suppressed": false,
+      "param_names": [
+        "d147",
+        "d148",
+        "d149"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "box",
+      "corner": [
+        22.0,
+        "-BottomOpeningWidth/2",
+        "StrapTopZ"
+      ],
+      "length": "9",
+      "width": "BottomOpeningWidth",
+      "height": "BottomOpeningHeight",
+      "operation": "cut"
+    },
+    {
+      "id": 183,
+      "name": "Small radii in opening corners",
+      "suppressed": false,
+      "param_names": [
+        "d150"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.2,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.2,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.2,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.2,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F13:top|F182:+y",
+        "F13:top|F182:-y",
+        "F182:+y|F182:+z",
+        "F182:+z|F182:-y"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          24.0,
+          10.16,
+          1.0
+        ],
+        [
+          24.0,
+          -10.16,
+          1.0
+        ],
+        [
+          24.0,
+          10.16,
+          11.16
+        ],
+        [
+          24.0,
+          -10.16,
+          11.16
+        ]
+      ],
+      "radius": "OpeningCornerRadius",
+      "body": "Sport shell",
+      "turn": "auto"
+    },
+    {
+      "id": 184,
+      "name": "Centered right wall opening",
+      "suppressed": false,
+      "param_names": [
+        "d151",
+        "d152",
+        "d153"
+      ],
+      "participants": [
+        "Sport shell"
+      ],
+      "type": "box",
+      "corner": [
+        "-RightOpeningWidth/2",
+        18.0,
+        "StrapTopZ"
+      ],
+      "length": "RightOpeningWidth",
+      "width": "8",
+      "height": "RightOpeningHeight",
+      "operation": "cut"
+    },
+    {
+      "id": 185,
+      "name": "Right opening corner radii",
+      "suppressed": false,
+      "param_names": [
+        "d154"
+      ],
+      "edge_refs": [
+        {
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.200000000000003,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.200000000000003,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.200000000000003,
+            20.100000000000005
+          ]
+        },
+        {
+          "dir": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "min": [
+            -90.5,
+            -24.200000000000024,
+            -1.400000000000149
+          ],
+          "max": [
+            113.2,
+            24.200000000000003,
+            20.100000000000005
+          ]
+        }
+      ],
+      "edge_names": [
+        "F184:-x|F184:-z",
+        "F184:+x|F184:-z",
+        "F184:+z|F184:-x",
+        "F184:+x|F184:+z"
+      ],
+      "type": "fillet",
+      "edges": [
+        [
+          -14.605,
+          20.0,
+          1.0
+        ],
+        [
+          14.605,
+          20.0,
+          1.0
+        ],
+        [
+          -14.605,
+          20.0,
+          16.875
+        ],
+        [
+          14.605,
+          20.0,
+          16.875
+        ]
+      ],
+      "radius": "OpeningCornerRadius",
+      "body": "Sport shell",
+      "turn": "auto"
+    }
+  ],
+  "next_id": 186,
+  "components": [
+    {
+      "id": 61,
+      "identification_color_index": 0,
+      "name": "Original hardware reference",
+      "parent": 0
+    }
+  ],
+  "next_component_color_index": 1,
+  "occurrences": [
+    {
+      "id": 62,
+      "component": 61,
+      "parent": 0,
+      "name": "Original hardware reference:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": true
+    }
+  ],
+  "appearances": {
+    "bodies": {
+      "Sport shell": {
+        "name": "Custom",
+        "color": [
+          15,
+          111,
+          245
+        ],
+        "opacity": 1.0,
+        "pbr": {
+          "metallic": 0.0,
+          "roughness": 0.65,
+          "dielectric_ior": 1.5
+        }
+      }
+    },
+    "faces": [
+      {
+        "body": "Sport shell",
+        "point": [
+          -23.53286331099196,
+          17.142114143405998,
+          14.300000000000002
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F147:bottom"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.361232022133462,
+          22.334360117788176,
+          14.971769247318472
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F153:blend(F147:bottom|F151:side#[F148:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.048729498159021,
+          21.90411103641183,
+          17.035169639947394
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F151:side#[F148:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.184335137183542,
+          22.208657179619617,
+          18.882534086023472
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F152:blend(F147:top|F151:side#[F148:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -21.51044646149571,
+          18.324805919185415,
+          20.080057604542677
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F152:blend(F147:top|F148:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.69300674691082,
+          11.119365596362245,
+          18.72327449635071
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F152:blend(F147:top|F150:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.674207744388337,
+          10.904994188819787,
+          15.741800069435683
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F150:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -21.92391611170447,
+          20.782016281089092,
+          16.303539549723126
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F147:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -22.845136871077358,
+          19.549712856911075,
+          19.545462795315515
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F152:blend(F147:side|F147:top)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -20.48765801392484,
+          19.719552110919697,
+          20.099999999999998
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F147:top"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.89684494883607,
+          22.829217476744105,
+          19.24755821212736
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F152:blend(F147:top|F151:side#[F147:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.751042521366562,
+          22.910489171793127,
+          18.40766211579924
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F151:side#[F147:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -14.051317242283018,
+          22.93957926269533,
+          14.974831260307454
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F153:blend(F147:bottom|F151:side#[F147:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -21.216836823881863,
+          20.953783628479467,
+          14.742303393297128
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F153:blend(F147:bottom|F147:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.66297458376315,
+          10.868401754152998,
+          15.398654422187098
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F153:blend(F147:bottom|F150:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.619365596362252,
+          23.19300674691083,
+          18.723274496350708
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:top|F144:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.404994188819785,
+          23.174207744388344,
+          15.741800069435689
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F144:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.368401754152988,
+          23.162974583763162,
+          15.3986544221871
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F146:blend(F140:bottom|F144:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          19.592293936004243,
+          20.624398245761075,
+          14.300000000000002
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F140:bottom"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.662974583763134,
+          10.868401754152918,
+          15.398654422187096
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F146:blend(F140:bottom|F143:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.674294705853974,
+          10.905488136148412,
+          15.74180370723949
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F143:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.69300674691083,
+          11.119365596362254,
+          18.72327449635071
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:top|F143:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          24.00363965362926,
+          14.386682634133695,
+          20.076272978940004
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:top|F141:side#[F142:-y])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.358417256556145,
+          11.346956353841135,
+          19.551799781112564
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:side#[F142:-y]|F140:top)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          25.806697493052198,
+          15.743266533874928,
+          16.48229106830664
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F140:side#[F142:-y]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          25.84368949441045,
+          14.851585559837188,
+          14.73763819685822
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F146:blend(F140:bottom|F140:side#[F142:-y])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          22.360487997468116,
+          20.08182999728217,
+          14.740449954659836
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F146:blend(F140:bottom|F140:side#[F142:-x])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          20.993256049429018,
+          21.417383632629488,
+          17.721280752959313
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F140:side#[F142:-x]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          17.56780615765842,
+          22.504347644928615,
+          19.548011162732436
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:side#[F142:-x]|F140:top)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          24.55894763005724,
+          14.124436446940852,
+          20.1
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F140:top"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          19.436850298895212,
+          19.833170448301285,
+          20.07856159481054
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F145:blend(F140:top|F141:side#[F142:-x])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          25.375604602077043,
+          -9.54201291232454,
+          17.04056818715661
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F164:side#[F162:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          25.59700420408012,
+          -9.742298194645176,
+          14.9671694271747
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F167:blend(F161:bottom|F164:side#[F162:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          23.532863310991956,
+          -17.142114143406,
+          14.300000000000002
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F161:bottom"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.368401754152993,
+          -23.162974583763166,
+          15.398654422187102
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F167:blend(F161:bottom|F165:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.405488136148426,
+          -23.17429470585399,
+          15.741803707239475
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F165:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          14.619365596362249,
+          -23.193006746910836,
+          18.72327449635072
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F166:blend(F161:top|F165:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          22.825875352042992,
+          -16.77809915240121,
+          20.080057604542684
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F166:blend(F161:top|F162:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          21.852829169153683,
+          -18.610586234146986,
+          20.1
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F161:top"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.544276728203716,
+          -11.090508333096503,
+          19.257633889816436
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F166:blend(F161:top|F164:side#[F161:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          24.383239908134286,
+          -17.703523992649323,
+          19.545462795315512
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F166:blend(F161:side|F161:top)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          21.923916111704475,
+          -20.782016281089092,
+          16.303539549723126
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F161:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          21.21683682388186,
+          -20.953783628479464,
+          14.742303393297133
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F167:blend(F161:bottom|F161:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.527616575442504,
+          -10.81489335598207,
+          14.96756091512803
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F167:blend(F161:bottom|F164:side#[F161:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          26.51360556630638,
+          -10.426050266718603,
+          18.362032103065168
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F164:side#[F161:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          25.14966714615685,
+          -9.517170829455317,
+          18.777410164055464
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F166:blend(F161:top|F164:side#[F162:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.036737946197709,
+          -21.851510085746323,
+          17.04432231014158
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F158:side#[F154:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.140847749243418,
+          -22.07028299561425,
+          15.193412683757883
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F160:blend(F154:bottom|F158:side#[F154:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -22.127842672356834,
+          -18.825965381422105,
+          14.300000000000002
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F154:bottom"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.094827189465978,
+          -9.902904732649134,
+          15.420763489135789
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F160:blend(F154:bottom|F157:side#[F154:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.328014652620944,
+          -10.138690863874212,
+          18.45053223498191
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F157:side#[F154:side]"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -26.639512932416423,
+          -11.107237548734188,
+          19.01260937064337
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:top|F157:side#[F154:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -24.02512220312041,
+          -10.633959959871902,
+          19.779037274536073
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:top|F157:side#[F155:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -20.278099152401193,
+          -19.32587535204299,
+          20.080057604542677
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:top|F155:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -13.944721697532794,
+          -20.625933406101055,
+          19.756561168816464
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:top|F158:side#[F155:side])"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -23.219552110919693,
+          -16.987658013924836,
+          20.099999999999994
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F154:top"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -21.20352399264933,
+          -20.883239908134293,
+          19.54546279531552
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:side|F154:top)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -22.91145579397152,
+          -19.577198278896596,
+          14.742303393297128
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F160:blend(F154:bottom|F154:side)"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -22.59844594482822,
+          -20.234077244335843,
+          16.303539549723126
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F154:side"
+      },
+      {
+        "body": "Sport shell",
+        "point": [
+          -14.612664745435467,
+          -23.14000188998384,
+          19.011942504446665
+        ],
+        "look": {
+          "name": "Custom",
+          "color": [
+            255,
+            153,
+            18
+          ],
+          "opacity": 1.0
+        },
+        "name": "F159:blend(F154:top|F158:side#[F154:side])"
+      }
+    ]
+  },
+  "visibility": {
+    "hidden_bodies": [
+      "hardware-reference"
+    ],
+    "hidden_occurrences": [],
+    "hidden_origin": [],
+    "hidden_sketches": [],
+    "shown_sketches": []
+  }
+}

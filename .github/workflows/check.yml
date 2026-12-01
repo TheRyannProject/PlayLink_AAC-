@@ -1,0 +1,45 @@
+name: Build and check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repository and core tests
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . /opt/esp/idf/export.sh
+          python scripts/check_repo.py
+          python scripts/test_core.py
+      - name: Build firmware without redistributed recordings
+        shell: bash
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py -C firmware build
+      - name: Prepare no-audio distribution
+        shell: bash
+        run: |
+          . /opt/esp/idf/export.sh
+          python scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlayLink-0.4.0-no-audio
+          path: dist/PlayLink-0.4.0-no-audio.zip
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Desktop and voice settings tests
+        shell: powershell
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Check-Desktop.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Check-Voice.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
