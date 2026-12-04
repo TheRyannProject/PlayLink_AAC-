@@ -41,3 +41,10 @@ unsigned pl_layout_page_count(const pl_catalog *c,const char *cat,unsigned count
 const pl_phrase *pl_layout_slot(const pl_catalog *c,const char *cat,unsigned page,unsigned slot,unsigned count);
 /* Strict, bounded USB command; count 0 means GET. */
 bool pl_config_command(const char *line,char nonce[17],unsigned *count);
+
+#define PL_BOARD_CAPACITY 0x3f0000
+#define PL_BOARD_FILES 256
+typedef struct { char name[32]; const uint8_t *data; uint32_t size; } pl_board_file;
+typedef struct { pl_catalog catalog; pl_board_file files[PL_BOARD_FILES]; unsigned count,layout,view,revision; char profile[33]; } pl_board;
+bool pl_board_parse(const uint8_t *data,size_t size,pl_board *out);
+const pl_board_file *pl_board_find(const pl_board *board,const char *name);

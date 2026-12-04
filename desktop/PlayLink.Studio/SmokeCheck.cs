@@ -120,7 +120,19 @@ internal static class SmokeCheck
             File.WriteAllBytes(Path.Combine(output,"display-on.json"),PlayLink.Devices.DeviceDisplayConfiguration.Export(true));
             File.WriteAllBytes(Path.Combine(output,"display-off.json"),PlayLink.Devices.DeviceDisplayConfiguration.Export(false));
             window.Go("Device & Sync"); Capture("Device-screen-settings");
-            File.WriteAllText(Path.Combine(output, "result.txt"), "PASS: launched release WPF; created, edited, moved and saved fictional vocabulary; assigned/cropped a library picture; saved/reopened; backup/restored; exported/imported with assets; verified all 411 library entries, search/category filtering and selection with retained filters; rendered all ten navigation sections and AMOLED preview. Verified 1/4/6 layout selection and persistence, larger layout labels; high contrast, larger labels, all four tile presets and transformed pictures, persisted preferences, original asset/profile preservation, reset and narrow editor rendering. Verified independent device high-contrast selection and generated both microSD configurations. No audible speech or physical hardware exercised. Keyboard/display scaling require manual review.");
+            var personal=StarterProfiles.Create("Speech transfer test",true);
+            var home=personal.Profile.Folders.Single();
+            Editor.AddTile(personal.Profile,home,new(){Label="Water",Phrase="Can I have water please?"});
+            Editor.AddTile(personal.Profile,home,new(){Label="Hello",Phrase="Hello, I want to play."});
+            personal.Profile.Tiles[0].ImageAssetId=SymbolLibrary.Add(personal,SymbolLibrary.Catalog().First(x=>x.Label=="Carrot")).Id;
+            var masterBefore=System.Text.Json.JsonSerializer.Serialize(personal.Profile,ProfileJson.Options);
+            var boardBytes=WatchPackage.Build(personal,6,0,(text,voice)=>{
+                var wav=PlayLink.Audio.WaveGenerator.Generate(text,voice,CancellationToken.None);
+                File.WriteAllBytes(Path.Combine(output,text.StartsWith("Can")?"water.wav":"hello.wav"),wav);return wav;
+            });
+            File.WriteAllBytes(Path.Combine(output,"personalized.plboard"),boardBytes);
+            if(masterBefore!=System.Text.Json.JsonSerializer.Serialize(personal.Profile,ProfileJson.Options))throw new InvalidOperationException("Board generation mutated the master profile.");
+            File.WriteAllText(Path.Combine(output, "result.txt"), "PASS: launched release WPF; created, edited, moved and saved fictional vocabulary; assigned/cropped a library picture; saved/reopened; backup/restored; exported/imported with assets; verified all 411 library entries, search/category filtering and selection with retained filters; rendered all ten navigation sections and AMOLED preview. Verified 1/4/6 layout selection and persistence, larger layout labels; high contrast, larger labels, all four tile presets and transformed pictures, persisted preferences, original asset/profile preservation, reset and narrow editor rendering. Verified independent device high-contrast selection and generated both microSD configurations. Generated two actual Windows-voice WAVs and a personalized image/speech package, preserving the master profile. No audible speech or physical hardware exercised. Keyboard/display scaling require manual review.");
             Application.Current.Shutdown(0);
         }
         catch (Exception ex) { File.WriteAllText(Path.Combine(output, "result.txt"), "FAIL: " + ex); Application.Current.Shutdown(1); }

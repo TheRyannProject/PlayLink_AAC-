@@ -1,4 +1,5 @@
 #include "app.h"
+#include "profile_storage.h"
 #include "bsp/esp-bsp.h"
 #include "lvgl.h"
 #include "pictures.h"
@@ -108,7 +109,7 @@ static lv_obj_t *button(int x,int y,int w,int h,const char *text,int action,uint
 }
 static void phrase_picture(lv_obj_t *b,const pl_phrase *p) {
     lv_obj_clean(b);
-    const lv_image_dsc_t *picture=pl_picture(p->icon);
+    const lv_image_dsc_t *picture=profile_active_id()[0]?profile_picture(p->icon):pl_picture(p->icon);
     if(picture) {
         if(device_display_mode!=PL_VIEW_ORIGINAL && picture_slot<6 && picture->header.cf==LV_COLOR_FORMAT_ARGB8888 && picture->data_size<=16384) {
             unsigned slot=picture_slot++;
@@ -263,3 +264,17 @@ bool ui_apply_layout(unsigned count) {
     }
     bsp_display_unlock();return ok;
 }
+
+bool ui_profile_lock(void) {
+    if(!bsp_display_lock(2000))return false;
+    audio_stop();vTaskDelay(pdMS_TO_TICKS(50));
+    for(unsigned i=0;i<100 && audio_busy();i++)vTaskDelay(pdMS_TO_TICKS(10));
+    if(audio_busy()) {bsp_display_unlock();return false;}
+    return true;
+}
+void ui_profile_refresh(void) {
+    lv_async_call_cancel(navigate_after_gesture,(void *)(intptr_t)MORE);
+    lv_async_call_cancel(navigate_after_gesture,(void *)(intptr_t)BACK);
+    navigation_pending=false;lv_indev_wait_release(bsp_display_get_input_dev());wake_home();
+}
+void ui_profile_unlock(void) {bsp_display_unlock();}

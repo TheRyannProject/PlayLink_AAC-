@@ -1,5 +1,7 @@
 @echo off
-if exist "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe" (
+if exist "%~dp0..\dist\PlayLink-Studio-Personalize\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Personalize\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe" (
   start "" "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe"
 ) else if exist "%~dp0..\dist\PlayLink-Studio-FourViews\PlayLink.Studio.exe" (
   start "" "%~dp0..\dist\PlayLink-Studio-FourViews\PlayLink.Studio.exe"

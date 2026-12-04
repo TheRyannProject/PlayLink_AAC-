@@ -200,7 +200,7 @@ public partial class MainWindow : Window
         var target = new ComboBox { ItemsSource = PreviewTarget.All, SelectedItem = VM.Target, FontSize = 12 };
         AutomationProperties.SetName(target,"Preview hardware target");
         target.SelectionChanged += (_,_) => { if (!rendering && target.SelectedItem is PreviewTarget t) { VM.Target=t; VM.Refresh(); } };
-        var center = Stack(Text("Your board",20), LayoutControls(), Preview(), NavigationControls(), Button("Add a tile", VM.AddPhrase));
+        var center = Stack(Text("Your board",20), LayoutControls(), Preview(), NavigationControls(), Button("Add a tile", VM.AddPhrase), Button("Send board to PlayLink",OpenBoardSync));
 
         if (wide) grid.Children.Add(Card(left));
         else center.Children.Add(new Expander { Header="More tools", Content=Stack(left,new Expander { Header="Preview settings",Content=Stack(target,VisionPanel()) }), Margin=new(0,16,0,0) });
@@ -401,7 +401,7 @@ public partial class MainWindow : Window
         void Slider(string title, int initial, int min, int max, Action<int> set) { p.Children.Add(Text(title)); var slider = new Slider { Minimum = min, Maximum = max, Value = initial, TickFrequency = 1, IsSnapToTickEnabled = true, Width = 350, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 15) }; AutomationProperties.SetName(slider, title); slider.ValueChanged += (_, _) => { if (!rendering) { set((int)slider.Value); VM.MarkDirty(); } }; p.Children.Add(slider); }
         Slider("Speaking rate", prefs.Rate, -10, 10, n => prefs.Rate = n); Slider("Preview volume", prefs.Volume, 0, 100, n => prefs.Volume = n);
         p.Children.Add(Button("Stop speech", () => VM.Speech?.Stop()));
-        p.Children.Add(Text("Preview speech is generated when played. Pitch, microphone recording and device audio export are not available. No audio is retained. Choosing a new phrase stops the previous preview."));
+        p.Children.Add(Text("Preview speech is generated when played. Send board to PlayLink creates WAV recordings using this voice and speaking rate. Watch volume is adjusted on the watch. Pitch and microphone recording are not available. Choosing a new phrase stops the previous preview."));
         foreach (var tile in VM.Document.Profile.Tiles.Where(t => t.Kind == TileKind.Phrase))
         {
             var row = Stack(Text(tile.Label, 18)); Field(row, "Spoken phrase", tile.Phrase, s => { tile.Phrase = s; tile.AudioAssetId = null; VM.MarkDirty(); }, 500); row.Children.Add(Button("Preview phrase", () => VM.Speak(tile.Phrase))); p.Children.Add(Card(row));
@@ -419,10 +419,10 @@ public partial class MainWindow : Window
     }
     private UIElement Devices()
     {
-        return Stack(Card(Stack(Text("Set up or update PlayLink",24),
+        return Stack(Button("Send board to PlayLink",OpenBoardSync,VM.Document is not null),Card(Stack(Text("Set up or update PlayLink",24),
             Text("Connect the supported 1.83-inch PlayLink with a USB data cable. The installer checks the board, saves a full backup, installs bundled firmware and verifies startup."),
             Button("Open device setup",OpenFirmwareSetup),
-            Text("New setup includes starter choices and speech. Sending your edited Studio profiles to the device is not available yet.",13))),
+            Text("New setup includes starter choices and speech. Use Send board to PlayLink for your own pictures, words and generated speech.",13))),
             new Expander { Header="PlayLink screen settings (microSD)",Content=Card(DeviceDisplayControls()),Margin=new(0,12,0,16) },
             new Expander { Header="Developer simulation",Content=Card(Stack(Text("Simulation only - no USB access",18),Row(Button("Simulate sync",()=>Simulate(false),VM.Document is not null),Button("Simulate failed transfer",()=>Simulate(true),VM.Document is not null)))) });
     }
@@ -442,6 +442,7 @@ public partial class MainWindow : Window
         var preview=Card(Stack(Text("Preview",20),VM.Document is null?Text("Open a board to preview its pictures."):Preview()));Grid.SetColumn(preview,1);grid.Children.Add(preview);
         return Stack(grid,new Expander {Header="Watch and advanced settings",Content=Stack(Card(DeviceDisplayControls()),Card(PreviewControls()),Button("Open local storage folder",OpenStorage))});
     }
+    private void OpenBoardSync() { if(VM.Document is null)return;VM.Save();new BoardSyncWindow(this,VM.Document,VM.Store.Root,VM.Display.TileCount,(int)VM.Display.EffectiveTiles).ShowDialog(); }
     private void OpenFirmwareSetup() => new FirmwareSetupWindow(this,VM.Store.Root).ShowDialog();
 
     private void OpenGuide()
@@ -459,7 +460,7 @@ public partial class MainWindow : Window
     private void OpenStorage() => Process.Start(new ProcessStartInfo("explorer.exe", VM.Store.Root) { UseShellExecute = true });
 
     private UIElement Help() => Stack(Button("How to use PlayLink (PDF)",OpenGuide),Card(Stack(Text("Built to Empower.", 26), Text("PlayLink helps you personalize a picture-based communication device for someone you care about."), Text("PlayLink is an experimental communication prototype currently under development. It is not a replacement for professional AAC evaluation or an established communication system. Prototype devices should only be used within their approved testing conditions."))),
-        Card(Stack(Text("Your photographs and privacy", 20), Text($"Profiles and original images: {VM.Store.Root}\nBackups: the Backups folder inside local storage.\nGenerated audio: not retained.\nExports: unencrypted ZIP-based .playlink files you choose to save.\nMicrophone recording: unavailable.\nDelete a profile from Profiles, and delete unwanted backups from Backup & Restore. This is ordinary file deletion, not secure erasure."))),
+        Card(Stack(Text("Your photographs and privacy", 20), Text($"Profiles and original images: {VM.Store.Root}\nBackups: the Backups folder inside local storage.\nGenerated audio: stored locally in GeneratedAudio. Prepared watch boards: DeviceBoards.\nExports: unencrypted ZIP-based .playlink files you choose to save.\nMicrophone recording: unavailable.\nDelete a profile from Profiles, and delete unwanted backups from Backup & Restore. This is ordinary file deletion, not secure erasure."))),
         Card(Stack(Text("Before reassigning a physical device", 20), Text("Deleting a computer profile does not wipe a watch. Device wipe and reassignment tools have not been implemented or verified. Follow a separately verified firmware recovery procedure before reassigning a personalized device."))),
         Card(Stack(Text("Hardware verification still required", 20), Text("Battery runtime, charging behavior, enclosure safety, strap retention, audio output and long-duration reliability require physical testing. AMOLED support is unqualified. Desktop preview does not establish child-wearable safety, clinical effectiveness or certification."))),
         Text("The Ryann Project Of Florida Inc. · GPL-3.0 · Studio 0.1.0\nCtrl+S saves the current profile. Tab moves through controls. Folder and phrase labels can differ from spoken text."));

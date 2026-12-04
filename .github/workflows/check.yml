@@ -30,8 +30,8 @@ jobs:
           python scripts/package_release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: PlayLink-0.4.5-no-audio
-          path: dist/PlayLink-0.4.5-no-audio.zip
+          name: PlayLink-0.4.6-no-audio
+          path: dist/PlayLink-0.4.6-no-audio.zip
   desktop:
     runs-on: windows-latest
     steps:

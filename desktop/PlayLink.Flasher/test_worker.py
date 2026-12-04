@@ -44,7 +44,7 @@ class InstallerTests(unittest.TestCase):
         esp.memory[0x10000+48:0x10000+80]=b'0.4.3'+bytes(27)
         device=w.inspect_device(esp,self.manifest,'00:01:02:03:04:05')
         self.assertEqual('0.4.3',device['installedVersion'])
-        self.assertEqual('0.4.5',device['releaseVersion'])
+        self.assertEqual('0.4.6',device['releaseVersion'])
         self.assertTrue(device['updateCompatible'])
     def test_unknown_layout_cannot_update(self):
         with self.assertRaises(ValueError):w.install_plan(self.manifest,dict(updateCompatible=False),'update')
@@ -81,6 +81,7 @@ class InstallerTests(unittest.TestCase):
         def retry():calls.append(True);return recovered
         record={};w.backup(broken,self.folder,record,reconnect=retry)
         self.assertEqual(1,len(calls));self.assertTrue(record['backupVerified'])
+        self.assertTrue(any(e['type']=='log' and 'Backup read at' in e['message'] for e in self.events))
         self.assertEqual(bytes(recovered.memory),(self.folder/'device-backup.bin').read_bytes())
     def test_setup_and_update_order_with_real_bundle(self):
         for mode in ['setup','update']:

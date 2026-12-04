@@ -1,20 +1,21 @@
-# Proposed USB profile protocol — not implemented in firmware
+# Runtime USB board transfer (firmware 0.4.6)
 
-These are design proposals, not commands accepted by firmware 0.4.0. Studio never opens the watch or flashes it.
+The existing PLCFG layout protocol remains supported. Board transfer uses ASCII lines of at most 1199 bytes:
 
-Discovery must verify an explicit PlayLink board ID, protocol version, firmware version, schema range, display capabilities, free storage, active profile ID/revision and audio formats. ESP32-S3 silicon identification alone is insufficient. LCD and AMOLED binaries are not interchangeable.
+- `PLX <16-hex nonce> HELLO`: board ID, protocol 1, capacity, received offset, active profile and SHA-256.
+- `PLX <nonce> BEGIN <length> <sha256>`: erase/reserve the inactive slot.
+- `PLX <nonce> DATA <offset> <hex bytes>`: 1-512 bytes, sequential offsets; matching duplicate chunks acknowledge without writing again.
+- `PLX <nonce> COMMIT`: verify SHA-256 and package, stop audio under the display lock, atomically save the NVS active-slot record, switch board, return Home.
+- `PLX <nonce> ABORT`: discard staging state without touching the active slot.
 
-Each request should carry protocol version, command, transfer UUID, monotonically increasing sequence number, payload length and SHA-256. Acknowledgments echo transfer/sequence, status and recoverable error codes. Transport calls take cancellation and an explicit timeout. Repeated acknowledged chunks must be idempotent; retries cannot activate twice.
+JSON replies echo the nonce and include exact board ID, protocol, ok, capacity, received offset and active hash. No bootloader, firmware erase or partition-table write is performed by board transfer. The worker checks HELLO before mutation, uses bounded timeouts and retries data only; after an uncertain COMMIT it queries the active hash. Re-sending an already-active hash skips upload. A subsequent PLCFG LAYOUT sets the app-selected tile count independently and reports if it was not confirmed. Watch vision and volume preferences are preserved.
 
-1. HELLO / DEVICE_INFO / PROFILE_INFO: verify identity and capabilities.
-2. BEGIN_SYNC: specify package target, profile/revision, total bytes and complete hash; reserve inactive storage.
-3. WRITE_CHUNK: bounded sequence/offset, chunk hash and acknowledgment; resume only the matching transfer.
-4. VERIFY: validate whole package hash, schema, assets, navigation and available audio.
-5. COMMIT: power-loss-safe activation using a tested journal or dual-slot state record; report active revision afterward.
-6. STATUS / ABORT: inspect/cancel staging without affecting active vocabulary.
-7. ROLLBACK: reactivate a retained validated revision.
-8. FACTORY_RESET: separate explicitly confirmed data-wipe operation, with firmware verification before reporting success.
+## Package and storage
 
-Desktop preparation should show the proposed change before transfer and request physical picture/speech checks afterward. Compiler optimizes per-board images and, after voice licensing review, generates compatible speech. Existing LCD playback accepts mono 16-bit PCM WAV at 16 kHz; codec output expands to stereo. That does not prove AMOLED support or establish a portable device package ABI.
+PLBOARD1 packages have a 64-byte little-endian header: magic[8], total length, JSON length, file count, layout, view (reserved), profile revision and 32 ASCII profile-ID bytes. The version-2 firmware catalog follows, padded to four-byte alignment. Each file table entry is name[32] with NUL terminator, length uint32 and offset uint32. Payloads follow sequentially, four-byte aligned. Up to 256 files: canonical 44-byte-header PCM mono 16-bit 16 kHz WAV (15 seconds maximum) or 64x64 straight BGRA pictures. The receiver validates offsets, lengths, duplicates, catalog and referenced assets before activation. The full transfer hash covers metadata, table, padding and every payload.
 
-Current simulation validates a master archive, stages/validates in memory, commits only after checks, preserves active data on injected failure and swaps previous/active on rollback. It is not USB transport, power-loss testing, flash/storage emulation or a firmware compatibility result. Timeouts, acknowledgments and transfer IDs exist in interfaces; wire encoding and chunk retry state machines are future work.
+On the supported 16 MB device, dynamically registered internal-flash data slots occupy 0x810000..0xc00000 and 0xc00000..0xff0000 (0x3f0000 bytes each). Registration rejects overlap with existing partitions. The existing partition table and bundled speech partition are unchanged. Only the inactive slot is erased or written; an NVS blob identifies the validated active slot, length and SHA-256. At startup it is verified and loaded ahead of the legacy SD/default catalog. Corrupt active storage falls back to the legacy catalog. There is no user rollback or secure-wipe tool yet. Old slot contents persist until overwritten by another transfer.
+
+## Validation limits
+
+Host tests exercise the real parser and storage implementation using flash/NVS/hash doubles, including incomplete upload, repeated chunk, bad hash, failed flash writes, failed NVS commit and persisted reload. Real Windows-generated WAVs and a Studio board are parsed by the firmware C code. These are not physical USB, power-loss, battery or hardware-audio tests. Physical acceptance is pending.

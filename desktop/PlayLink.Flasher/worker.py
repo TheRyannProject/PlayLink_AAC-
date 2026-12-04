@@ -150,7 +150,8 @@ def backup(esp, folder, record, reconnect=None):
                 try:
                     data = esp.read_flash(offset, 256 * 1024)
                     break
-                except Exception:
+                except Exception as exc:
+                    emit('log',message=f'Backup read at 0x{offset:06x} failed: {type(exc).__name__}: {exc}')
                     cancel_check()
                     if reconnect is None or attempt == 2: raise
                     status('USB backup read interrupted. Reconnecting to the same device…')
@@ -237,7 +238,8 @@ def cancellation_reader():
 def run():
     global LOG
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['ports','inspect','install','check-bundle','configure-layout'])
+    parser.add_argument('action',choices=['ports','inspect','install','check-bundle','configure-layout','send-board'])
+    parser.add_argument('--package')
     parser.add_argument('--tiles',type=int,choices=[1,4,6])
     parser.add_argument('--port'); parser.add_argument('--bundle'); parser.add_argument('--mode',choices=['update','setup'])
     parser.add_argument('--expected-mac'); parser.add_argument('--confirmed-board'); parser.add_argument('--storage')
@@ -248,6 +250,11 @@ def run():
         if args.action=='ports':
             from serial.tools.list_ports import comports
             emit('ports',items=[dict(port=p.device,label=f'{p.device} — {p.description}') for p in comports() if re.fullmatch(r'COM[1-9][0-9]{0,3}',p.device,re.I)])
+            return 0
+        if args.action=='send-board':
+            from board_transfer import send
+            result=send(args.port,args.package,status,cancel_check)
+            emit('result',**result)
             return 0
         if args.action=='configure-layout':
             from layout_config import configure

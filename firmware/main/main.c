@@ -1,4 +1,5 @@
 #include "app.h"
+#include "profile_storage.h"
 #include "bsp/esp-bsp.h"
 #include "lvgl.h"
 #include "esp_log.h"
@@ -11,7 +12,7 @@ bool device_high_contrast;
 pl_display_mode device_display_mode;
 static char notice[96];
 void app_main(void) {
-    ESP_LOGI("playlink","PlayLink 0.4.5, offline; reset reason %d",esp_reset_reason());
+    ESP_LOGI("playlink","PlayLink 0.4.6, offline; reset reason %d",esp_reset_reason());
     settings_load();
     if (board_start()!=ESP_OK) { ESP_LOGE("playlink","Display bring-up failed; stopped"); return; }
     bsp_display_lock(0);
@@ -50,6 +51,7 @@ void app_main(void) {
     esp_err_t recordings_result=esp_vfs_spiffs_register(&recordings);
     ESP_LOGI("playlink","Bundled demo speech: %s",esp_err_to_name(recordings_result));
     if(recordings_result==ESP_OK && !strcmp(notice,"No SD card; speech unavailable")) snprintf(notice,sizeof(notice),"Demo speech; no SD card");
+    bsp_display_lock(0);profile_storage_start();bsp_display_unlock();
     if(!audio_start()) snprintf(notice,sizeof(notice),"Audio initialization failed");
     if(notice[0]) ESP_LOGW("playlink","%s",notice);
     bsp_display_lock(0); lv_obj_delete(splash); ui_start(notice); bsp_display_unlock();

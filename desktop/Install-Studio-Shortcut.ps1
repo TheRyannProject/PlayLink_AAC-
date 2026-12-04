@@ -9,6 +9,7 @@ if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -Lite
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Clean/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Clean/PlayLink.Studio.exe" }
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-FourViews/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-FourViews/PlayLink.Studio.exe" }
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Layouts/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Layouts/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Personalize/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Personalize/PlayLink.Studio.exe" }
 $application = [IO.Path]::GetFullPath($ApplicationPath)
 if (-not (Test-Path -LiteralPath $application -PathType Leaf)) { throw 'Build/publish Studio before installing its shortcut.' }
 $desktopPath = [Environment]::GetFolderPath('Desktop')

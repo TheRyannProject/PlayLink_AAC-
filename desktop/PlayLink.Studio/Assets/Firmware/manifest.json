@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.5",
+  "version": "0.4.6",
   "boardId": "waveshare-esp32-s3-touch-lcd-1.83",
   "boardName": "Waveshare ESP32-S3-Touch-LCD-1.83",
   "chip": "ESP32-S3",
@@ -26,9 +26,9 @@
       "file": "playlink.bin",
       "offset": 65536,
       "kind": "application",
-      "size": 1511712,
-      "sha256": "fbab8049045186fec4b6f0e4e01e00cd7861b4fa35e7ca46ae61222c8fb820ca",
-      "md5": "8775b157b4590a7b96ef78468bb47893"
+      "size": 1520320,
+      "sha256": "c1f2a75aab4d613be173b11a2cf45635c0caa3f001cb840d670b8ded347f716f",
+      "md5": "e1efb03cfee9e3b9cae88ed5e04718f0"
     },
     {
       "file": "speech.bin",

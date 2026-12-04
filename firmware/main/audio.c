@@ -1,4 +1,5 @@
 #include "app.h"
+#include "profile_storage.h"
 #include "bsp/esp-bsp.h"
 #include "esp_codec_dev.h"
 #include "esp_log.h"
@@ -35,9 +36,10 @@ static void player(void *arg) {
         if (r.generation!=atomic_load(&generation)) continue;
         atomic_store(&busy,true);
         snprintf(path,sizeof(path),"%s/audio/%s",BSP_SD_MOUNT_POINT,r.file);
-        FILE *f=fopen(path,"rb");
-        if(!f) { snprintf(path,sizeof(path),"%s/%s",BSP_SD_MOUNT_POINT,r.file); f=fopen(path,"rb"); }
-        if(!f) { snprintf(path,sizeof(path),"/recordings/%s",r.file); f=fopen(path,"rb"); }
+        FILE *f=profile_audio(r.file);
+        if(!f && !profile_active_id()[0])f=fopen(path,"rb");
+        if(!f && !profile_active_id()[0]) { snprintf(path,sizeof(path),"%s/%s",BSP_SD_MOUNT_POINT,r.file); f=fopen(path,"rb"); }
+        if(!f && !profile_active_id()[0]) { snprintf(path,sizeof(path),"/recordings/%s",r.file); f=fopen(path,"rb"); }
         if (!f) { snprintf(msg,sizeof(msg),"Missing: %.63s",r.file); set_status(msg); ESP_LOGW("audio","Cannot open %s",path); atomic_store(&busy,false); continue; }
         pl_wav w; const char *error;
         if (!pl_wav_read(f,&w,&error)) { set_status(error); ESP_LOGE("audio","%s: %s",path,error); fclose(f); atomic_store(&busy,false); continue; }

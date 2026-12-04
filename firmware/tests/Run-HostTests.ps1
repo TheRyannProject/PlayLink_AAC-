@@ -6,7 +6,7 @@ $json=Join-Path $workspace 'tools/esp-idf-5.5.5/components/json/cJSON'
 $build=Join-Path $PSScriptRoot 'build'
 New-Item -ItemType Directory -Force $build | Out-Null
 $env:ZIG_GLOBAL_CACHE_DIR=Join-Path $build 'cache'
-& $python -m ziglang cc -std=c11 -Wall -Wextra -Werror -O1 "-I$core/include" "-I$json" "$PSScriptRoot/test_core.c" "$core/wav.c" "$core/phrases.c" "$core/interaction.c" "$core/display.c" "$json/cJSON.c" -o "$build/test_core.exe"
+& $python -m ziglang cc -std=c11 -Wall -Wextra -Werror -O1 "-I$core/include" "-I$json" "$PSScriptRoot/test_core.c" "$core/wav.c" "$core/phrases.c" "$core/interaction.c" "$core/display.c" "$core/board_package.c" "$json/cJSON.c" -o "$build/test_core.exe"
 if($LASTEXITCODE) { throw 'Host compilation failed' }
 & "$build/test_core.exe"
 if($LASTEXITCODE) { throw 'Core tests failed' }

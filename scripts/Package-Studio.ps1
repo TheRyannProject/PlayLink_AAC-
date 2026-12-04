@@ -2,7 +2,7 @@ param(
     [Parameter(Mandatory=$true)][string]$FirmwareFolder,
     [string]$DotNet='dotnet',
     [string]$Python='python',
-    [string]$OutputFolder="$PSScriptRoot/../dist/PlayLink-Studio-Layouts"
+    [string]$OutputFolder="$PSScriptRoot/../dist/PlayLink-Studio-Personalize"
 )
 $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath("$PSScriptRoot/..")

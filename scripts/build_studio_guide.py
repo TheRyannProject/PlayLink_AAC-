@@ -9,7 +9,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from pypdf import PdfReader
 
 root=Path(__file__).resolve().parents[3]
-shots=root/'.local/studio-layout-smoke3/screens'
+shots=root/'.local/studio-personalize-smoke2/screens'
 out=root/'output/pdf/PlayLink-Studio-Quick-Guide.pdf'
 out.parent.mkdir(parents=True,exist_ok=True)
 for name,file in [('Guide','segoeui.ttf'),('GuideBold','segoeuib.ttf')]:
@@ -78,11 +78,11 @@ table([['<b>I want to...</b>','<b>Go here</b>'],['Change a tile','Edit board'],[
 story.append(Spacer(1,12))
 add('If something looks wrong','SubGuide')
 add('<b>No picture?</b> Select the tile, then Choose a picture. A dot can mean no image is assigned.<br/><b>No sound?</b> Check Windows volume and More options &gt; Voice.<br/><b>Too many controls?</b> Close the expandable options.<br/><b>Old screen after an update?</b> Save, close, and reopen the desktop shortcut.')
-add('Firmware setup is available from Home (see page 6). Transferring edited profiles over USB is not available yet. Pictures are draft communication illustrations, not validated AAC symbols.','SmallGuide')
+add('Firmware setup is available from Home (see page 6). Send your own board and speech over USB using page 8. Pictures are draft communication illustrations, not validated AAC symbols.','SmallGuide')
 story.append(PageBreak())
 heading('5','Watch volume and tile views')
-add('New in firmware 0.4.5','SubGuide')
-add('These settings change the <b>PlayLink watch itself</b>. First install firmware <b>0.4.5</b> using Home &gt; Set up or update PlayLink. See page 6. Your existing volume and brightness carry over after an update.')
+add('New in firmware 0.4.6','SubGuide')
+add('These settings change the <b>PlayLink watch itself</b>. First install firmware <b>0.4.6</b> using Home &gt; Set up or update PlayLink. See page 6. Your existing volume and brightness carry over after an update.')
 step(1,'Open watch Settings.','Wake the screen, then press the physical <b>BOOT</b> button normally. Do not hold BOOT while plugging in for everyday use; that is only for connection recovery.')
 step(2,'Choose the volume.','Tap <b>Volume +</b> or <b>Volume -</b>. The level changes in steps of 5 and now reaches <b>100</b>. Tap <b>Save</b> to keep the level after restarting. Updating does not automatically turn the volume up.')
 step(3,'Choose a tile view.','Tap <b>View</b> to cycle through Original, High contrast, White on black and Yellow on black. Pictures, tile backgrounds and labels change together. The choice saves automatically. A failed save is reported as temporary.')
@@ -92,7 +92,7 @@ add('Watch pictures are rendered in the selected style; their original artwork a
 add('Other controls','SubGuide')
 add('<b>Brightness</b>, <b>Touch delay</b> and <b>Sleep</b> remain available. Tap Save after changing them. <b>Repeat</b> speaks the last selected phrase; <b>Stop</b> stops playback. Changing View saves the current settings together.')
 add('If you previously used a microSD display file','SubGuide')
-add('Firmware 0.4.5 uses your saved on-watch choice ahead of <b>display.json</b>, including Original. The card file is only a fallback until a watch display choice has been saved. No card is needed for the View control.')
+add('Firmware 0.4.6 uses your saved on-watch choice ahead of <b>display.json</b>, including Original. The card file is only a fallback until a watch display choice has been saved. No card is needed for the View control.')
 add('The desktop app has its own Display presets. Choose the watch view separately in watch Settings. Check which view the child recognizes most easily.','SmallGuide')
 story.append(PageBreak())
 heading('6','Set up or update a PlayLink')
@@ -106,7 +106,7 @@ add('If the device is not found','SubGuide')
 add('Try another data cable or USB port, and close other serial tools. If needed, hold <b>BOOT</b> while connecting USB, release it, then Find devices and Check device again. If a transfer fails, preserve the backup and log, reconnect, and retry.')
 add('Keep your recovery copy','SubGuide')
 add('Use <b>Open backup and log</b> to find the saved device backup. These device backups are separate from your Studio profile backups. A failed or partial backup is never used as permission to write firmware.')
-add('Extract the complete portable app folder before running PlayLink.Studio.exe. Python, .NET and ESP-IDF installation are not required. Edited Studio profiles do not transfer to the device yet; setup installs the bundled starter choices.','SmallGuide')
+add('Extract the complete portable app folder before running PlayLink.Studio.exe. Python, .NET and ESP-IDF installation are not required. Setup installs starter choices; Send board to PlayLink installs your personalized board (page 8).','SmallGuide')
 story.append(PageBreak())
 heading('7','Choose 1, 4 or 6 tiles')
 add('Choose the layout in Studio','SubGuide')
@@ -114,20 +114,36 @@ step(1,'Open Edit board.','Above the board, choose <b>1 tile</b>, <b>4 tiles</b>
 step(2,'Try the choices.','One tile gives one large choice per page. Four tiles keeps the familiar two-by-two layout. Six tiles shows two columns of three. Use <b>More</b> to reach the remaining choices.')
 add('Every phrase and picture stays saved. One- and six-tile views skip empty spaces and regroup the choices in their existing order. Returning to four restores the original positions.')
 add('Send the same layout to PlayLink','SubGuide')
-step(3,'Update once.','Install firmware <b>0.4.5</b> or later using the steps on page 6. Let the watch start normally.')
+step(3,'Update once.','Install firmware <b>0.4.6</b> or later using the steps on page 6. Let the watch start normally.')
 step(4,'Send layout.','Connect your watch by USB. In Edit board, choose your tile count and click <b>Send layout</b>. Choose the PlayLink port, then click <b>Send layout</b> in the small window.')
 step(5,'Check the confirmation.','Wait for <b>Saved</b>. The watch returns Home in the chosen layout and remembers it after restarting. Swipe left for more choices and right to go back.')
 add('Layout is controlled from the app; there is no layout button in watch Settings. You do not need to reinstall firmware for later layout changes.')
-add('Sending layout changes the number of tiles shown for the watch’s existing phrases. It does not transfer your Studio profile, new pictures or speech. If no reply arrives, update the firmware, check the data cable and close other USB tools. A failed confirmation means you should check the watch and send again.','SmallGuide')
+add('Sending layout changes the number of tiles shown for the watch’s existing phrases. To transfer your Studio profile, pictures and speech, use Send board to PlayLink (page 8). If no reply arrives, update the firmware, check the data cable and close other USB tools. A failed confirmation means you should check the watch and send again.','SmallGuide')
+
+story.append(PageBreak())
+heading('8','Send your words and pictures')
+step(1,'Make your board.','In <b>Edit board</b>, change the words and choose pictures. Add choices inside every folder. Click <b>Save profile</b>.')
+step(2,'Choose a voice.','Open <b>More options &gt; Voice</b>. Select an installed Windows voice and speaking rate. Preview a familiar phrase. The watch volume stays independently adjustable.')
+step(3,'Update and connect.','Install firmware <b>0.4.6</b> or later (page 6), then let PlayLink start normally with its USB data cable connected.')
+step(4,'Prepare.','In <b>Edit board</b>, click <b>Send board to PlayLink</b>. Select the USB port. Click <b>Make speech and prepare board</b>. Studio creates WAV recordings on your PC using the chosen Windows voice and prepares the pictures.')
+step(5,'Send.','When Ready appears, click <b>Send board</b>. This replaces the watch’s board after verification. Keep the cable connected until the completion message. Cancel is available before activation.')
+step(6,'Try it together.','The watch returns Home with your choices. Try familiar pictures, spoken phrases, folders and page swipes. Restart and confirm the board remains saved. Existing watch vision settings stay selected.')
+add('When you change a phrase','SubGuide')
+add('Edit and save, then prepare and send again. Studio reuses unchanged recordings and creates new ones for changed words, voices or speaking rates. Your original photos and saved profile stay unchanged.')
+add('If preparation cannot finish','SubGuide')
+add('Fill empty folders, shorten screen labels to 23 basic English characters, and keep each spoken phrase under 15 seconds. This watch supports up to 128 tiles. If the board is too large, use fewer tiles or shorter phrases. Spoken text can be longer than the screen label.')
+add('If a cable disconnects','SubGuide')
+add('Reconnect and send again. A partial upload does not replace the active board. If the final reply was lost, check the watch before assuming whether it changed.')
+add('Recordings stay in GeneratedAudio and prepared boards in DeviceBoards inside local storage. These files contain personal words and pictures and are not encrypted. They are not uploaded to a cloud service. No SD card is needed for this transfer.','SmallGuide')
 
 def decorate(c,doc):
  w,h=doc.pagesize;c.setFillColor(navy);c.rect(0,h-22,w,22,fill=1,stroke=0);c.setFillColor(orange);c.rect(44,h-22,50,4,fill=1,stroke=0)
  c.setStrokeColor(colors.HexColor('#D5DEE7'));c.line(44,36,w-44,36);c.setFillColor(navy);c.setFont('Guide',8)
- c.drawString(44,23,'THE RYANN PROJECT  |  PlayLink Studio  |  December 4, 2026');c.drawRightString(w-44,23,f'{doc.page} / 7')
+ c.drawString(44,23,'THE RYANN PROJECT  |  PlayLink Studio  |  December 4, 2026');c.drawRightString(w-44,23,f'{doc.page} / 8')
 doc=SimpleDocTemplate(str(out),pagesize=(612,792),leftMargin=44,rightMargin=44,topMargin=40,bottomMargin=49,title='PlayLink Studio - Quick Start Guide',author='The Ryann Project',pageCompression=1)
 doc.build(story,onFirstPage=decorate,onLaterPages=decorate)
 reader=PdfReader(out)
-assert len(reader.pages)==7,f'Unexpected page count: {len(reader.pages)}'
+assert len(reader.pages)==8,f'Unexpected page count: {len(reader.pages)}'
 text='\n'.join(pg.extract_text() for pg in reader.pages)
 for phrase in ['Save profile','High contrast','Create backup','Original pictures']:
  assert phrase in text,phrase

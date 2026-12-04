@@ -14,6 +14,8 @@ public partial class App : Application
             var vm = new StudioViewModel(root); var window = new MainWindow(vm); MainWindow = window; window.Show();
             if (e.Args.Contains("--smoke"))
                 window.Dispatcher.BeginInvoke(new Action(() => SmokeCheck.Run(window, vm, e.Args)));
+            else if(e.Args.Contains("--board-ui-smoke"))
+                window.Dispatcher.BeginInvoke(new Action(async()=>await BoardUiSmoke.Run(window,vm.Store.Root,e.Args)));
             else if(e.Args.Contains("--firmware-ui-smoke"))
                 window.Dispatcher.BeginInvoke(new Action(async()=>await FirmwareUiSmoke.Run(window,vm.Store.Root,e.Args)));
         }

@@ -4,7 +4,7 @@ Local-first Windows profile editor for The Ryann Project Of Florida Inc. **Built
 
 ## Launch
 
-On the development computer, double-click **PlayLink Studio** on the Windows desktop, or run `desktop/Start-Studio.cmd`. The latest local shortcut targets `dist/PlayLink-Studio-Layouts/PlayLink.Studio.exe`; the original build is retained in `dist/PlayLink-Studio` because it was open during the update. The launcher and shortcut installer prefer the update folder when present. Close an older open window normally and launch again to load the updated build. Both use the same local profiles. Keep the whole published folder together, including Assets and dependency DLLs. The portable package includes .NET and the firmware helper; users do not install Python, .NET or ESP-IDF. Extract the whole folder before launching.
+On the development computer, double-click **PlayLink Studio** on the Windows desktop, or run `desktop/Start-Studio.cmd`. The latest local shortcut targets `dist/PlayLink-Studio-Personalize/PlayLink.Studio.exe`; the original build is retained in `dist/PlayLink-Studio` because it was open during the update. The launcher and shortcut installer prefer the update folder when present. Close an older open window normally and launch again to load the updated build. Both use the same local profiles. Keep the whole published folder together, including Assets and dependency DLLs. The portable package includes .NET and the firmware helper; users do not install Python, .NET or ESP-IDF. Extract the whole folder before launching.
 
 Create a profile, select a tile in **Edit board**, edit its label/phrase, then choose a photo or one of **400 generic pictures plus 11 preserved portraits** in **Pictures**. Search or filter the library by category. Use the crop sliders for photos. **Try it** opens speaking mode; **Edit board** selects tiles for editing. Preview options expose both display targets. Save with the header button or Ctrl+S. **More options > Backups** exports/imports complete .playlink files.
 
@@ -87,3 +87,14 @@ Canonical four-slot pages and original assets remain unchanged. One/six views fl
 Latest local package: `dist/PlayLink-Studio-Layouts` (self-contained Windows app, firmware 0.4.5, USB helper and seven-page PDF guide). Existing profiles use the same local storage. Close the old app and reopen the desktop shortcut.
 
 Validation: 50 desktop tests, 20 installer/runtime-USB tests, firmware host tests and ESP-IDF build passed; release WPF smoke covers all layouts, large labels, persistence, original profile/image preservation and all 411 library pictures. Firmware 0.4.5 has **not** been flashed or physically tested in this change. Physical USB send, watch touch/swipes, six transformed pictures and reboot persistence remain to test after the user updates through Studio. No Git commit or push was performed for this change.
+
+
+## Personalizing the watch (firmware 0.4.6)
+
+Studio now generates mono 16-bit 16 kHz WAV recordings with an installed Windows voice and sends the complete board, cropped pictures and speech over runtime USB. Save your profile, choose Voice/rate, then Edit board > Send board to PlayLink > Make speech and prepare board > Send board. The watch must first run firmware 0.4.6 or later. No SD card or firmware reinstall is needed for subsequent board edits.
+
+The transfer stages an inactive internal-flash slot, checks the full SHA-256 and package structure, then saves the active-slot record through NVS. Failed or cancelled uploads retain the working board. A lost final reply is checked against the active hash. Layout is sent afterward; watch vision and volume settings remain independent. New board selection returns Home. WAV cache and prepared packages remain local under GeneratedAudio and DeviceBoards; neither is encrypted or uploaded. Deleting a profile does not remove those separate folders or wipe the watch.
+
+Current watch limits: 128 tiles; 16 canonical four-slot pages per folder; labels up to 23 basic English characters; each spoken phrase up to 15 seconds; complete package up to 0x3f0000 bytes. Preparation reports unsupported/oversized boards before transfer. Original images and profile archives remain unchanged.
+
+Validation: firmware build, 53 desktop tests, 24 Python helper tests, real Windows-voice WAV generation and firmware parsing, WPF smoke, and actual storage code with injected flash/NVS/hash failures. Physical USB transfer, picture/speech output and power-cycle persistence on a watch remain pending. No watch was flashed during this work.

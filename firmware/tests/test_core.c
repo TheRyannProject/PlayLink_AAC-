@@ -148,6 +148,19 @@ static void layout_tests(void) {
     puts("PASS: 1/4/6 layouts, ordering, gaps, disabled tiles, bounds and strict USB commands");
 }
 int main(int argc,char **argv) {
+    if(argc==3 && !strcmp(argv[1],"--board")) {
+        FILE *f=fopen(argv[2],"rb");assert(f);fseek(f,0,SEEK_END);long n=ftell(f);rewind(f);
+        uint8_t *bytes=malloc(n);assert(bytes && fread(bytes,1,n,f)==(size_t)n);fclose(f);
+        pl_board *board=calloc(1,sizeof(*board));assert(board && pl_board_parse(bytes,n,board));
+        assert(board->catalog.count==2 && board->layout==6 && board->count==4);
+        assert(pl_board_find(board,"t000.wav") && pl_board_find(board,"i000.bgra"));
+        for(unsigned i=0;i<64;i++) {uint8_t old=bytes[i];bytes[i]=0xff;assert(!pl_board_parse(bytes,n,board) || (i>=28 && i<32));bytes[i]=old;}
+        assert(!pl_board_parse(bytes,n-1,board));
+        assert(pl_board_parse(bytes,n,board));
+        uint8_t *wav=(uint8_t *)pl_board_find(board,"t000.wav")->data;uint8_t old=wav[24];wav[24]=0;assert(!pl_board_parse(bytes,n,board));wav[24]=old;
+        assert(pl_board_parse(bytes,n,board));free(board);free(bytes);
+        puts("PASS: actual Studio board, Windows WAVs, picture references, header mutation and invalid audio rejection");return 0;
+    }
     if(argc==4 && !strcmp(argv[1],"--display")) {
         FILE *f=fopen(argv[2],"rb");assert(f);char json[258]={0};size_t n=fread(json,1,257,f);assert(!ferror(f));fclose(f);
         assert(n>0 && n<=256 && !memchr(json,0,n));bool high=false;assert(pl_display_parse(json,&high));

@@ -6,7 +6,7 @@ Our goal is an open-source communication ecosystem that families can adapt witho
 
 ## Start here
 
-- [PlayLink Studio](desktop/STUDIO-README.md): separate Windows profile editor, local photos, offline speech previews, backup/restore and a 400-picture generic library plus 11 preserved portraits. Includes supported-board firmware setup/update with backup. Edited-profile USB synchronization remains unavailable; see the installer validation status.
+- [PlayLink Studio](desktop/STUDIO-README.md): separate Windows profile editor, local photos, offline speech previews, backup/restore and a 400-picture generic library plus 11 preserved portraits. Includes supported-board firmware setup/update with backup. Personalized boards, pictures and generated WAV speech can be sent over USB with firmware 0.4.6; physical acceptance testing is pending.
 
 - [Getting started](docs/GETTING_STARTED.md): try the Windows app or set up the watch.
 - [Bill of materials](docs/BOM.md): exact supported board, required parts and unresolved specifications.
@@ -17,7 +17,7 @@ Our goal is an open-source communication ecosystem that families can adapt witho
 
 ## Current prototype
 
-Prepared firmware **0.4.5** targets **Waveshare ESP32-S3-Touch-LCD-1.83** only: 240 × 284 display, 16 MB flash and 8 MB PSRAM. Studio selects 1, 4 or 6 tiles per page and sends the layout over USB. Four tiles remains the default. People, I need, Let's play and Talk are the home categories. People includes Family and Friends.
+Prepared firmware **0.4.6** targets **Waveshare ESP32-S3-Touch-LCD-1.83** only: 240 × 284 display, 16 MB flash and 8 MB PSRAM. Studio selects 1, 4 or 6 tiles per page and sends the layout over USB. Four tiles remains the default. People, I need, Let's play and Talk are the home categories. People includes Family and Friends.
 
 Swipe left for another page and right to go back. Press BOOT normally after startup for Settings; press it again to return. PWR retains its power function. After 20 seconds without activity the screen turns off and the CPU can slow down; one touch wakes to Home without selecting a tile. This is standby, not deep sleep. Speech and held touches keep the device awake.
 
@@ -59,3 +59,14 @@ Canonical four-slot pages and original assets remain unchanged. One/six views fl
 Latest local package: `dist/PlayLink-Studio-Layouts` (self-contained Windows app, firmware 0.4.5, USB helper and seven-page PDF guide). Existing profiles use the same local storage. Close the old app and reopen the desktop shortcut.
 
 Validation: 50 desktop tests, 20 installer/runtime-USB tests, firmware host tests and ESP-IDF build passed; release WPF smoke covers all layouts, large labels, persistence, original profile/image preservation and all 411 library pictures. Firmware 0.4.5 has **not** been flashed or physically tested in this change. Physical USB send, watch touch/swipes, six transformed pictures and reboot persistence remain to test after the user updates through Studio. The source update includes the app and firmware changes. The local Windows package is not a public GitHub release; it contains prototype speech excluded by the public packaging process.
+
+
+## Personalizing the watch (firmware 0.4.6)
+
+Studio now generates mono 16-bit 16 kHz WAV recordings with an installed Windows voice and sends the complete board, cropped pictures and speech over runtime USB. Save your profile, choose Voice/rate, then Edit board > Send board to PlayLink > Make speech and prepare board > Send board. The watch must first run firmware 0.4.6 or later. No SD card or firmware reinstall is needed for subsequent board edits.
+
+The transfer stages an inactive internal-flash slot, checks the full SHA-256 and package structure, then saves the active-slot record through NVS. Failed or cancelled uploads retain the working board. A lost final reply is checked against the active hash. Layout is sent afterward; watch vision and volume settings remain independent. New board selection returns Home. WAV cache and prepared packages remain local under GeneratedAudio and DeviceBoards; neither is encrypted or uploaded. Deleting a profile does not remove those separate folders or wipe the watch.
+
+Current watch limits: 128 tiles; 16 canonical four-slot pages per folder; labels up to 23 basic English characters; each spoken phrase up to 15 seconds; complete package up to 0x3f0000 bytes. Preparation reports unsupported/oversized boards before transfer. Original images and profile archives remain unchanged.
+
+Validation: firmware build, 53 desktop tests, 24 Python helper tests, real Windows-voice WAV generation and firmware parsing, WPF smoke, and actual storage code with injected flash/NVS/hash failures. Physical USB transfer, picture/speech output and power-cycle persistence on a watch remain pending. No watch was flashed during this work.
