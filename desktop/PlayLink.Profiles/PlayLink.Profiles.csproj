@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../PlayLink.Core/PlayLink.Core.csproj" /></ItemGroup></Project>

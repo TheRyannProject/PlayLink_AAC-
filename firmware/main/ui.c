@@ -4,8 +4,15 @@
 #include "pictures.h"
 #include "esp_timer.h"
 #include "esp_log.h"
+#include "esp_heap_caps.h"
 #include <string.h>
 static lv_obj_t *root,*status_label,*battery_label;
+static lv_image_dsc_t view_pictures[6];
+static uint8_t *view_pixels[6];
+static unsigned picture_slot;
+static uint32_t view_foreground(void) { return device_display_mode==PL_VIEW_YELLOW_BLACK?0xffff00:device_display_mode==PL_VIEW_WHITE_BLACK?0xffffff:0x000000; }
+static uint32_t view_background(void) { return device_display_mode==PL_VIEW_WHITE_BLACK || device_display_mode==PL_VIEW_YELLOW_BLACK?0x000000:0xffffff; }
+static const char *view_names[]={"View: Original","View: High contrast","View: White on black","View: Yellow on black"};
 static unsigned page; static const char *category="home";
 static int view; /* 0 communication, 2 settings */
 static int last_id=-1;
@@ -24,7 +31,7 @@ static void push(void) {
     history[history_size++]=(location){page,category,view};
 }
 static void flash(const char *s) { snprintf(banner,sizeof(banner),"%s",s); banner_until=now()+5000; }
-enum { BACK=1000, MORE, MENU, REPEAT, STOP, VOL_DOWN, VOL_UP, BRIGHT, DELAY, DIM, SAVE };
+enum { BACK=1000, MORE, MENU, REPEAT, STOP, VOL_DOWN, VOL_UP, BRIGHT, DELAY, DIM, SAVE, CONTRAST };
 static void activate(int action) {
     if(action<PL_MAX_PHRASES) {
         const pl_phrase *p=&catalog.items[action];
@@ -36,7 +43,7 @@ static void activate(int action) {
     case BACK:
         if(history_size) { location l=history[--history_size]; page=l.page; category=l.cat; view=l.view; }
         else {page=0; category="home"; view=0;} break;
-    case MORE: if(page+1>=pl_page_count(&catalog,category)) return; push(); page++; break;
+    case MORE: if(page+1>=pl_layout_page_count(&catalog,category,device_tile_count)) return; push(); page++; break;
     case MENU: view=(view==2)?0:2; break;
     case REPEAT: if(last_id>=0) audio_submit(&catalog.items[last_id]); else flash("Choose a phrase first"); return;
     case STOP: audio_stop(); return;
@@ -45,6 +52,11 @@ static void activate(int action) {
     case BRIGHT: settings.brightness=settings.brightness>=100?20:settings.brightness+20; board_brightness(settings.brightness); break;
     case DELAY: settings.activation_ms=settings.activation_ms>=600?0:settings.activation_ms+150; break;
     case DIM: settings.dim_seconds=settings.dim_seconds?0:20; break;
+    case CONTRAST:
+        device_display_mode=(device_display_mode+1)%PL_VIEW_COUNT;
+        device_high_contrast=device_display_mode!=PL_VIEW_ORIGINAL;
+        flash(settings_save()?"View saved":"Save failed; change is temporary");
+        break;
     case SAVE: flash(settings_save()?"Settings saved":"Settings save failed"); break;
     default: break;
     }
@@ -81,8 +93,14 @@ static void event(lv_event_t *e) {
 }
 static lv_obj_t *button(int x,int y,int w,int h,const char *text,int action,uint32_t color) {
     lv_obj_t *b=lv_button_create(root); lv_obj_set_pos(b,x,y); lv_obj_set_size(b,w,h);
-    lv_obj_remove_flag(b,LV_OBJ_FLAG_SCROLLABLE); lv_obj_set_style_bg_color(b,lv_color_hex(color),0);
-    lv_obj_set_style_text_color(b,lv_color_hex(0x172333),0); lv_obj_set_style_radius(b,10,0);
+    lv_obj_remove_flag(b,LV_OBJ_FLAG_SCROLLABLE); lv_obj_set_style_bg_color(b,lv_color_hex(device_high_contrast?view_background():color),0);
+    lv_obj_set_style_text_color(b,lv_color_hex(device_high_contrast?view_foreground():0x172333),0); lv_obj_set_style_radius(b,10,0);
+    if(device_high_contrast) {
+        lv_obj_set_style_border_color(b,lv_color_hex(view_foreground()),0); lv_obj_set_style_border_width(b,3,0);
+        lv_obj_set_style_bg_color(b,lv_color_hex(view_background()),LV_STATE_PRESSED);
+        lv_obj_set_style_text_color(b,lv_color_hex(view_foreground()),LV_STATE_PRESSED);
+        lv_obj_set_style_border_color(b,lv_color_hex(0xffb000),LV_STATE_PRESSED);
+    }
     lv_obj_set_style_pad_all(b,2,0); lv_obj_set_style_shadow_width(b,0,0);
     lv_obj_add_event_cb(b,event,LV_EVENT_ALL,(void *)(intptr_t)action);
     lv_obj_t *l=lv_label_create(b); lv_label_set_text(l,text); lv_obj_set_width(l,w-4);
@@ -92,12 +110,23 @@ static void phrase_picture(lv_obj_t *b,const pl_phrase *p) {
     lv_obj_clean(b);
     const lv_image_dsc_t *picture=pl_picture(p->icon);
     if(picture) {
+        if(device_display_mode!=PL_VIEW_ORIGINAL && picture_slot<6 && picture->header.cf==LV_COLOR_FORMAT_ARGB8888 && picture->data_size<=16384) {
+            unsigned slot=picture_slot++;
+            if(!view_pixels[slot]) view_pixels[slot]=heap_caps_malloc(16384,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+            if(view_pixels[slot]) {
+                memcpy(view_pixels[slot],picture->data,picture->data_size);
+                pl_display_pixels(view_pixels[slot],picture->data_size,device_display_mode);
+                view_pictures[slot]=*picture; view_pictures[slot].data=view_pixels[slot];
+                picture=&view_pictures[slot];
+            } else flash("Picture view unavailable");
+        }
         lv_obj_t *im=lv_image_create(b); lv_image_set_src(im,picture);
-        lv_image_set_scale(im,352);
-        lv_obj_align(im,LV_ALIGN_TOP_MID,0,18);
+        lv_image_set_scale(im,device_tile_count==1?640:device_tile_count==6?176:352);
+        lv_obj_align(im,LV_ALIGN_TOP_MID,0,device_tile_count==6?0:18);
     }
     lv_obj_t *label=lv_label_create(b); lv_label_set_text(label,p->label);
-    lv_obj_set_width(label,106); lv_obj_set_style_text_align(label,LV_TEXT_ALIGN_CENTER,0);
+    lv_obj_set_width(label,device_tile_count==1?220:106);
+    lv_label_set_long_mode(label,LV_LABEL_LONG_DOT); lv_obj_set_height(label,32); lv_obj_set_style_text_align(label,LV_TEXT_ALIGN_CENTER,0);
     lv_obj_set_style_text_font(label,&lv_font_montserrat_14,0);
     lv_obj_align(label,LV_ALIGN_BOTTOM_MID,0,-4);
 }
@@ -107,27 +136,33 @@ static const char *screen_title(void) {
     return category;
 }
 static void render(void) {
-    lv_obj_clean(root); lv_obj_set_style_bg_color(root,lv_color_hex(0x102e34),0);
+    lv_obj_clean(root);
+    for(unsigned i=0;i<6;i++) if(view_pixels[i]) lv_image_cache_drop(&view_pictures[i]);
+    picture_slot=0;
+    lv_obj_set_style_bg_color(root,lv_color_hex(device_high_contrast?0x000000:0x102e34),0);
     status_label=lv_label_create(root); lv_obj_set_pos(status_label,6,2); lv_obj_set_width(status_label,228);
     lv_obj_set_style_text_color(status_label,lv_color_white(),0);
     lv_obj_set_style_text_font(status_label,&lv_font_montserrat_12,0);
     lv_label_set_long_mode(status_label,LV_LABEL_LONG_DOT);
     if(view==0) {
-        for(unsigned i=0;i<4;i++) {
-            const pl_phrase *p=pl_slot(&catalog,category,page,i); if(!p) continue;
-            lv_obj_t *b=button(4+(i%2)*118,24+(i/2)*130,114,126,"",(int)(p-catalog.items),p->color);
+        for(unsigned i=0;i<device_tile_count;i++) {
+            const pl_phrase *p=pl_layout_slot(&catalog,category,page,i,device_tile_count); if(!p) continue;
+            unsigned cols=device_tile_count==1?1:2, rows=device_tile_count/cols;
+            unsigned cell=260/rows;
+            lv_obj_t *b=button(4+(i%cols)*118,24+(i/cols)*cell,cols==1?232:114,cell-4,"",(int)(p-catalog.items),p->color);
             phrase_picture(b,p);
         }
     } else {
         char text[40]; snprintf(text,sizeof(text),"Volume %u -",settings.volume); button(4,24,113,42,text,VOL_DOWN,0xc8e6ff);
         button(123,24,113,42,"Volume +",VOL_UP,0xc8e6ff);
-        snprintf(text,sizeof(text),"Brightness %u%%",settings.brightness); button(4,72,232,36,text,BRIGHT,0xffe4a3);
-        snprintf(text,sizeof(text),"Touch delay %u ms",settings.activation_ms); button(4,114,232,36,text,DELAY,0xdde3eb);
-        button(4,156,232,36,settings.dim_seconds?"Sleep: after 20 sec":"Sleep: off",DIM,0xdde3eb);
-        battery_label=lv_label_create(root); lv_obj_set_pos(battery_label,6,198); lv_obj_set_style_text_color(battery_label,lv_color_white(),0); lv_label_set_text(battery_label,"Battery: checking");
-        button(4,226,74,48,"Save",SAVE,0xcdeecd);
-        button(83,226,74,48,"Repeat",REPEAT,0xc8e6ff);
-        button(162,226,74,48,"Stop",STOP,0xffc6bb);
+        snprintf(text,sizeof(text),"Brightness %u%%",settings.brightness); button(4,70,232,32,text,BRIGHT,0xffe4a3);
+        snprintf(text,sizeof(text),"Touch delay %u ms",settings.activation_ms); button(4,106,232,32,text,DELAY,0xdde3eb);
+        button(4,142,232,32,view_names[device_display_mode],CONTRAST,0xffffff);
+        button(4,178,232,32,settings.dim_seconds?"Sleep: after 20 sec":"Sleep: off",DIM,0xdde3eb);
+        battery_label=lv_label_create(root); lv_obj_set_pos(battery_label,6,212); lv_obj_set_style_text_font(battery_label,&lv_font_montserrat_12,0); lv_obj_set_style_text_color(battery_label,lv_color_white(),0); lv_label_set_text(battery_label,"Battery: checking");
+        button(4,232,74,42,"Save",SAVE,0xcdeecd);
+        button(83,232,74,42,"Repeat",REPEAT,0xc8e6ff);
+        button(162,232,74,42,"Stop",STOP,0xffc6bb);
     }
 }
 static void navigate_after_gesture(void *argument) {
@@ -173,7 +208,7 @@ static void tick(lv_timer_t *timer) {
     uint32_t t=now(); char text[96]; audio_status(text,sizeof(text));
     if((int32_t)(banner_until-t)>0) lv_label_set_text(status_label,banner);
     else if(view==2) lv_label_set_text(status_label,"Settings - BOOT to return");
-    else if(!strcmp(text,"Ready") && view==0) { snprintf(text,sizeof(text),"%s %u/%u",screen_title(),page+1,pl_page_count(&catalog,category)); lv_label_set_text(status_label,text); }
+    else if(!strcmp(text,"Ready") && view==0) { snprintf(text,sizeof(text),"%s %u/%u",screen_title(),page+1,pl_layout_page_count(&catalog,category,device_tile_count)); lv_label_set_text(status_label,text); }
     else lv_label_set_text(status_label,text);
     bool busy=audio_busy() || navigation_pending || touch.active ||
         lv_indev_get_state(bsp_display_get_input_dev())==LV_INDEV_STATE_PRESSED || board_settings_pressed();
@@ -214,4 +249,17 @@ void ui_start(const char *notice) {
     last_activity=now(); if(notice[0]) flash(notice); render(); lv_timer_create(tick,100,NULL);
     lv_timer_create(physical_key_tick,20,NULL);
     xTaskCreate(power_task,"battery",3072,NULL,1,NULL);
+}
+
+bool ui_apply_layout(unsigned count) {
+    if(!pl_layout_valid(count) || !bsp_display_lock(2000)) return false;
+    bool ok=settings_set_layout(count);
+    if(ok) {
+        lv_async_call_cancel(navigate_after_gesture,(void *)(intptr_t)MORE);
+        lv_async_call_cancel(navigate_after_gesture,(void *)(intptr_t)BACK);
+        navigation_pending=false;
+        lv_indev_wait_release(bsp_display_get_input_dev());
+        wake_home();
+    }
+    bsp_display_unlock();return ok;
 }

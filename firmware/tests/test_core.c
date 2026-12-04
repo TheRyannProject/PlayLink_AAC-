@@ -94,11 +94,69 @@ static void idle_tests(void) {
     assert(!pl_idle_due(9998,UINT32_MAX-10000,20,false));
     assert(pl_idle_due(9999,UINT32_MAX-10000,20,false)); /* timer wrap */
 }
+static void display_tests(void) {
+    const char *yes="{\"schemaVersion\":1,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":true}";
+    const char *no="{\"schemaVersion\":1,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":false}";
+    bool value=false; assert(pl_display_parse(yes,&value) && value);
+    assert(pl_display_parse(no,&value) && !value);
+    const char *bad[]={"{}","[]","null","{\"highContrast\":true}",
+        "{\"schemaVersion\":2,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":true}",
+        "{\"schemaVersion\":1,\"boardId\":\"other-board\",\"highContrast\":true}",
+        "{\"schemaVersion\":1,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":1}",
+        "{\"schemaVersion\":1,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":true,\"highContrast\":false}",
+        "{\"schemaVersion\":1,\"boardId\":\"waveshare-esp32-s3-touch-lcd-1.83\",\"highContrast\":true,\"extra\":0}"};
+    for(unsigned i=0;i<sizeof(bad)/sizeof(bad[0]);i++) {value=true;assert(!pl_display_parse(bad[i],&value));assert(value);}
+    char text[300];snprintf(text,sizeof(text),"%s trailing",yes);assert(!pl_display_parse(text,&value));
+    memset(text,' ',sizeof(text)-1);text[sizeof(text)-1]=0;assert(!pl_display_parse(text,&value));
+    assert(!pl_display_parse(NULL,&value));assert(!pl_display_parse(yes,NULL));
+    puts("PASS: device display config on/off, board/schema/type/duplicate/unknown/size validation and failure preservation");
+}
+static void picture_view_tests(void) {
+    uint8_t original[]={0,0,255,77,255,255,255,255,0,0,0,0},p[12];
+    memcpy(p,original,sizeof(p));assert(pl_display_pixels(p,sizeof(p),PL_VIEW_ORIGINAL));assert(!memcmp(p,original,sizeof(p)));
+    for(int mode=1;mode<PL_VIEW_COUNT;mode++) {
+        memcpy(p,original,sizeof(p));assert(pl_display_pixels(p,sizeof(p),(pl_display_mode)mode));
+        assert(p[3]==77 && p[7]==255 && p[11]==0);
+        if(mode==PL_VIEW_WHITE_BLACK) assert(p[0]==228 && p[1]==228 && p[2]==228 && p[4]==0);
+        if(mode==PL_VIEW_YELLOW_BLACK) assert(p[0]==0 && p[1]==228 && p[2]==228 && p[4]==0);
+    }
+    memcpy(p,original,sizeof(p));assert(!pl_display_pixels(p,11,PL_VIEW_WHITE_BLACK));assert(!memcmp(p,original,sizeof(p)));
+    assert(!pl_display_pixels(p,sizeof(p),PL_VIEW_COUNT));
+    puts("PASS: four picture views, alpha preservation, luminance mapping and invalid-input rejection");
+}
+static void layout_tests(void) {
+    pl_catalog c={0};c.count=7;
+    for(unsigned i=0;i<7;i++) {pl_phrase *p=&c.items[i];strcpy(p->category,"home");p->enabled=true;p->page=i/4;p->position=i%4;}
+    c.items[2].enabled=false;
+    for(unsigned count=1;count<=6;count++) {
+        if(!pl_layout_valid(count)) {assert(!pl_layout_slot(&c,"home",0,0,count));continue;}
+        assert(pl_layout_page_count(&c,"home",count)==(count==1?6:count==4?2:1));
+        unsigned found=0;
+        for(unsigned page=0;page<pl_layout_page_count(&c,"home",count);page++) for(unsigned slot=0;slot<count;slot++) {
+            const pl_phrase *p=pl_layout_slot(&c,"home",page,slot,count);
+            if(p) {assert(p==&c.items[found>=2?found+1:found]);found++;}
+        }
+        assert(found==6);assert(!pl_layout_slot(&c,"home",99,0,count));
+    }
+    assert(!pl_layout_slot(&c,"home",0,2,4));
+    char nonce[17];unsigned count=99;
+    assert(pl_config_command("PLCFG 0123456789abcdef GET",nonce,&count) && count==0);
+    assert(!strcmp(nonce,"0123456789abcdef"));
+    assert(pl_config_command("PLCFG 0123456789abcdef LAYOUT 6",nonce,&count) && count==6);
+    const char *bad[]={"","PLCFG 0123456789abcdef LAYOUT 2","PLCFG 0123456789abcdef LAYOUT 6 extra","PLCFG 0123456789abcdeg GET","PLCFG short GET","PLCFG 0123456789abcdef get"};
+    for(unsigned i=0;i<sizeof(bad)/sizeof(bad[0]);i++) assert(!pl_config_command(bad[i],nonce,&count));
+    puts("PASS: 1/4/6 layouts, ordering, gaps, disabled tiles, bounds and strict USB commands");
+}
 int main(int argc,char **argv) {
+    if(argc==4 && !strcmp(argv[1],"--display")) {
+        FILE *f=fopen(argv[2],"rb");assert(f);char json[258]={0};size_t n=fread(json,1,257,f);assert(!ferror(f));fclose(f);
+        assert(n>0 && n<=256 && !memchr(json,0,n));bool high=false;assert(pl_display_parse(json,&high));
+        assert(high==(!strcmp(argv[3],"on")));puts("PASS: actual Studio export accepted by firmware parser");return 0;
+    }
     if(argc>1) {
         for(int i=1;i<argc;i++) { FILE *f=fopen(argv[i],"rb"); assert(f); pl_wav w; const char *error; assert(pl_wav_read(f,&w,&error)); assert(w.data_bytes>0); fclose(f); }
         printf("PASS: %d generated demo WAV files parsed by firmware core\n",argc-1); return 0;
     }
-    idle_tests(); wav_tests(); touch_tests(); button_tests(); config_tests(); puts("PASS: idle timeout/busy/wrap, WAV parsing/ramping, touch/swipe suppression, physical-button debounce, configuration/navigation and 1000 malformed inputs"); return 0;
+    layout_tests(); picture_view_tests(); display_tests(); idle_tests(); wav_tests(); touch_tests(); button_tests(); config_tests(); puts("PASS: idle timeout/busy/wrap, WAV parsing/ramping, touch/swipe suppression, physical-button debounce, configuration/navigation and 1000 malformed inputs"); return 0;
 }
 

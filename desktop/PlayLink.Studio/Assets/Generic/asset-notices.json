@@ -1,0 +1,3682 @@
+[
+  {
+    "file": "generic-001.png",
+    "label": "Happy",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "92CBC9EDBB251899205785E5D68131593DE093424FA15933EA8D1ADF028DAE64"
+  },
+  {
+    "file": "generic-002.png",
+    "label": "Sad",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B8678BDD23982B4799F10A7BB2005A9C97585DC8B0E648AB0156296D3836C063"
+  },
+  {
+    "file": "generic-003.png",
+    "label": "Angry",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A9E83F721A206AD159561A8DAC253E80CCBB1861F180A7CE7C8BAF2FA8DB22C3"
+  },
+  {
+    "file": "generic-004.png",
+    "label": "Surprised",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FBA3E58D2660379480EA07B5D1A2B302AA672C49A2150A7D9410AC98CB9B88D6"
+  },
+  {
+    "file": "generic-005.png",
+    "label": "Calm",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0C0BF1543804A2C2DC7AF78A90C95F214B335A30A5521E37710856FBA3CD286D"
+  },
+  {
+    "file": "generic-006.png",
+    "label": "Sleepy",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D5E013801E3D6BA9AFEEDC33EA0F194C192981142FACBCB1517AD051DC4B46C6"
+  },
+  {
+    "file": "generic-007.png",
+    "label": "Worried",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "786D0BBCF54E85DC3A4951551B7FB670393D029C59CC78B4CD20187FEB6FB483"
+  },
+  {
+    "file": "generic-008.png",
+    "label": "Excited",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4CFCE2CFABAABF414698A5CEB65C3D28236ED994E91FF378A8BFD401C9624878"
+  },
+  {
+    "file": "generic-009.png",
+    "label": "Scared",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C61E540CBDF0E81BE66204957CB514A8C570CD3F4EFC18EC913F38D87B1D4F5C"
+  },
+  {
+    "file": "generic-010.png",
+    "label": "Silly",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5D268E9A4B7A818D5072C58B276EA7EBCBD2ACE7EE266FB5A3D17E603DEB2C78"
+  },
+  {
+    "file": "generic-011.png",
+    "label": "Relaxed",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "82C5C2219FB8915DB4C5D77D9AE6B133D1593703682E7681EC109B45AC83A40F"
+  },
+  {
+    "file": "generic-012.png",
+    "label": "Frustrated",
+    "category": "Feelings",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7B39610E22AB7AA48B22492CB0442C2CAC95E863DBED7BBD74A6331425DAFFAF"
+  },
+  {
+    "file": "generic-013.png",
+    "label": "Apple",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8F25E237A8FBC76A6839BFF235F5E94D8F27737B5AEFB869DFE49E1FBD39FBD1"
+  },
+  {
+    "file": "generic-014.png",
+    "label": "Banana",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "48FCA84D7A9B88A7AAEEB13775280ECC5E3B158996DF75A1C0BB8A77E2170BD1"
+  },
+  {
+    "file": "generic-015.png",
+    "label": "Orange",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A70B14A4F6673D77C026B1C6BB0F3A4F6A834926797F862C01651324253A3D0E"
+  },
+  {
+    "file": "generic-016.png",
+    "label": "Grapes",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "319FD8526EB6644AB81FA0970DDD1950697BF19F86695F260E8DBF743586C1DA"
+  },
+  {
+    "file": "generic-017.png",
+    "label": "Strawberry",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "46A65985D48CF82DD43ED16D10E874516B8357766FDD8D8310B48D8627DB536D"
+  },
+  {
+    "file": "generic-018.png",
+    "label": "Watermelon",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "51E83FF17BA86EFF3B95566D1DF5EE6C614AE6CC0C95AA0861E27E5B0F3AC5D5"
+  },
+  {
+    "file": "generic-019.png",
+    "label": "Pear",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "70A86BEFFF3C4E7840588CA46E344297E70C8A00CF44F490267D33D4E0FB0561"
+  },
+  {
+    "file": "generic-020.png",
+    "label": "Pineapple",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F44FC57B8D83214F3EC4FD26AFB715A87262B65702DAF77A26B7E2E9BB131989"
+  },
+  {
+    "file": "generic-021.png",
+    "label": "Cherries",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0E83649B655C89066299FC2E80AAABD0121E9F362C9AEDF1FD4BD21103F85EF9"
+  },
+  {
+    "file": "generic-022.png",
+    "label": "Kiwi",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "47AA0FD16B9F14B2000F701FE74C3CEE7DEB20EB30F46D288A95CAD28F6E24C2"
+  },
+  {
+    "file": "generic-023.png",
+    "label": "Lemon",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C24EC59A985BBBA657FFD3563DD7BD912444E3D2F56407289D9F60D1C651D424"
+  },
+  {
+    "file": "generic-024.png",
+    "label": "Avocado",
+    "category": "Fruit",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D8C81BC11C0DCE6F6E3851CF7050B3732543B51D25EA8BF90CF96732A35C0B5C"
+  },
+  {
+    "file": "generic-025.png",
+    "label": "Bread",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "703D1269BDFD7EA60DB2E78A43432E6E360B8F79811FDE38858825B289F68A29"
+  },
+  {
+    "file": "generic-026.png",
+    "label": "Sandwich",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E23091093FC3B289E9D76B6F177F5AAD00A208FA083C58A6D73DD30E00FB23D8"
+  },
+  {
+    "file": "generic-027.png",
+    "label": "Pizza",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "20BFE7841AEA076EE49889BE560C49B43AD22C35B60BE9753185AB3B2D507A7A"
+  },
+  {
+    "file": "generic-028.png",
+    "label": "Rice",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "485FCED11630A45E05D128AFD95958AB94D7ED0CA5BB9489DDDA1A6C6863F5F9"
+  },
+  {
+    "file": "generic-029.png",
+    "label": "Soup",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D7D32AB79AB51F3B5CD47D0A5EF726FC960E10B864697088322972A0D033B921"
+  },
+  {
+    "file": "generic-030.png",
+    "label": "Egg",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D82E6026DD1FF4F4E6202CEF17A17E243C5061AFC620B8E7F84B09BF07634548"
+  },
+  {
+    "file": "generic-031.png",
+    "label": "Cheese",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D09ADDE3F65E27CB3DF1A435813FFB84BD63526C1416DE3E5E8E8182CF284941"
+  },
+  {
+    "file": "generic-032.png",
+    "label": "Taco",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4D52D84963C02C7F9DF1FF0E8DC5709E6736C04E04C09E4DC98770DA974F1B0C"
+  },
+  {
+    "file": "generic-033.png",
+    "label": "Cookie",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7261C1CC6DBADA1B91F15C4119368CBA7DE4A02435A8476A48FCE7CDB7C043F8"
+  },
+  {
+    "file": "generic-034.png",
+    "label": "Ice cream",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "640AE088797478B55CEE9638759573BA8FA9C11DF2BC0E5745F0FE6DD9800EF2"
+  },
+  {
+    "file": "generic-035.png",
+    "label": "Cake",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A4194B2DDD545C270DF67D4DF3201AF02A6947BA3E9F9760E371B040103F3D82"
+  },
+  {
+    "file": "generic-036.png",
+    "label": "Pancakes",
+    "category": "Food",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5C23E32FE32E9D82BA4DD3D25638D0A6AD19FD267BA1DE860C9BFEE1322F2120"
+  },
+  {
+    "file": "generic-037.png",
+    "label": "Water",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "45349F9938E649CE73C1444D8CECFC46FBC43D4E40A2C039F249D03DC8C983B1"
+  },
+  {
+    "file": "generic-038.png",
+    "label": "Milk",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F3679CE3F9CBFE77915C85BB522A1E10FCF7E5D6492703CA0C0971FB5FC21BBD"
+  },
+  {
+    "file": "generic-039.png",
+    "label": "Juice box",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0C51BCA1785951B9C48948E39D7B6628A4EE119A32FA689BA103582A2BF74398"
+  },
+  {
+    "file": "generic-040.png",
+    "label": "Water bottle",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7584665534D2BA3D0F23A016205BC5DDAC6B653BE3C7AD5D41718191B2C4F08B"
+  },
+  {
+    "file": "generic-041.png",
+    "label": "Smoothie",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A82125C94BBB4EBFB9697F86C37D1EF9EE2E721F11A05CADB3C8031FD0649A10"
+  },
+  {
+    "file": "generic-042.png",
+    "label": "Tea",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8700D949CBFB04AC3F7C4D462745707203D242E25ADC58527CC22ECDFFE37E4E"
+  },
+  {
+    "file": "generic-043.png",
+    "label": "Hot chocolate",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7CADB8E0477F2D39A6F5287F464F07E3E25CF8769C581ACE92BCAE31F1E3BD9B"
+  },
+  {
+    "file": "generic-044.png",
+    "label": "Lemonade",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0DA22497377657A255D06EC08DF7D381F72B9E3234F0E4D24F1A4347BA6C990E"
+  },
+  {
+    "file": "generic-045.png",
+    "label": "Ice water",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "90C7DE9415642F14F612771A517F70AC6EE835C3119CB7A29E0ADF6BE6B25261"
+  },
+  {
+    "file": "generic-046.png",
+    "label": "Baby bottle",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3A2644A7D358B926DCF710F5832B0430B69CC442B2997D4DB2F35FE34E9F8B3D"
+  },
+  {
+    "file": "generic-047.png",
+    "label": "Sippy cup",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "36CCB6F8237F86CA15AD4DF29F337912A0A1530EBB106EEBB84032B4AC4FBC88"
+  },
+  {
+    "file": "generic-048.png",
+    "label": "Fruit drink",
+    "category": "Drinks",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8F9CEA4D31C47A946BC7DD0A929722A76721944E081B2CADD9DCF5B232A07A6A"
+  },
+  {
+    "file": "generic-049.png",
+    "label": "Shirt",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "213979559AF8888CCC7149A4B293D54CE873042A18914E7887A90E5A0D7C68FC"
+  },
+  {
+    "file": "generic-050.png",
+    "label": "Pants",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9F8C1C7BB8ACD1E8FDE3A844A5D044F24F74F7C8B58B7D23E93E7F2C6F502197"
+  },
+  {
+    "file": "generic-051.png",
+    "label": "Dress",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2CD7B61F567621520E5DB4062541F5640629F1EECD69410282E1BF8FED0ED19D"
+  },
+  {
+    "file": "generic-052.png",
+    "label": "Shoe",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7F57572A478466D0EA8D7804FC65197DCB180FC771704411F19F312448933FB7"
+  },
+  {
+    "file": "generic-053.png",
+    "label": "Sock",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4E6CC4A5185B34B767E4B13C05022B4ACE3FA71D122B1B399B45F1A953FDFEF5"
+  },
+  {
+    "file": "generic-054.png",
+    "label": "Hat",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2978638C0C13418E7DE72C5DAA220F8FB2E496892CC1C5F485FA7500F74F86AD"
+  },
+  {
+    "file": "generic-055.png",
+    "label": "Coat",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "28F41A683685F2717023954FC3016C0AB6A6320A0BE0AC5675AF956805234F5C"
+  },
+  {
+    "file": "generic-056.png",
+    "label": "Backpack",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DC92FBF4CCCFFF13C598D43D60797B71FAA80DDE46DE6C9471494B291B5FFEFC"
+  },
+  {
+    "file": "generic-057.png",
+    "label": "Scarf",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E3F8ADFF1C4E872B5124C8C1E0650E52C4338A345AFF4EAE3C2D91685AA08DFB"
+  },
+  {
+    "file": "generic-058.png",
+    "label": "Glasses",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "45134EA84BA5697D91CF53BFAB864364BC9C9D89D9A081C5E08031FC000C1D92"
+  },
+  {
+    "file": "generic-059.png",
+    "label": "Glove",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "06A5712B7F27D4A129902F0DFED3A946D1AC3F167DE1B15DDC185E67A5183AA0"
+  },
+  {
+    "file": "generic-060.png",
+    "label": "Boot",
+    "category": "Clothing",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CA6D32999AAF616A7D7EFD7D8D87A3A1F50A710B2A8F027239D6DA8AE243CA8E"
+  },
+  {
+    "file": "generic-061.png",
+    "label": "Dog",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FE0936C69BE68ADD530BBE1EC50EB3CE813200D511B7AC33A7022806CAC5A5C5"
+  },
+  {
+    "file": "generic-062.png",
+    "label": "Cat",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0F49086891DE6017A968F4D7B8F3F67A503A414E4452E2FAEBA857996EE9FC49"
+  },
+  {
+    "file": "generic-063.png",
+    "label": "Rabbit",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D7D80E9D2FAD2694722A6DA411DC5DF1BFCA6BA242664DA1A4968564848532E5"
+  },
+  {
+    "file": "generic-064.png",
+    "label": "Bear",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "058A811E80FE425F6EC247EE80BCB32A2B87529C70D860877D1F6173C4BC08BC"
+  },
+  {
+    "file": "generic-065.png",
+    "label": "Fish",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "640B2774FD7C9ED14E17F269D71E1605990569A3FFE49D913E23D0A1B2D61771"
+  },
+  {
+    "file": "generic-066.png",
+    "label": "Bird",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "89E95F6B41665FDEBDC3428D66CA5CC636F9F5BE95DA7790AC4F9E85E235AD03"
+  },
+  {
+    "file": "generic-067.png",
+    "label": "Butterfly",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "45CF7B4ED3DA3C0486C0A9D6DD05DE315F050D15EAFE2E127DC5239DC0229961"
+  },
+  {
+    "file": "generic-068.png",
+    "label": "Turtle",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "88F32CF331B6DDA92C46232401DD8E4DF3BB777405363AF7533A87FCA80CDEE5"
+  },
+  {
+    "file": "generic-069.png",
+    "label": "Elephant",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3CF2A1CBC6F0F6E615B080FA4EB0376F88645A03776B6123E75FE55386F52F69"
+  },
+  {
+    "file": "generic-070.png",
+    "label": "Lion",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FE7A2156AECC689B43E6A359B100F6032BC563D4A1E7788C184D1AF2C9EBCA14"
+  },
+  {
+    "file": "generic-071.png",
+    "label": "Frog",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2C187E2CD1035370AC18751A7AB72E15E93C0FEDA80BDEF971A198DA8C81AD31"
+  },
+  {
+    "file": "generic-072.png",
+    "label": "Cow",
+    "category": "Animals",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1C18189D07752A485FC7AE234C24AA14589BCD17C14932C7B6DA70F574FF875D"
+  },
+  {
+    "file": "generic-073.png",
+    "label": "Ball",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "700418F9B32A02A41E2B993E8D0CD8D8B90F3AAE1817975A332A60F728DC8418"
+  },
+  {
+    "file": "generic-074.png",
+    "label": "Blocks",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "32D72D8E911B750BC957686E9D8D66CB12DFB390054E676E8AC6FFB0ABA2E173"
+  },
+  {
+    "file": "generic-075.png",
+    "label": "Puzzle",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EC3E0E2C22A95F7BFFC1D87BB6E75B7A2257780CC2B754D94BBB65F53766487D"
+  },
+  {
+    "file": "generic-076.png",
+    "label": "Teddy bear",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CBA640DE04334AD2DA04807940FF55525194EC06641E2A3C60DECB2CE04E1F40"
+  },
+  {
+    "file": "generic-077.png",
+    "label": "Doll",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "84AFBBAD7522AB1CA8A9171E0C8C8C332FF5B7CB25B6BC11B967BCB2DBB755A9"
+  },
+  {
+    "file": "generic-078.png",
+    "label": "Bubbles",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F2CD498F0853246FD5C759D598623CA6E13B5B73914F3BEE34CC41D408594412"
+  },
+  {
+    "file": "generic-079.png",
+    "label": "Kite",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C27AE0AAB7E66BCF01439DF5343F9A26D33F4E8F737EB016379440449F300652"
+  },
+  {
+    "file": "generic-080.png",
+    "label": "Drum",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8B89829ABB8BFFB7332DD0272338EEF1A5FC98FCA9E92921326B9B5D40B0DD23"
+  },
+  {
+    "file": "generic-081.png",
+    "label": "Swing",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "12A219823705257B3D264B22646AD6AFBE7297C3652017074882C85399854E54"
+  },
+  {
+    "file": "generic-082.png",
+    "label": "Slide",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F9B97790E8B0F0EC0043DDB3B1ED5A970578776F0AC476B81607541964DDB89C"
+  },
+  {
+    "file": "generic-083.png",
+    "label": "Book",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "68A393F5BD950A5595C6E28CE27EB17C3B8CB1AB05B927F72DF429164417F138"
+  },
+  {
+    "file": "generic-084.png",
+    "label": "Game controller",
+    "category": "Play",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D4CAA80BD7D98FB2742006C89C5784CE5ADBDE29E811DE1DF154EABCFE930543"
+  },
+  {
+    "file": "generic-085.png",
+    "label": "Home",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7CBF81FE5B22C963266B40D933E6DC009B1EA3A12BD8F14A2C5448C0A8590ACF"
+  },
+  {
+    "file": "generic-086.png",
+    "label": "School",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "143CC68A37E05A8F6AE02B06A5EA60B6172EAC3824C7B7843175BB9E9EFB9AC9"
+  },
+  {
+    "file": "generic-087.png",
+    "label": "Hospital",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "714B6ACD3D845701040D4C3D9C8BB9BFD5D1BA57FDC116ABBE9C83BAC5986B9D"
+  },
+  {
+    "file": "generic-088.png",
+    "label": "Playhouse",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9D7802AE09076BFE9C56BEAEF80BE47CD7F7ECF0DA82F3160BE59AAA0DEB6332"
+  },
+  {
+    "file": "generic-089.png",
+    "label": "Park",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6B2E422FA8993AFEDFB7E970B7F13824A2386160E8C88240D9902984E82682DC"
+  },
+  {
+    "file": "generic-090.png",
+    "label": "Beach",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7D690F884D791D298A5E4F6650F0DAF46B5C9AA813FAFE048657CF7DDA7C9AB5"
+  },
+  {
+    "file": "generic-091.png",
+    "label": "Pool",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "04C6221CCCAE099ACA390663BAEFFE244F0EA52FAC3953FA74B30764F5F3C963"
+  },
+  {
+    "file": "generic-092.png",
+    "label": "Library",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F0E0CCE8277DC0B3A310856B6BEC87F9C7631F8A0CACAA35C947BDC1E7B53632"
+  },
+  {
+    "file": "generic-093.png",
+    "label": "Movie theater",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4740DE7ED90C5E38A84395B5F9348DA759CD6C60898E07AD13AAFDC4A59C21AB"
+  },
+  {
+    "file": "generic-094.png",
+    "label": "Community center",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C8B234D729E68FBA5365A4E0A418E08B92BECB14F6CD049FB6B6DF4CF74A2FFA"
+  },
+  {
+    "file": "generic-095.png",
+    "label": "Camping",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7265798027412F8BE1D77BC886FA240A8F618048019600C4C6B410771B29B3C2"
+  },
+  {
+    "file": "generic-096.png",
+    "label": "Museum",
+    "category": "Places",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A30B67553855F171D497A5FE17BC033F9C0F50F45441A4B1B0418A78F386D39B"
+  },
+  {
+    "file": "generic-097.png",
+    "label": "Car",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9AF4C459A849491FC398EC2D5FDA2CFF30288E75BF90273F9CC9AFC222D9092C"
+  },
+  {
+    "file": "generic-098.png",
+    "label": "Bus",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5B4658622B2186B736230C733C6B5CC8E271FA63E09D8C2320B72B7F459B1085"
+  },
+  {
+    "file": "generic-099.png",
+    "label": "Train",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5940D5DE9BF6ADEC93F95FB65C17BBD580CBEBB2722F8AEBB6C18054E7B3A0A6"
+  },
+  {
+    "file": "generic-100.png",
+    "label": "Bicycle",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DE275A1F75C1DA3BBB9092F703A2C01560AF5E0E5A2B0B155F42912F425C8B69"
+  },
+  {
+    "file": "generic-101.png",
+    "label": "Airplane",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3D8174BE019C875E183C8C396B775B7FE00D12192C79053F4646331B4A776F0F"
+  },
+  {
+    "file": "generic-102.png",
+    "label": "Boat",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F6AFD070EC107E346A7B1A6DA1A37C1BCC84D3CA0EAA34EA27CC4F662B2E1302"
+  },
+  {
+    "file": "generic-103.png",
+    "label": "Rocket",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "885AED0E4B57CEEC8E2A754024A6B06325E0B038D7F291960713E234AEEBFC9B"
+  },
+  {
+    "file": "generic-104.png",
+    "label": "Helicopter",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4FBB7D634FB87E72F33FABDF57AD634592A2D572226DEA3717EEE92DFA94B49C"
+  },
+  {
+    "file": "generic-105.png",
+    "label": "Scooter",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "19DD381B626DCD6B10BF9A131AB7B86CA49BE1A6E41A80AA227F2A8555EB0C73"
+  },
+  {
+    "file": "generic-106.png",
+    "label": "Wheelchair",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8D0F88D03EE80D1484376CBDBDE5FFD4623BC15663C64BFBBE95E3E36345BE0C"
+  },
+  {
+    "file": "generic-107.png",
+    "label": "Hot air balloon",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1E18520C6C3508CB0C16D6DC7E92BEBF070627BDBFD0D2BF5477670833BBFCC9"
+  },
+  {
+    "file": "generic-108.png",
+    "label": "Skateboard",
+    "category": "Transport",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7A6A94098C19E15BDAEA60921B2C357B600E902754587FD9FAA3A3A8B580173E"
+  },
+  {
+    "file": "generic-109.png",
+    "label": "Sun",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "084A420090399FB71831E81966F2E2F6E4E5A998AD39DE3C28A8624330487DF5"
+  },
+  {
+    "file": "generic-110.png",
+    "label": "Cloud",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "463EBFE6DC8589A2E43D6AEDD6028AFD4020017B03DDB648E48102A8D7BB41B5"
+  },
+  {
+    "file": "generic-111.png",
+    "label": "Rain",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "159541F1F5F0D1825FAEA0D7383625AD6D900D1F262FC2C66D43DA92D937A81E"
+  },
+  {
+    "file": "generic-112.png",
+    "label": "Snow",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F014AA5EB2B75F091462847E5DA25C2F40B1BBC3C40C5B584B6534EBC85BA106"
+  },
+  {
+    "file": "generic-113.png",
+    "label": "Storm",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3930634A01C98146C87AAF5F331385184DDDDAC24A0BBB54B4E3D98AA1351F02"
+  },
+  {
+    "file": "generic-114.png",
+    "label": "Wind",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DF50CDA7AC0D179684904E9154DD30045D8AFD0317D4C906F781EFD750D44D39"
+  },
+  {
+    "file": "generic-115.png",
+    "label": "Rainbow",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F102908BAF44F279119D8BE234C7D3F7882D91E22D58E4DF4DD7709911180269"
+  },
+  {
+    "file": "generic-116.png",
+    "label": "Moon",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "188AD403C4CEFA345C7B5C664929B0AD1377BB0F53C328723C31BFF7B075305A"
+  },
+  {
+    "file": "generic-117.png",
+    "label": "Star",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E76190792E46D43B2C94A51AC09DA7C64D13B0CFE03C276A92D852E8C3E341E5"
+  },
+  {
+    "file": "generic-118.png",
+    "label": "Water drop",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5847D29847A5C085A49A80517261E269B4FE1E620022BC78B80633B8306ABCD0"
+  },
+  {
+    "file": "generic-119.png",
+    "label": "Hot",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "473B002DFDC2DD41DC95343898E125BB63BD0DA340283929E3A335B86162851B"
+  },
+  {
+    "file": "generic-120.png",
+    "label": "Cold",
+    "category": "Weather",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "47DEE43B93C04A0BF89D95998A290A998B4E2EB64DF0B28C7529CDFEB80C7C8F"
+  },
+  {
+    "file": "generic-121.png",
+    "label": "Head",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C0A7F07527F813A36C36409F1E40F1EAF8D315A1471EE8C236BD876E2B26FCE6"
+  },
+  {
+    "file": "generic-122.png",
+    "label": "Eye",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "27119B7D04DB4933FAF92ACD2C794E403EBC0054D56D157F12E499EE3BDA0AAB"
+  },
+  {
+    "file": "generic-123.png",
+    "label": "Ear",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "308E1120873CD478BF18748DC65719D0DEB658CA6E6AA7F7BD08E7CF07E14478"
+  },
+  {
+    "file": "generic-124.png",
+    "label": "Nose",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "61891CA3BB20CBE61D1834F63A816FAFAF1CBCC12A1218DC996C1EC33BDA20D1"
+  },
+  {
+    "file": "generic-125.png",
+    "label": "Mouth",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2A53C28A91D436C7E8FAC6AB733463F4545565A35F190A9D18C969558CA0DD33"
+  },
+  {
+    "file": "generic-126.png",
+    "label": "Tooth",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E6207B317C3D218A387DACE6A20A998069FC58258437A729E9901DC696603632"
+  },
+  {
+    "file": "generic-127.png",
+    "label": "Hand",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7A2C5F5D09B9B640A3E7F2A9EB99BE28A9F0474B5F4960239576DA8D7B8B6129"
+  },
+  {
+    "file": "generic-128.png",
+    "label": "Foot",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5BF590B5D7894487395AC0B92E4264D76D54857C347E27B903536AED4EE0439A"
+  },
+  {
+    "file": "generic-129.png",
+    "label": "Arm",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D915729718015A18938F364507342BE75D173CCE5EE3336E3912543F2DDC3A9C"
+  },
+  {
+    "file": "generic-130.png",
+    "label": "Leg",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EEA2F6C43D690B58819ECD6106896FE1B00858A2B4FC3B3B345E79FA54C1A3B2"
+  },
+  {
+    "file": "generic-131.png",
+    "label": "Tummy",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DD1017AD9A2EAB01BAE8E5BCACDA6CE5364C8A8CAC765DAF327E814477596E58"
+  },
+  {
+    "file": "generic-132.png",
+    "label": "Heart",
+    "category": "Body",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FA13C6EE58C15A753252BA72CE9BA2D6FA7E839D9D224032DE73D7A73E51D615"
+  },
+  {
+    "file": "generic-133.png",
+    "label": "Soap",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "BD4E9406FD48947078D812E87FE258D251D0EBC22A33B37E9D8F916861172970"
+  },
+  {
+    "file": "generic-134.png",
+    "label": "Bath",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9170F7E7AEF4CD6C14DF7066643D36D01E81A0D4853814A202B66C79F4DD7B84"
+  },
+  {
+    "file": "generic-135.png",
+    "label": "Shower",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8155B1DACAB69F3AF600AF67F9810E33848A47DEF4E36C7A62219AC737E68E12"
+  },
+  {
+    "file": "generic-136.png",
+    "label": "Toilet",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "ECE3273219BC866B2A4B59DDB382235EFDB90A46ACFEFD63A7B436208BB0E6C7"
+  },
+  {
+    "file": "generic-137.png",
+    "label": "Toothbrush",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "37F4800DE784D665076C7FD8D4D36E39D8EB148F65D90F903E017A5A7D084243"
+  },
+  {
+    "file": "generic-138.png",
+    "label": "Hairbrush",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3CF9F1845FB40731567BDFBF96D3E199925E8A21CDD8A0166894177B759A585B"
+  },
+  {
+    "file": "generic-139.png",
+    "label": "Towel",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EDFE512E4654D26BD5502C5A804E7894C13104C1E4EBAD6A283991B1ECD07135"
+  },
+  {
+    "file": "generic-140.png",
+    "label": "First aid",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1E91F4962DB751BA75E20FF4944FD90C70BCFF31B2ADCEE52D809DCDD0B167EA"
+  },
+  {
+    "file": "generic-141.png",
+    "label": "Bandage",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B0C86F4748F448BB8BCEEB7B43D5BBAA1B6A168AAD3F2D259FE7DF810C883BD0"
+  },
+  {
+    "file": "generic-142.png",
+    "label": "Medicine",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "66AFB8837BA038FDE5BC775A0D693AE117E245A25846273774C65D2BA3E63510"
+  },
+  {
+    "file": "generic-143.png",
+    "label": "Pajamas",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3771F1E7DA1C72F4BD5176D1A0305F267778897E3FA2A16753E2795D8F103A87"
+  },
+  {
+    "file": "generic-144.png",
+    "label": "Bed",
+    "category": "Daily care",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "ED85CD57BBCE867193927E04C79A7252CA5A4964BDDB212E5439B0192A991775"
+  },
+  {
+    "file": "generic-145.png",
+    "label": "Stretch",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C684D07E6EF4D8CFD36DB77A5A522394337060D40AF2AAA4E059897388BE70BB"
+  },
+  {
+    "file": "generic-146.png",
+    "label": "Wave",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "85BE510F91471BE60305D8288C8CC54195A3A2CA47F9A6974EFD256E0A2CA39E"
+  },
+  {
+    "file": "generic-147.png",
+    "label": "Point",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "36AE99846408D4F4D2E8B9B63592042C988934B6EFE62D4A6619AD3F27D6D944"
+  },
+  {
+    "file": "generic-148.png",
+    "label": "Hug",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4E99517626FD593A1F002460586BDDBF82462B21E1F5CBCEEDAA5CE3DED23469"
+  },
+  {
+    "file": "generic-149.png",
+    "label": "Read",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FF2F8843641B1A6EF777791795535913798636AF4B9B08D54C60174BF513EF1F"
+  },
+  {
+    "file": "generic-150.png",
+    "label": "Drink",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E8C9965F191AA8D2274D9CFF52AC324089BFC065FA8083B92EFFA4A44611C4CF"
+  },
+  {
+    "file": "generic-151.png",
+    "label": "Eat",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1B6908BF3D246CFD8F5A004F0D1A2146B877279E5C6849D20ED2BD1FC91BEEEB"
+  },
+  {
+    "file": "generic-152.png",
+    "label": "Walk",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "41BDE4D5C9E6E386507D883F6FE8C67D6E6A69A90F3C470290D770D186BF0018"
+  },
+  {
+    "file": "generic-153.png",
+    "label": "Jump",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4DFEB2AFD8F6767A756ADE93B7426F35B061D2F8F729B53C3F45581B1B88EDE5"
+  },
+  {
+    "file": "generic-154.png",
+    "label": "Throw",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "84DAB37D59316E7EC2AE19E89FD795EC6AC07848A930EA92584A2BC3CE6AEB6D"
+  },
+  {
+    "file": "generic-155.png",
+    "label": "Sing",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0559B3E7083C7177B0CDA638EE53F894E494A71C19B89A144E888B07FF0209FA"
+  },
+  {
+    "file": "generic-156.png",
+    "label": "Draw",
+    "category": "Actions",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7BB9F3B56582D5B861C0C7DB840E740374520D64CE47D4E3154269BBAADE56D2"
+  },
+  {
+    "file": "generic-157.png",
+    "label": "Pencil",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "157B5081E8686CBF2896C7E21C038C71DDA3AB630617A5C1BDAFD505452E0885"
+  },
+  {
+    "file": "generic-158.png",
+    "label": "Crayon",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "124259E5FE6B40687833A972629A80298F6DAB384BD06B699C43A06CB9FE2CC1"
+  },
+  {
+    "file": "generic-159.png",
+    "label": "Notebook",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9EF90520853BC5B8C6E9730F75C5C8B5AFF2620A36077350DB0D9A2B0199A921"
+  },
+  {
+    "file": "generic-160.png",
+    "label": "Paper",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F7CD05CA7ECC8F1583E494D7F6C4FD00787C537B799C207D6B0530E2EEBBD4D2"
+  },
+  {
+    "file": "generic-161.png",
+    "label": "Ruler",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CAA5DADDA6F02447267183EF5D60C9668D91378591E40F5FB345D3BD0B6F8F20"
+  },
+  {
+    "file": "generic-162.png",
+    "label": "Scissors",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "28825D10AB438832A8D38F132BE51CFC4A7EDB3C6D5A5AF46B8B95E5A1FFE149"
+  },
+  {
+    "file": "generic-163.png",
+    "label": "Glue",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "66D22503FB4BF6628A7D8FC87AF29E59A7C1FEEB20919D5F3CEFE48571673F5D"
+  },
+  {
+    "file": "generic-164.png",
+    "label": "Box",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "65175CBD3C2BD1A0C420B31F3CB34B212B7C34EEF628561E817BEE4877DF08F1"
+  },
+  {
+    "file": "generic-165.png",
+    "label": "Computer",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5150E277E9509EE76DA30577F3128DB2CB9FAA421BF40B2DFE652E896F9686A7"
+  },
+  {
+    "file": "generic-166.png",
+    "label": "Phone",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "66C2E31FEB8B3B204A0EBF72178AA58083ED448FFCD949D1CA9BAF9343E07C65"
+  },
+  {
+    "file": "generic-167.png",
+    "label": "Clock",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6D99D24CC38F9D349071A85F86BD24196DCE759E036F9B11089DCC073A98A910"
+  },
+  {
+    "file": "generic-168.png",
+    "label": "Calendar",
+    "category": "Everyday objects",
+    "source": "desktop/PlayLink.Rendering/GenericSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "356A7BFB1FAF5BFEA8AB09C4082DEEE3B4C453AF01AA17E0300F1642280A22DD"
+  },
+  {
+    "file": "generic-169.png",
+    "label": "Carrot",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "050FA40BCDE4F7D28BCB76AF3A595DDF741FCCCAE3891C0937E9729CBEF95630"
+  },
+  {
+    "file": "generic-170.png",
+    "label": "Broccoli",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4DC09FF36B50A8B943CCD688AA3F8ADC50B2361BB47ADFA800281C6C60B4BD77"
+  },
+  {
+    "file": "generic-171.png",
+    "label": "Tomato",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2686979A2868DF05DA8236F10568AF704838859EA0E58D506029937A42FC7E98"
+  },
+  {
+    "file": "generic-172.png",
+    "label": "Corn",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C71708086B0A2FFC33115067317963DDA65044FB367B3FAC1F70EE89E5BBD4A9"
+  },
+  {
+    "file": "generic-173.png",
+    "label": "Bell pepper",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3003B14CA35523EC00C4417DEE330ED2BA7DF348FDE9EDC2839FF5A2CF39A4C6"
+  },
+  {
+    "file": "generic-174.png",
+    "label": "Onion",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FA63E30BF7A85B3EA7A2CF839DAE4EDAAC5A764412CC0A7905C164E5E3F6D206"
+  },
+  {
+    "file": "generic-175.png",
+    "label": "Mushroom",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2ED12A290524B9BF8871BB3F4CB429BB099B6F6902F13DF9EFC748B71097ABD9"
+  },
+  {
+    "file": "generic-176.png",
+    "label": "Potato",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "826878A0E976D02C6C1660EDA47B90737D6839AA2215EA31A185C5AA7B9918B2"
+  },
+  {
+    "file": "generic-177.png",
+    "label": "Peas",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "46E8032AEAFD21E5081B000D9442924E8A096000FAD28D852B0C8D0E4F0C000A"
+  },
+  {
+    "file": "generic-178.png",
+    "label": "Lettuce",
+    "category": "Vegetables",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3EDCA61B3507A02CD631B4949680D611AF0BA9F9D19B964B07E224AF3D575C4E"
+  },
+  {
+    "file": "generic-179.png",
+    "label": "Pasta",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C7617601E18ACF1CBBECFC6329D7D0106668AC3D66CD402519FFE50C8A7CC348"
+  },
+  {
+    "file": "generic-180.png",
+    "label": "Cereal",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1B6DB5D96A7A129BC50523ED9CEDE8370C3E74C0B0886BBF1351B0B9B70199AA"
+  },
+  {
+    "file": "generic-181.png",
+    "label": "Burger",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "77301ED64D36AC4FC3F679E48B9026F1654A79DAAE734309504FF25754C072D1"
+  },
+  {
+    "file": "generic-182.png",
+    "label": "Hot dog",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7698199406777FA5F9E9BE38E05D3293A34CDB51AF3867768C0B7851619A5185"
+  },
+  {
+    "file": "generic-183.png",
+    "label": "Salad",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4117944E9E39634E8914683929DB619222F2C75202B1EDC67E1893A1B08BEADE"
+  },
+  {
+    "file": "generic-184.png",
+    "label": "Chicken",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "28BC67AF988EF8FD12F9C073C7519622AD39645E829050418217840A56A079A0"
+  },
+  {
+    "file": "generic-185.png",
+    "label": "Fish meal",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B5CF185DB080D64B1E073A98FD33A309EA280464AF1ADFAAF9534244B7E52149"
+  },
+  {
+    "file": "generic-186.png",
+    "label": "Lunch box",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1E99B6FF82D29B4EACB3F97301E44C4B1E461E111F1506D9691DC56D48BD1ECD"
+  },
+  {
+    "file": "generic-187.png",
+    "label": "Quesadilla",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "843FE47A84DCCB8E6CC77EE2A3E1991CC5A791C9333C518CDA7106CF77596DC1"
+  },
+  {
+    "file": "generic-188.png",
+    "label": "Dinner",
+    "category": "Meals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "152B185BDC95A2E297EADABBBE4407FBEE98DA302890901486491BB684FC0468"
+  },
+  {
+    "file": "generic-189.png",
+    "label": "Cracker",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "13DC9BCD207D470DC8AF33EE47219587F3C92B642759E65295A2885406CCD86E"
+  },
+  {
+    "file": "generic-190.png",
+    "label": "Popcorn",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F87C4DF77CD9B325BC94093B1D11DAD4835FF46DEA33B3DBD299CBBB90337983"
+  },
+  {
+    "file": "generic-191.png",
+    "label": "Snack bar",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A9648C90EFA9C06D1116A3A87A87BF65FC8B9EBF2195FA6FA4857B23BC0F5358"
+  },
+  {
+    "file": "generic-192.png",
+    "label": "Yogurt",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EE99B9A3A1153CA8F32F3D6AA78268546B617BDA212011BF51BC3C12DBD45C92"
+  },
+  {
+    "file": "generic-193.png",
+    "label": "Donut",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A80410329F4EB3BCF7D02F28F9DDA7C87F38107982D1DADDAE95C0A462C850B1"
+  },
+  {
+    "file": "generic-194.png",
+    "label": "Chocolate",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6A7E040CEC37C040EEF0B9F746B827D78CD49DA73FA92AFA30334133E9B8119D"
+  },
+  {
+    "file": "generic-195.png",
+    "label": "Ice pop",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5D1825E02CF1460EBC31EA199586D3CAB1B4A852E320FC2C16FA21A9658297B7"
+  },
+  {
+    "file": "generic-196.png",
+    "label": "Pretzel",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CBD745D7E182E4CB19DC32792E0BFC8E74C81522DEA2A20FB542475C72C40512"
+  },
+  {
+    "file": "generic-197.png",
+    "label": "Muffin",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "59A5FF37DD665CA6F779A186FFEBCFA7D7BDE5544B8F4F5087012AFEB5F217C5"
+  },
+  {
+    "file": "generic-198.png",
+    "label": "Croissant",
+    "category": "Snacks",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EFF0151F53E34284D4EB311E6A8AB67C91A775A37512CBAF9EC03C0CC43F1A9E"
+  },
+  {
+    "file": "generic-199.png",
+    "label": "Plate",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9ED46456258588D3218D6B1DF4D4E3448EC65C50F611EF547A6DDDF101D494C1"
+  },
+  {
+    "file": "generic-200.png",
+    "label": "Bowl",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D0E3D0D435C7047786141C07518DDDD30433A633312AA6D196B09A1CA25AC2E8"
+  },
+  {
+    "file": "generic-201.png",
+    "label": "Spoon",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "458CDD2A9F7A1EECBA8DCCDF639D030D30E5CD68AADFBA851640E0957681EFE3"
+  },
+  {
+    "file": "generic-202.png",
+    "label": "Fork",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "30801F9221558AB15117D2F9286F14C1E0E89890375007BD29CE46AE3A91CD33"
+  },
+  {
+    "file": "generic-203.png",
+    "label": "Cooking pot",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "AB1BEE2EB370FA69A15C53D4F88F9A7E56F9CF1372D3CB766080DC5318AB26A3"
+  },
+  {
+    "file": "generic-204.png",
+    "label": "Frying pan",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1729E4BEE8148CBE8164508B3272F6A4162AEB2594B242D3B6C615C68E75C760"
+  },
+  {
+    "file": "generic-205.png",
+    "label": "Kettle",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C1FB460BF0CDAC83124368881AEFC8C62B103B34C137E5F436E6209F55FBD028"
+  },
+  {
+    "file": "generic-206.png",
+    "label": "Refrigerator",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B6EBB26E5D498AB70E22CB71AFAF2C0C8B5A5694A7AF9766E14E77B144EB72D8"
+  },
+  {
+    "file": "generic-207.png",
+    "label": "Oven",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8F24A1322700317C47057ABCA5253EBCD8C3C5FEAA6A4C5C39D6EE4BA1DAD035"
+  },
+  {
+    "file": "generic-208.png",
+    "label": "Sink",
+    "category": "Kitchen",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "01205D6A992BF81374393FC377C356F8069789BFCA39FC868D3526A9944BE659"
+  },
+  {
+    "file": "generic-209.png",
+    "label": "Bedroom",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4C45C2BF0DEE723A1F6D3AFFFA9917FB934FE54FDD3494C69FEAC5233A5BAEBB"
+  },
+  {
+    "file": "generic-210.png",
+    "label": "Living room",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0235EAC4518A253D0CB0128CEB85B411BC9D3E06D764D304D95F832817E48B6D"
+  },
+  {
+    "file": "generic-211.png",
+    "label": "Kitchen room",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C9203B601D213C194025A5D062AE359291634464E892998B27A640FF0515CE50"
+  },
+  {
+    "file": "generic-212.png",
+    "label": "Bathroom room",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6139EE19FE89CEB5791F9AF11485471CD17DB7ED4D1D7986F76A4160D9A36EB6"
+  },
+  {
+    "file": "generic-213.png",
+    "label": "Dining room",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "11B1DF7EE1A2B00E55D465CF17C14BE648822ACEE9400A03608D2239CAE0EC50"
+  },
+  {
+    "file": "generic-214.png",
+    "label": "Laundry room",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CA3BE1967683D74E646EE251A1B8487E77EAFAE4DF466D32FAB23AD66FAE11D0"
+  },
+  {
+    "file": "generic-215.png",
+    "label": "Garage",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FB5D1F89313A24898FB53CCAA262CFED7C7EFC22181876A6CA21DB992886ACF3"
+  },
+  {
+    "file": "generic-216.png",
+    "label": "Desk",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D09380D044EB4477D1317F751D1AEE1D88A30C10F58547FA065C588C7E0024F8"
+  },
+  {
+    "file": "generic-217.png",
+    "label": "Door",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2518905437E679C50763D192D2047C03FC1046C425FDFD85307AB089F2986478"
+  },
+  {
+    "file": "generic-218.png",
+    "label": "Window",
+    "category": "Rooms and home",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "55E797E8B6E20DBA124222D7E0EEE50CC1D2084F2C925CBB606304297402AAD8"
+  },
+  {
+    "file": "generic-219.png",
+    "label": "Lamp",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CE96CAE97EEBDAB81A8B47227D7ECFA63DBA9CE1DB5E40EC512060EB9347A7D2"
+  },
+  {
+    "file": "generic-220.png",
+    "label": "Television",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0E4EB01E83722E9A74D7A48A3764D139EF0FCEE5B74A189F2A1CF3A06D597F6D"
+  },
+  {
+    "file": "generic-221.png",
+    "label": "Pillow",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C74F8E69E3649C2C4A7991AAB2D6A05612564B2B3DEE7C191B3791A125F3C396"
+  },
+  {
+    "file": "generic-222.png",
+    "label": "Blanket",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B8E869AF08E5112331567ADF22A0A753DA3417553447357B699A877FAADE3D5D"
+  },
+  {
+    "file": "generic-223.png",
+    "label": "Mirror",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8ACEB784206963822C4D8884F2FDFEF812C750DA4558CF39C6F369563B9AE2BB"
+  },
+  {
+    "file": "generic-224.png",
+    "label": "Trash can",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B6760F56FF19BBC0E5D4C20210458E0F9A24B2230DBF2A4270025145CC252ADE"
+  },
+  {
+    "file": "generic-225.png",
+    "label": "Broom",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "37B7306F6FAFA3579CAE87DA64E6C3AE69A8ED5EE49F22CB2EFD013143980535"
+  },
+  {
+    "file": "generic-226.png",
+    "label": "Vacuum",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "ABAE262F8F92C5B1DDAD4FC61FF307869CF1C476CC531351E3B4C5D7209CEB3B"
+  },
+  {
+    "file": "generic-227.png",
+    "label": "Key",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "32D8067559783815A50487578C905F7F09C93AA0C6D634CC4EF84F22927AD292"
+  },
+  {
+    "file": "generic-228.png",
+    "label": "Remote control",
+    "category": "Household objects",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A18CF8F6064DC5EA6C93977A0D66757E747FC514C75ECD287372BD61A712A521"
+  },
+  {
+    "file": "generic-229.png",
+    "label": "Shop",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F1C32F72352CEDB1A771E75FF2126FA3B61F4A4DF97666798D90D06879377FD8"
+  },
+  {
+    "file": "generic-230.png",
+    "label": "Post office",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EC621F3208F1195E964CC690139A12B37E8F7D9FD75AA32651F4D6727EED03CA"
+  },
+  {
+    "file": "generic-231.png",
+    "label": "Fire station",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9AFBD1D1AF0698BCF8A11FF12E67224EC6751DC0553842138A2A5D7D253C54A5"
+  },
+  {
+    "file": "generic-232.png",
+    "label": "Police station",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A91D5C84EE497BB43D16B76F401F2E2767483C1E522567EB3113C5AD595DD4DE"
+  },
+  {
+    "file": "generic-233.png",
+    "label": "Pharmacy",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "15E83FCF8636FA067FBE726D4B6F59DE103C64993199415B4BE033E4F0DA6F98"
+  },
+  {
+    "file": "generic-234.png",
+    "label": "Bank",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C033F34C34E0A42C18A8EE3CC2DAA56997320D6AC24B2C34552555B363409E57"
+  },
+  {
+    "file": "generic-235.png",
+    "label": "Picnic area",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "496BF16208B029AE145E3418F503DB035424F63138410E3DA796B4AB4116F298"
+  },
+  {
+    "file": "generic-236.png",
+    "label": "Zoo",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B7E7455D80F6616C412349420073541CD202D3232705021724A9D4D7553D7867"
+  },
+  {
+    "file": "generic-237.png",
+    "label": "Aquarium",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0D3DE544B5BCF7C3362E1CF3FE649C2447517B0A2A12289F0AAD87A2D02C348B"
+  },
+  {
+    "file": "generic-238.png",
+    "label": "Airport",
+    "category": "Community places",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7F6288E5DCCC3714FB3A99309973982B138F96B7157B94AF53C5DABF173453DB"
+  },
+  {
+    "file": "generic-239.png",
+    "label": "Parent",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "803464ADCD3E2D3FD585DD71FB8CE60121BC67195FFA87648717260110CCCCA5"
+  },
+  {
+    "file": "generic-240.png",
+    "label": "Caregiver",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B1F1585A26B442E4014284E4225A7220BDF3CDD5418E20C56C6EEF180A040271"
+  },
+  {
+    "file": "generic-241.png",
+    "label": "Doctor",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A069B9503681F2E6CCB12A7428497E531EC7993565D30C58EFDF19837BD2E759"
+  },
+  {
+    "file": "generic-242.png",
+    "label": "Teacher",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D824BCEACC5B93846BB5C7AE34E59BA99C669C59CCC90080E330E9338CCF4B09"
+  },
+  {
+    "file": "generic-243.png",
+    "label": "Firefighter",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "656C41070150A8A4BA9386713BE0FD372D51CCE6FCA5A14CA83128017F37B235"
+  },
+  {
+    "file": "generic-244.png",
+    "label": "Police officer",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A7D14EAA7CE6CC6EBED04AC00F819B86AC1D866711569FFEF410324695A4E3D1"
+  },
+  {
+    "file": "generic-245.png",
+    "label": "Cook",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "07C5D987AE0FD38E119AFDBC7E410D9E3B8312209BEA9BE81E2CA62CC2F735F2"
+  },
+  {
+    "file": "generic-246.png",
+    "label": "Builder",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F38BE8903FE20F7C992F2125564FC8E20594461188384F976BFB6C6B4396692F"
+  },
+  {
+    "file": "generic-247.png",
+    "label": "Friends together",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EFD8ADCEC657D8DEA24BF3A0FE393B24579C7C86855087900049474E91C35E43"
+  },
+  {
+    "file": "generic-248.png",
+    "label": "Older adult",
+    "category": "People",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CD12FFD1BC22E7D5EC7F347DBEF5D96720D1C9770BA4365C56B2FC0ADA019CE2"
+  },
+  {
+    "file": "generic-249.png",
+    "label": "Story time",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B38BA8F116CC403EFD1B5CEEF478521531F0F1E349117A473B3B64EC34C7881C"
+  },
+  {
+    "file": "generic-250.png",
+    "label": "Writing",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5C5FC642D770AE28B047AA2743EB43EC619DFBC6D65C295A6605B576A9B0540E"
+  },
+  {
+    "file": "generic-251.png",
+    "label": "Art time",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8326FA935DB2DB9BF733714986442D26E61212A16EB8E801F876C6D73F8DB830"
+  },
+  {
+    "file": "generic-252.png",
+    "label": "Painting",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D1DFC426E383E771D5E0C62F91F3A71FDBF791CB6B368186AEDD92A85E0DD8D3"
+  },
+  {
+    "file": "generic-253.png",
+    "label": "Counting",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F4A777F4E12DBD011FB84935CEE29D3174F5E76C2AE683EAB2C2A444DEC85D55"
+  },
+  {
+    "file": "generic-254.png",
+    "label": "Matching",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "435C64D3E638A332F2B0E5AB67AE915673903A641227AD98FBF58D80334C290B"
+  },
+  {
+    "file": "generic-255.png",
+    "label": "Geography",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F0068796888EC04E01581612E8C715E11074318439EDFEBD37366B5396663FF6"
+  },
+  {
+    "file": "generic-256.png",
+    "label": "Science",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F2CAFF6EB9C301A9ADFB1B3179FE5FEABE14975C385F8B17A9603047FCF41FD3"
+  },
+  {
+    "file": "generic-257.png",
+    "label": "Listening",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6D014F0E88FA12ABA1D88A6F7C5A6F1BF1F9BF1742B8B84CC9290ED3785C0FA2"
+  },
+  {
+    "file": "generic-258.png",
+    "label": "Checklist",
+    "category": "Learning",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "27712EA60C17BF4830249746DD0822EB3AC77210DDE90CEB7F61EBCFFDA0F042"
+  },
+  {
+    "file": "generic-259.png",
+    "label": "Soccer",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6A9233070EFDC1DCD1E04A2F9F187BD3BD0FC34234D40D4F0B7BB0103CA699C9"
+  },
+  {
+    "file": "generic-260.png",
+    "label": "Basketball",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EFCA73B2266CBF758AFDCCC1227B391228471B09752B483A1D97570E2E10D5DA"
+  },
+  {
+    "file": "generic-261.png",
+    "label": "Tennis",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "3342C2AA1D4EACEAAD79D3CDE04A9DEC102BBA2F9C49EBA095432D23DB011C2E"
+  },
+  {
+    "file": "generic-262.png",
+    "label": "Swimming",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "77425937EF557D6FF342218ED285D32720A5C562C0BDBD2D068984D3A0D7CD31"
+  },
+  {
+    "file": "generic-263.png",
+    "label": "Baseball",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "42B46F37D59A71705504E0646E68DF1FB546D92EF48EDF6F1E524FEA85DCCCEF"
+  },
+  {
+    "file": "generic-264.png",
+    "label": "Football",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "57381AA33D551A9BDA0481185C9785E853697EC531672A9F34855836101507E2"
+  },
+  {
+    "file": "generic-265.png",
+    "label": "Exercise weights",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "985D24751ED0FA68F2354835DDBCF693CCF0C73029D1D8D1A55CA9FA07B5E113"
+  },
+  {
+    "file": "generic-266.png",
+    "label": "Roller skating",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F5C4E4A882CE478602B1A3839B6478596FC1F8CBFC972892E8248BAF6368052A"
+  },
+  {
+    "file": "generic-267.png",
+    "label": "Table tennis",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1D5DC7544C52D2E9E37B5C5EE50FBCC2F54DB4D55E4853C646B7544C22ADA2BE"
+  },
+  {
+    "file": "generic-268.png",
+    "label": "Running",
+    "category": "Sports",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2B84A4AC5A2A330279F87818ECE407A6268A16E165FA7135B60BB9A1F825A6B2"
+  },
+  {
+    "file": "generic-269.png",
+    "label": "Flower",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B2AEC653846B935222BD344D136FF662558043C2B2D953034897CD5678B4A895"
+  },
+  {
+    "file": "generic-270.png",
+    "label": "Pine tree",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "37E91823525F360DB2F7BE535D057E0B452396094A9CBD9C23E27548ADE69BBE"
+  },
+  {
+    "file": "generic-271.png",
+    "label": "Mountain",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F1B70D0AABF35ECF2E2F201F28EDADAE0789E4967D6DC06E5AA27B35C08F6CF5"
+  },
+  {
+    "file": "generic-272.png",
+    "label": "River",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7FE638AA4720D179049139D248796AB99F685300DB503F66FC38D207A75F4119"
+  },
+  {
+    "file": "generic-273.png",
+    "label": "Leaf",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "70AFDD512F836EBF3CC97A75A42814B0ED74D10F9F612CAB39837582C4EBCBA9"
+  },
+  {
+    "file": "generic-274.png",
+    "label": "Plant",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "99963AF0020B3610DE01292F01B076D7FA11252E348211E5E7DC97E93FBD63B2"
+  },
+  {
+    "file": "generic-275.png",
+    "label": "Watering can",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "BCCDC7B3D04DB9797801CBD5F875F65CDA51142546722BB347FA9242E4EFA7E3"
+  },
+  {
+    "file": "generic-276.png",
+    "label": "Shovel",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A8752B7EAA6A64006F7C722D6AD2358FDB1EC2652B4CB801B6237E08342D6372"
+  },
+  {
+    "file": "generic-277.png",
+    "label": "Pinwheel",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6ED630BE7285B8A5AC209D5D757398342DB083988B07ECDB88F1A1D7E7D2FADF"
+  },
+  {
+    "file": "generic-278.png",
+    "label": "Campfire",
+    "category": "Outdoors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "638411941E9C081A0FB98FB0CC79C2B201819670240F859A15F654F63AE19765"
+  },
+  {
+    "file": "generic-279.png",
+    "label": "Whale",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "1CD6B2DC905191FA0C6560B27D28CE77ABE4A8792A884E462ECC70B5E760A880"
+  },
+  {
+    "file": "generic-280.png",
+    "label": "Dolphin",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D07AF9D5594BAED3C7252FBFAF24B44CA92116FBF781A26BD874CF470DE2F591"
+  },
+  {
+    "file": "generic-281.png",
+    "label": "Octopus",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "C8DA3A7CC37C9BC868E3777B4133806D6BC4F40A37B83C8FA45D34CB53EC134B"
+  },
+  {
+    "file": "generic-282.png",
+    "label": "Jellyfish",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "36560930D8A73E048A188F7D99068B6B9EDA5DCBFAAB7A0D6003F400073567E7"
+  },
+  {
+    "file": "generic-283.png",
+    "label": "Crab",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2417F78D3428E94121DB0E1B9815AA0DBE96EB8A215277C490FFD131F63D5D60"
+  },
+  {
+    "file": "generic-284.png",
+    "label": "Starfish",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DD8A1F11D9D6399BCF881A9F19CA707B96002D5CEAB36CD3D20E004930D3128C"
+  },
+  {
+    "file": "generic-285.png",
+    "label": "Seashell",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F4372A40A2428D4C0583F879F64ABD7172516D3BCAF47A4C2C3B6B64C97139C5"
+  },
+  {
+    "file": "generic-286.png",
+    "label": "Seahorse",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D552134901C137A98C313FABCB4C9ADBDE9934BBBDDEC2502E2A474B7C4263C3"
+  },
+  {
+    "file": "generic-287.png",
+    "label": "Shark",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "61B755660DEAD34020A7B5E4FCF2F9994FB0A981098A419236E0D6B4F11841EF"
+  },
+  {
+    "file": "generic-288.png",
+    "label": "Coral",
+    "category": "Sea life",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "100DBC83CB0D3298F62F578FF92A948820A78E12B9087BDF8AB753FC7C38EAF2"
+  },
+  {
+    "file": "generic-289.png",
+    "label": "Pig",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A1B9B68505AC0B5D20876CF8DFF7D21C268F1E31FC8B12B86E1AE16311ABBC86"
+  },
+  {
+    "file": "generic-290.png",
+    "label": "Tiger",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A21EC7DDBDD61F2F71F323584486939FA004280E43CFA9BD644690319638A0B6"
+  },
+  {
+    "file": "generic-291.png",
+    "label": "Horse",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9C2F9519AF789F377D590395CF47B7951498189C59E7C9D195758CABC84028EA"
+  },
+  {
+    "file": "generic-292.png",
+    "label": "Sheep",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "31F6D685EAC0219BEABCB7E3629211DB41176B59ECB9041D7F27875BC31AFB80"
+  },
+  {
+    "file": "generic-293.png",
+    "label": "Giraffe",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "604234A4AC04CBC888EAE68FDCA69792C28C6DC616EF25A2AC68A9DA26111B88"
+  },
+  {
+    "file": "generic-294.png",
+    "label": "Koala",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8000E998A8DC116962B2B88EF9B1CC98D11F278A9F4591F009601E99F2BED33C"
+  },
+  {
+    "file": "generic-295.png",
+    "label": "Fox",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0173149185AC03693EC7CE34A731F2EA0E63DA9CB11F37A13B5ED30A9B272C17"
+  },
+  {
+    "file": "generic-296.png",
+    "label": "Penguin",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "DB037D247C415E8F0B968188E3B37ECCC0A6C7E79585D911CEC80335738A2985"
+  },
+  {
+    "file": "generic-297.png",
+    "label": "Owl",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "35EE27F2DB858369FBFF960D40CA7051AAE05A7A771DF2FC3BF6EA5F71056E95"
+  },
+  {
+    "file": "generic-298.png",
+    "label": "Snake",
+    "category": "More animals",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "78E978F513FE4359DC550D1584C3898A32FA6E1F1D9ECAB1518DB9F509F64DB7"
+  },
+  {
+    "file": "generic-299.png",
+    "label": "Ladybug",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9A82A6B6FE5C58F677CE86AFD0CA0B3EAC6D7128D3420F868B00A4478D0F2ED6"
+  },
+  {
+    "file": "generic-300.png",
+    "label": "Bee",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "7CEBFEC33FAD70E867069247FDDAC0D245606A0AF0BB7249EEC92A951C9BEC14"
+  },
+  {
+    "file": "generic-301.png",
+    "label": "Ant",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "BF65BBBBB816903236E8600853B3529F13EDDA801BE525F0FBCA2CB905A49749"
+  },
+  {
+    "file": "generic-302.png",
+    "label": "Spider",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "06ABA4F9A8322BBA78D25F322D4F54805077A8CF4C1A7DA1D50C2D0EF98E1B88"
+  },
+  {
+    "file": "generic-303.png",
+    "label": "Snail",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A2A54BA3E240AD65D3C06F2BB0CCEF73BDD46C3F319E259674E70F2C202897EF"
+  },
+  {
+    "file": "generic-304.png",
+    "label": "Caterpillar",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4DA573491CB9552628C99FB1937B4B959EDEA2B2257411CD3E4191660993C288"
+  },
+  {
+    "file": "generic-305.png",
+    "label": "Dragonfly",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "10E11F563A5C9DA22987F308BC807CFEA7E80F552DF926349927715006BB178F"
+  },
+  {
+    "file": "generic-306.png",
+    "label": "Grasshopper",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0680E8AF71D84C171202333CBEED46E6B9C9680D20D04D8D0C6EAADE7C14681A"
+  },
+  {
+    "file": "generic-307.png",
+    "label": "Beetle",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0C16724308E003425308695A03C5BBA879B21D2AFA2B7391227D40DA1DCF934E"
+  },
+  {
+    "file": "generic-308.png",
+    "label": "Worm",
+    "category": "Small creatures",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "822A12051F8633F337633B4B6486A1A9039703C945449A99721AA581AFD28EE6"
+  },
+  {
+    "file": "generic-309.png",
+    "label": "Tummy hurts",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5199E5527D7CE8CCB7A3ECE62BC83E32631AC7419193ED6083A1FE25BD7CE015"
+  },
+  {
+    "file": "generic-310.png",
+    "label": "Head hurts",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "AE83755A7E2DEEC584177094FF94C9B0BB82558FB02A57937225F4227B76F34A"
+  },
+  {
+    "file": "generic-311.png",
+    "label": "Cold pack",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "275500B075D5036EF68C859C5B0925F8EFD58376C7966BBFBF8EC1E6FD9E5C50"
+  },
+  {
+    "file": "generic-312.png",
+    "label": "Warm pack",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "886321E6BADB37789E531205EF032F04326E3967DCCFEC944584FF270186EAC0"
+  },
+  {
+    "file": "generic-313.png",
+    "label": "Ear defenders",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "09A2ABF067CC312A0655B9501EF577DEBC9DCBD88EA7A5F8C18771344A63ACF7"
+  },
+  {
+    "file": "generic-314.png",
+    "label": "Too loud",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "56C99048345C96C9F625FC0B98432F5D8422BBE4DEE04C3C101D19BBA0E16889"
+  },
+  {
+    "file": "generic-315.png",
+    "label": "Breathe slowly",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "16D94A260B06218944E695AE8E0A32939C051A7F0A5C3B7570C6D123DC3A1D75"
+  },
+  {
+    "file": "generic-316.png",
+    "label": "Tissue",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B213DF93543F19F02C4ACD6625EE3B7FF645794C674DF0E809C119F09C3D2C7D"
+  },
+  {
+    "file": "generic-317.png",
+    "label": "Need space",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "6DE96F007AFB88A2D36860CC6562DFEB68A21C826C393976A8277DE3B8F91112"
+  },
+  {
+    "file": "generic-318.png",
+    "label": "Hold something",
+    "category": "Comfort and needs",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "5C1FC2ED31A03559967FDCA5366E43EC71CC781931B4164FA1B3B1645AE59C18"
+  },
+  {
+    "file": "generic-319.png",
+    "label": "Put in",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "4B1984A1272A3C3C5088CCE0F47154B7BE2AED9DED9EEC0DA48B935F872E72D4"
+  },
+  {
+    "file": "generic-320.png",
+    "label": "Take out",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EB3733CDBC95EC019CF84C9FB41A42958DB87E3961771A987DA6BAA4D31773B5"
+  },
+  {
+    "file": "generic-321.png",
+    "label": "Open",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "21CFAA13D026E208463DCBCF156502138C967C83D535E7859A48BFF4AA48FCDC"
+  },
+  {
+    "file": "generic-322.png",
+    "label": "Close",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9AD8C09775011820605BCE9F0B08534E811AD4B7411FE5386666AE132C8C42AD"
+  },
+  {
+    "file": "generic-323.png",
+    "label": "Push",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FCE00FDB23CD425E0B002D9684A50016A05E666F493904581FBAF52A71C4785F"
+  },
+  {
+    "file": "generic-324.png",
+    "label": "Pull",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A1C1E89A0E4F473C24AFED2FF701754FA5DE09B5238D4FD670211BD977782A05"
+  },
+  {
+    "file": "generic-325.png",
+    "label": "Go in",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "80213C0B68C418FC553E3009CEB77EBD484FBEE9F1A19B796AE128CCFE13AC81"
+  },
+  {
+    "file": "generic-326.png",
+    "label": "Go out",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "2EF43318FABAD500891601F9C2B82595A7822FF403B15C8D29F05A6FA11ECACF"
+  },
+  {
+    "file": "generic-327.png",
+    "label": "Rest quietly",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "19FECF96DF31D2B1D16CCCE3CF9654532445F08262654FB13BD3313C354EE469"
+  },
+  {
+    "file": "generic-328.png",
+    "label": "Celebrate",
+    "category": "Everyday actions",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "70501650AFD41A0CF4DA0A566DAD33D75DB30C5A76AF16B6FAA85A0F5D4E53BC"
+  },
+  {
+    "file": "generic-329.png",
+    "label": "Helmet",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "65A8CF633672A6036AF1986FAB097F75CBF1B69F9CD428B2164A9C8086B5CDC9"
+  },
+  {
+    "file": "generic-330.png",
+    "label": "Umbrella",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "911EAFC673FC71B2B85301110D30557EE96FFA31C77E8FB5FB1330952799D05D"
+  },
+  {
+    "file": "generic-331.png",
+    "label": "Wristwatch",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9C0B75DBC9C63686540DDC981140450C23C265A7165CBFD5EA4BBBF6F05C4783"
+  },
+  {
+    "file": "generic-332.png",
+    "label": "Belt",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "889A563991CE0B1C68289BC10018D787E15644FABB891873AA2E00D894D3D025"
+  },
+  {
+    "file": "generic-333.png",
+    "label": "Tie",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D91727BB2981E133EE1C79A5C51F3D94F133B3E306C5F7A0F7B574D24FD70069"
+  },
+  {
+    "file": "generic-334.png",
+    "label": "Ring",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EB44EFD46B57EAACFE6ABD31854332FB8A8C8A490556094E4A31B4BE8BB058D6"
+  },
+  {
+    "file": "generic-335.png",
+    "label": "Bag",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "24F6F95930F41FA55FBCE8F3A0C81CF5C92DD59A252681AAE0C69D5832C1FCBA"
+  },
+  {
+    "file": "generic-336.png",
+    "label": "Apron",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "982A163F20D07336AC74E4A35648D55B39A9F09A3BFE4ABACF3096377D297975"
+  },
+  {
+    "file": "generic-337.png",
+    "label": "Suspenders",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "30492860EFC05614F3DC7D5A537D18CE0D7B398C9E384458D7AB4523C4A46A5A"
+  },
+  {
+    "file": "generic-338.png",
+    "label": "Life jacket",
+    "category": "Accessories",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "D6ED4D73860C0BD991E74CEC9361DA697209E8AEA8DF61EED17CFA38CBB9A69C"
+  },
+  {
+    "file": "generic-339.png",
+    "label": "Red",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "621EAD8C4F8CD12D6EF60249A5357DBE3AFB4CF6CDFCE04B01E7EDFDD37242D8"
+  },
+  {
+    "file": "generic-340.png",
+    "label": "Blue",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A528DEA288E5E88C63E34BBBD5294467362D827E0D651E2C3C32E4247D9BBBA4"
+  },
+  {
+    "file": "generic-341.png",
+    "label": "Yellow",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "02C38DB401D56CBC2763359E102D9CAA5046ACF049C5919CAFF7B749CD613993"
+  },
+  {
+    "file": "generic-342.png",
+    "label": "Green",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "F86302A9E5CAED46096DCD2D5963D68CC0E792AB1349A5CBD46253BA1D1B06CF"
+  },
+  {
+    "file": "generic-343.png",
+    "label": "Orange color",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "AACFFD489C59970F0EA2B026CC9FF989998D8A2128C28E59A2496AA6C09A65E4"
+  },
+  {
+    "file": "generic-344.png",
+    "label": "Purple",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E24E86151F9BEFD5256EB1B2498A2A9681A8FE3117AFF5C54D0BAA73E2125979"
+  },
+  {
+    "file": "generic-345.png",
+    "label": "Pink",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "926840D3363109E21509C80BE24F424CF9674B086D380DF8AD0C0AF02662BF0E"
+  },
+  {
+    "file": "generic-346.png",
+    "label": "Brown",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E009AA2CD5802DE486D6E07911A7FFFC72C31B67ADC2C184DA4C4062C302068F"
+  },
+  {
+    "file": "generic-347.png",
+    "label": "Black",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "CA51F8BC3E7D65FD217DF2A26226282DEF5050C9A430F5C827397CD1D133A1FD"
+  },
+  {
+    "file": "generic-348.png",
+    "label": "White",
+    "category": "Colors",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E88BCF00D3C8E2D9506948C2C4DFCBE0C30E1B4DEA68E5791A89B99D5A7257EF"
+  },
+  {
+    "file": "generic-349.png",
+    "label": "Circle",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "31F80AAB89841C8D6BD6A2F6CF94D896D3F99642CF1BB316C5A4172418FBDE0E"
+  },
+  {
+    "file": "generic-350.png",
+    "label": "Square",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B5232B5BA620BAB59DFE00E2B85A6277826D637FEA4D92FA2765EEEE892A7A07"
+  },
+  {
+    "file": "generic-351.png",
+    "label": "Triangle",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "448D26E9F6836FD8CFB90B18828C56252C908D8EB381F91B137F4A2F00AF8D90"
+  },
+  {
+    "file": "generic-352.png",
+    "label": "Rectangle",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "FB70898AE6048473E0FC96629169EF785B1D6CCBACB38E3E39E130FBA556A920"
+  },
+  {
+    "file": "generic-353.png",
+    "label": "Oval",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "B9F7BF89CA050DC0D4E0187A4C4541210525D8B8F7EDC91561E02BEB94AC79A4"
+  },
+  {
+    "file": "generic-354.png",
+    "label": "Diamond",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "453B82BC0489F46B4FA9703F14EEA555484E7FEA877DBBFA22BE6D4340471F53"
+  },
+  {
+    "file": "generic-355.png",
+    "label": "Pentagon",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "80A0F985BE76852CBABB4B2D19DA7B9741239666864468C0804C3824F9458863"
+  },
+  {
+    "file": "generic-356.png",
+    "label": "Hexagon",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "8C827EEA88388CC03CDC2AE1AB06255DEF41DAAF26FC4E91CB8DA3918E6414DB"
+  },
+  {
+    "file": "generic-357.png",
+    "label": "Octagon",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A297EDDEFBB936A8F077B5AFBA9FD97F0B7CF698B9FA20181F46288415F0E791"
+  },
+  {
+    "file": "generic-358.png",
+    "label": "Cross shape",
+    "category": "Shapes",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "01670596B177F940C81424D9C266B05DB63C55C06EB55A2115867059BA262C7C"
+  },
+  {
+    "file": "generic-359.png",
+    "label": "One",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E1EE38909B4A3F9E14C3295576C26C878AB4CD0007654117CAA4265CDD3D4BF2"
+  },
+  {
+    "file": "generic-360.png",
+    "label": "Two",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "9CBA91111C9B3FEA1708765F9A1AEFCA65EA56F2C92DBC584AFFC82A2B3ACBE2"
+  },
+  {
+    "file": "generic-361.png",
+    "label": "Three",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "EBC30DBF527EA1EF44AE9BE9434A94B93A3845C0F62B60BBBF43A72D230ADAB9"
+  },
+  {
+    "file": "generic-362.png",
+    "label": "Four",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "AC677B52DF23A0451AAC5A7D44D00091E55C7FDC2BD6989E31A58390CDD436C2"
+  },
+  {
+    "file": "generic-363.png",
+    "label": "Five",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "0CCA081C24AA0351A291241DC0FB367A3C9D5C80056F8E7C8CEC0C3C7057CDA7"
+  },
+  {
+    "file": "generic-364.png",
+    "label": "Six",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "E7F48B41CCA920DB5B0B3AA400AC10E91031BBAFE5487353ACA0A8368C6244D1"
+  },
+  {
+    "file": "generic-365.png",
+    "label": "Seven",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "BA29CC09391327066ECDCE377C91759EB68170887389DA41314BA3C334F739BC"
+  },
+  {
+    "file": "generic-366.png",
+    "label": "Eight",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "59EE6935924ADA87CC15135158976D24615C79452C62C3E77D062A965A6D68D4"
+  },
+  {
+    "file": "generic-367.png",
+    "label": "Nine",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "115956BA07C5DA5C10B00392A7D6B74E0D6A080DC10316AE69CAAC1094450EAF"
+  },
+  {
+    "file": "generic-368.png",
+    "label": "Ten",
+    "category": "Numbers",
+    "source": "desktop/PlayLink.Rendering/AdditionalSymbols.cs",
+    "author": "The Ryann Project contributors",
+    "license": "GPL-3.0",
+    "attribution": "Original PlayLink illustration. Draft vocabulary support; not a validated AAC symbol.",
+    "sha256": "A6497371DA56B3888C18D3280D3A3E799AC5474522CF66BE29E38A1C663EBA56"
+  }
+]

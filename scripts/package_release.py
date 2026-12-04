@@ -20,11 +20,11 @@ required = {'playlink.bin': build/'playlink.bin', 'bootloader.bin': build/'bootl
             'partition-table.bin': build/'partition_table/partition-table.bin'}
 if not all(p.is_file() for p in required.values()):
     raise SystemExit('Build firmware first.')
-version = '0.4.0'
+version = '0.4.5'
 dest = root/'dist'
 dest.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory() as temporary:
-    stage = Path(temporary)/'PlayLink-0.4.0-no-audio'
+    stage = Path(temporary)/f'PlayLink-{version}-no-audio'
     stage.mkdir()
     for name, src in required.items():
         shutil.copy2(src,stage/name)
@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as temporary:
         'Full flash replaces the speech partition with an empty image.\n'
         'For an existing compatible PlayLink installation, app-only flashing preserves its voice.\n'
         'Read the repository docs for recordings, backup, setup and validation status.\n'
-        'Firmware changes are based on the tested 0.4.0 source; this distribution is a no-audio build.\n',encoding='utf-8')
+        'Firmware 0.4.5 has build and host-test validation; physical layout testing is pending.\n',encoding='utf-8')
     subprocess.run(['git','archive','--format=zip','--output',str(stage/'source.zip'),'HEAD'],cwd=root,check=True)
     (stage/'SHA256SUMS.txt').write_text(''.join(
         f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(stage).as_posix()}\n'

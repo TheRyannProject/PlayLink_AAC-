@@ -1,0 +1,432 @@
+﻿[
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "0.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Yes",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "EB991F18DADDA32DD783BFABEF118C484F87E5CF51B82B6E80EF0F7B66791C63"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "1.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "No",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "26239431EA38C293125E54B470941D130C243E0DCDDA3CF905B84759E01DA7E9"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "2.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Hello",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "40FA86C41A6657774ED9D074927350266FF1344E2D52AB617E0CFE9329F2A0D1"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "3.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Okay",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "7F10BF516EAAE42588086995BA47CAA61BA6122376CBCD500F68C8770152DBA3"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "4.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Stop",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "B5500BC2C6C7F35991AEED742427C02BC3A399417E5D0425DE94FBD9CEE04928"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "5.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Bye",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "694A808D7F0CB8274F2637362E5DE7F3CD7D268F8CF6EAC9681CF057AB84D4B4"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "6.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Like",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "7F10BF516EAAE42588086995BA47CAA61BA6122376CBCD500F68C8770152DBA3"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "7.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Dislike",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "15F422F1F2543BD8EADF3197A6D7E89F5527AAFD03AA48790739410C551D1278"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "8.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Thanks",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "DD9251E80BEE308FBFBAA50C6CDCD6B59D19A9DCA7EE42C31B849364FD563245"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "9.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Help",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "1FBE9FE66965990DDBA822C0C8402C3078A7D553477A48632A801BCFDF74CEA1"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "10.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Want",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "18E7C43CD215C292E30C58ADAEBE98EF66B88CE81A0944B472355BBB8D742ED8"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "11.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Break",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "7C5F0CFA02AF5D36F337F40EA3CB71D0CA26E36A637A9A1C71B805C4AC478518"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "12.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Not sure",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "B1E4BD25696420268655EF9B25D3B1A567DEC1443F75E31E418746215DD06CA8"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "13.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Something else",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "28BB337E089A968E71094DA71D6EF0A9425F6D2CAD09F1527CAB46D7E748392A"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "14.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Drink",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "390882B589F1AB7C4B2F58D9BABAC95375C298547F6B96D1A033C44C0325D587"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "15.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Show me",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "679E271E3B5AAF918D6E10D66667550061E421D62BD091975593C251E0CA66B3"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "16.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "More",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "F209A63B506D3DF881600AD8DB482F7B9CA61065B6FC7E84D477D5862FC2D782"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "17.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Bathroom",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "6EA66AC944BC6F06BA293B88CF02561C399FDA89CFBC33C580454C896FAC5B51"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "18.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Play?",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "7601B88B142EABD385F95DA5549CD53330223974232E36C792C26DFA46E557AD"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "19.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "My turn",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "9564FB900BACE6532A9E6AB1878E77EE0C8C63A410817152BCFB2FEF7534BD9B"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "20.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Look",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "36CB2FED6DF03FF2AABA4D0D7F03B110242B324AABDDF4DFE250A39EEA69659D"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "21.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Join in",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "59B3EC4CAC6AE05508C30B84215FF8C46C1CA561085F3E36637DCB357F08B729"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "22.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Your turn",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "3CD057FEEC4B4C4741B6A30F8E407A183B390353BDB062D7687EA0AB57E4E995"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "23.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Fun",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "974A10A41A790FADC3088604A25AD2B836E1824F697C4B0CB836CDD0CAFA2341"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "24.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "New game",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "B887F188C0EDEB7D220CED6AD5A0168D59111B5452F8C767A15D85499F7997BC"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "25.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Take turns",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "5C85208F6D6A0FB0C2D10D3495F606BF59D124EC8BF722247EBAD928DB8958F7"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "26.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Again",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "FED8FB5F2DD1884E18E7DC57CF66C2CDCE3081B3AB5023F214591439517844A3"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "27.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Love",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "0E65C6EE73A025CA1DF26EAF56F231E1774464A852C98FCA521A8E09185B6F59"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "28.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Come here",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "78EA9BEB4BD031374EB84EE2F5F5A2ECAF7231F349A1688B0B0DFBB33CA2CB5D"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "29.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Play with me",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "22D3B42ADA2757B6A958F661F8E8B74E3CC74D342FDC0214E4AB6FF7EAA4F5A0"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "30.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "My name",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "193A9C117705E62F9C2ECF8F369E6E19D5A8065B0D090629B561185B52A2FD9F"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "31.png",
+        "category":  "Current communication pictures",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Hungry",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "8D0AE6DD37AF20EC25724B4B43D8256CA2B0CE48769006C6B3EF9990B1D7CB56"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "32.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Mom",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "83C3C95277AC677313C59BB5CFF8DB441A7D7B21ED63466F3200558A5263EEE1"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "33.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Dad",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "91701DC589F5684F41E6E100162130D4B3499FAE23B612731DB4E7035F744029"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "34.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Grandma",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "D20B0B771BD5A4071F501D7E3A1FBFF87AD41EFC51BFF798F4C79191E574A890"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "35.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Friend A",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "D9390AB457E93938906E8A07FB7206E1E3768EDCBA65DF85BDC00AD45F673A69"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "36.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Grandpa",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "E42B734F50783DDCEE43DBC2EFABA54E832F2AEF6663D23B5B0F6EDF69D5C4E5"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "37.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Younger child",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "3D4A918C6C1A23CC02E1A8E3DDFD63BCF262D8F159875C37B35BC2B5F711A864"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "38.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "GaGa",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "C4221150E59B9B16CFF635E325506ABFD5807829FEF4560932EC50A268E704B3"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "39.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "PaPa",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "AA7AC22D3AEA98D03828BD3A77F34EA3D2268A23E8B4A5E09DC8478C0801F59E"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "40.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Nenaw",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "E6FA3661639E42436F5602C155B4866DD7856A4FCCC5D1BC5B4831AF8E398FBC"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "41.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Friend B",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "D9390AB457E93938906E8A07FB7206E1E3768EDCBA65DF85BDC00AD45F673A69"
+    },
+    {
+        "author":  "The Ryann Project contributors",
+        "license":  "GPL-3.0",
+        "file":  "42.png",
+        "category":  "Current illustrated portraits",
+        "source":  "desktop/Pictures.ps1",
+        "label":  "Friend C",
+        "attribution":  "Original PlayLink trial illustration; not a validated AAC symbol. Illustrated portraits are not photographs.",
+        "sha256":  "69FC9E8023985B5371A9251FEA8E3A3D71719023A80C90391C70A34F6AC5F523"
+    }
+]

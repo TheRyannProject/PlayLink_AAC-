@@ -1,20 +1,26 @@
 """Check publication inputs, catalog, local documentation links and excluded data."""
 import json
+import hashlib
 from pathlib import Path
 import re
 import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
-excluded = {'.git','build','managed_components','.local','dist','__pycache__','.venv'}
+excluded = {'.git','build','managed_components','.local','dist','__pycache__','.venv','bin','obj','TestResults'}
 files = [p for p in root.rglob('*') if p.is_file() and not any(x in excluded for x in p.relative_to(root).parts)]
 errors = []
+firmware_root = root/'desktop/PlayLink.Studio/Assets/Firmware'
+firmware_manifest = json.loads((firmware_root/'manifest.json').read_text())
+generated_firmware = {f"desktop/PlayLink.Studio/Assets/Firmware/{item['file']}": item for item in firmware_manifest['files']}
 for p in files:
     rel = p.relative_to(root).as_posix()
     if p.stat().st_size >= 95*1024*1024:
         errors.append(f'File too large for ordinary Git: {rel}')
     if p.suffix.lower() in {'.bin','.wav','.elf','.log','.bak'}:
-        errors.append(f'Private/generated file in publication tree: {rel}')
+        item = generated_firmware.get(rel)
+        if not item or p.stat().st_size != item['size'] or hashlib.sha256(p.read_bytes()).hexdigest().lower() != item['sha256'].lower():
+            errors.append(f'Private/unverified generated file in publication tree: {rel}')
     if p.suffix.lower() in {'.md','.json','.ps1','.py','.c','.h','.yml','.txt'}:
         text = p.read_text(encoding='utf-8-sig')
         if re.search(r'[A-Z]:[\\/]Users[\\/]|chatgpt\.com/c/|BEGIN (?:RSA |OPENSSH )?PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30,}', text):

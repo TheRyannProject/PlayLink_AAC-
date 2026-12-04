@@ -1,0 +1,21 @@
+name: Studio desktop checks
+on:
+  push:
+    paths: ['desktop/**', 'docs/profile-format/**', '.github/workflows/studio.yml']
+  pull_request:
+    paths: ['desktop/**', 'docs/profile-format/**', '.github/workflows/studio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  studio:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore desktop/PlayLink.Studio/PlayLink.Studio.csproj --configfile desktop/NuGet.Config
+      - run: dotnet restore desktop/PlayLink.Tests/PlayLink.Tests.csproj --configfile desktop/NuGet.Config
+      - run: dotnet build desktop/PlayLink.Studio/PlayLink.Studio.csproj --no-restore -c Release
+      - run: dotnet test desktop/PlayLink.Tests/PlayLink.Tests.csproj --no-restore --logger trx

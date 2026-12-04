@@ -1,0 +1,1 @@
+<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="64" Height="64"><Rectangle Canvas.Left="4" Canvas.Top="17" Width="56" Height="32" RadiusX="1" RadiusY="1" Fill="#83B79B" Stroke="#294C4B" StrokeThickness="2"/></Canvas>

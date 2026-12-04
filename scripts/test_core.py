@@ -23,7 +23,7 @@ compiler = [sys.executable, '-m', 'ziglang', 'cc'] if a.zig else [os.environ.get
 env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(build / 'zig-cache'))
 subprocess.run(compiler + ['-std=c11', '-Wall', '-Wextra', '-Werror', '-O1',
     '-I'+str(core/'include'), '-I'+str(cjson), str(root/'firmware/tests/test_core.c'),
-    *[str(core/f) for f in ('wav.c','phrases.c','interaction.c')], str(cjson/'cJSON.c'),
+    *[str(core/f) for f in ('wav.c','phrases.c','interaction.c','display.c')], str(cjson/'cJSON.c'),
     '-o', str(exe)], check=True, env=env)
 subprocess.run([str(exe)], check=True)
 recordings = list((root/'firmware/assets/demo_audio').glob('*.wav'))
@@ -31,3 +31,10 @@ if recordings:
     subprocess.run([str(exe), *map(str, recordings)], check=True)
 else:
     print('No local WAV files supplied; recording validation skipped (public source is audio-free).')
+
+settings_exe = build / ('test_settings.exe' if os.name == 'nt' else 'test_settings')
+subprocess.run(compiler + ['-std=c11', '-Wall', '-Wextra', '-Werror', '-O1',
+    '-I'+str(root/'firmware/tests/settings_stubs'), '-I'+str(root/'firmware/main'),
+    '-I'+str(core/'include'), str(root/'firmware/tests/test_settings.c'),
+    str(root/'firmware/main/settings.c'), '-o', str(settings_exe)], check=True, env=env)
+subprocess.run([str(settings_exe)], check=True)

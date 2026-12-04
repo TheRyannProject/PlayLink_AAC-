@@ -9,3 +9,6 @@
 *.png binary
 *.sc binary
 *.stl binary
+
+*.pdf binary
+*.ico binary

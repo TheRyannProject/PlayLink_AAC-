@@ -1,0 +1,1 @@
+<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="64" Height="64"><Ellipse Canvas.Left="4" Canvas.Top="10" Width="56" Height="46" Fill="#80B9D0" Stroke="#294C4B" StrokeThickness="2"/><Ellipse Canvas.Left="11" Canvas.Top="15" Width="42" Height="36" Fill="#F6E6C6" Stroke="#294C4B" StrokeThickness="2"/></Canvas>

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.5",
+  "boardId": "waveshare-esp32-s3-touch-lcd-1.83",
+  "boardName": "Waveshare ESP32-S3-Touch-LCD-1.83",
+  "chip": "ESP32-S3",
+  "flashBytes": 16777216,
+  "files": [
+    {
+      "file": "bootloader.bin",
+      "offset": 0,
+      "kind": "bootloader",
+      "size": 22288,
+      "sha256": "7a55e5e65c8385bfb686b02873e4e63e3cadc0c19d1498416767809e4d31c349",
+      "md5": "8070675f4d9f52d2e31d2d3ad34df558"
+    },
+    {
+      "file": "partition-table.bin",
+      "offset": 32768,
+      "kind": "partitions",
+      "size": 3072,
+      "sha256": "cbac5d2e7bc7db4c1c70ccc11ae305a850765d79cfb9f5bfcba665b61cc71596",
+      "md5": "11e3839b744314805e8a9d5937baebde"
+    },
+    {
+      "file": "playlink.bin",
+      "offset": 65536,
+      "kind": "application",
+      "size": 1511712,
+      "sha256": "fbab8049045186fec4b6f0e4e01e00cd7861b4fa35e7ca46ae61222c8fb820ca",
+      "md5": "8775b157b4590a7b96ef78468bb47893"
+    },
+    {
+      "file": "speech.bin",
+      "offset": 4259840,
+      "kind": "speech",
+      "size": 4194304,
+      "sha256": "59f317f072276dbf00704347953f96faa5952558b4604b855850699d2cf49fa0",
+      "md5": "fac62a20de9c5acd281658df2d76ef0f"
+    },
+    {
+      "file": "new-settings.bin",
+      "offset": 36864,
+      "kind": "new-settings",
+      "size": 28672,
+      "sha256": "1a18623767da32c6945d41d1ee5c0535776239517ee7e6aa14a313e06bc7a4bb",
+      "md5": "4fc15162ee25093ad4ba8ae9142aebac"
+    }
+  ]
+}

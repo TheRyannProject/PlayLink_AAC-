@@ -27,3 +27,17 @@ typedef struct { bool candidate, stable, armed; uint32_t changed; } pl_button;
 /* One event per debounced press; a held button never repeats. */
 bool pl_button_poll(pl_button *button, bool pressed, uint32_t now);
 bool pl_idle_due(uint32_t now, uint32_t last_activity, unsigned seconds, bool busy);
+
+/* Strict board-specific display.json; failure preserves the caller value. */
+bool pl_display_parse(const char *json, bool *high_contrast);
+
+/* Display-only modes; source pictures remain unchanged. */
+typedef enum { PL_VIEW_ORIGINAL, PL_VIEW_HIGH_CONTRAST, PL_VIEW_WHITE_BLACK, PL_VIEW_YELLOW_BLACK, PL_VIEW_COUNT } pl_display_mode;
+bool pl_display_pixels(uint8_t *bgra, size_t bytes, pl_display_mode mode);
+
+/* Layout is a view over the unchanged four-slot catalog. */
+static inline bool pl_layout_valid(unsigned count) { return count==1 || count==4 || count==6; }
+unsigned pl_layout_page_count(const pl_catalog *c,const char *cat,unsigned count);
+const pl_phrase *pl_layout_slot(const pl_catalog *c,const char *cat,unsigned page,unsigned slot,unsigned count);
+/* Strict, bounded USB command; count 0 means GET. */
+bool pl_config_command(const char *line,char nonce[17],unsigned *count);

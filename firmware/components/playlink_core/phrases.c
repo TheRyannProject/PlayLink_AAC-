@@ -82,3 +82,31 @@ const pl_phrase *pl_slot(const pl_catalog *c,const char *cat,unsigned page,unsig
     for (unsigned i=0;i<c->count;i++) if (c->items[i].enabled && !strcmp(cat,c->items[i].category) && c->items[i].page==page && c->items[i].position==slot) return &c->items[i];
     return NULL;
 }
+
+unsigned pl_layout_page_count(const pl_catalog *c,const char *cat,unsigned count) {
+    if(!pl_layout_valid(count)) return 1;
+    if(count==4) return pl_page_count(c,cat);
+    if(!cat) cat="home";
+    unsigned n=0;
+    for(unsigned i=0;i<c->count;i++) if(c->items[i].enabled && !strcmp(cat,c->items[i].category)) n++;
+    return n?(n+count-1)/count:1;
+}
+const pl_phrase *pl_layout_slot(const pl_catalog *c,const char *cat,unsigned page,unsigned slot,unsigned count) {
+    if(!pl_layout_valid(count) || slot>=count || page>=pl_layout_page_count(c,cat,count)) return NULL;
+    if(count==4) return pl_slot(c,cat,page,slot);
+    unsigned n=0,target=page*count+slot;
+    for(unsigned p=0;p<PL_MAX_PAGES;p++) for(unsigned s=0;s<4;s++) {
+        const pl_phrase *item=pl_slot(c,cat,p,s);
+        if(item && n++==target) return item;
+    }
+    return NULL;
+}
+bool pl_config_command(const char *line,char nonce[17],unsigned *count) {
+    size_t n=strlen(line);
+    if(n<26 || n>31 || strncmp(line,"PLCFG ",6) || line[22]!=' ') return false;
+    for(unsigned i=6;i<22;i++) if(!isxdigit((unsigned char)line[i])) return false;
+    if(!strcmp(line+23,"GET")) *count=0;
+    else if(n==31 && !strncmp(line+23,"LAYOUT ",7) && (line[30]=='1' || line[30]=='4' || line[30]=='6')) *count=(unsigned)(line[30]-'0');
+    else return false;
+    memcpy(nonce,line+6,16);nonce[16]=0;return true;
+}

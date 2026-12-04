@@ -1,0 +1,1 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../PlayLink.Core/PlayLink.Core.csproj" /><PackageReference Include="System.Speech" Version="10.0.0" /></ItemGroup></Project>

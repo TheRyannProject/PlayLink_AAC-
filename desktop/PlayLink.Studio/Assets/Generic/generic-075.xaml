@@ -1,0 +1,1 @@
+<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="64" Height="64"><Path Data="M8,10 L25,10 C19,-1 42,-1 35,10 L53,10 L53,26 C65,20 65,44 53,37 L53,55 L35,55 C42,43 19,43 25,55 L8,55 L8,37 C20,44 20,20 8,26 Z" Fill="#83B79B" Stroke="#294C4B" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas>

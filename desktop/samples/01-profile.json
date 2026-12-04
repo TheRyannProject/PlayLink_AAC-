@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "id": "3dec98d4d30e45379af75c50d4a2fe74",
+  "revision": 0,
+  "displayName": "Fictional basic communication",
+  "language": "en-US",
+  "homeFolderId": "b39599c65ccb4c2d9b4019ac0df6c7b2",
+  "pictureAssetId": null,
+  "applicationVersion": "0.1.0",
+  "minimumFirmwareVersion": null,
+  "voice": {
+    "name": "",
+    "rate": 0,
+    "volume": 70
+  },
+  "folders": [
+    {
+      "id": "b39599c65ccb4c2d9b4019ac0df6c7b2",
+      "name": "Home",
+      "pages": [
+        {
+          "id": "a8b8877788af47499ecc0678b393ed1f",
+          "slots": [
+            "02ca6d7f96914ddf90919b2a4a5f2c30",
+            "c0750d18a0694dd5a58ce7425abe1b81",
+            "ea586fc5d6e74430b7d4f7784278d591",
+            "1a04ada64cc84cae8a862c26bed469bf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4de612d63b2740028f4a9143b94e1e86",
+      "name": "People",
+      "pages": [
+        {
+          "id": "f542b91e9eba4579917e98ddf63ea6bf",
+          "slots": [
+            "52974986fbd8438199b7a96a6080241e",
+            "e7d4c2e14aa348e1b147bf37e284daf3",
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f68b5356d8644e03bf96b2ea2e87bd74",
+      "name": "Family",
+      "pages": [
+        {
+          "id": "1248f51aa5c34207a54976006854ede8",
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "061994ba51c84513adb6b0de6747bec6",
+      "name": "Friends",
+      "pages": [
+        {
+          "id": "9aef0e1e6d71469f963ffeed562d82f7",
+          "slots": [
+            null,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d48804ec05aa497cbe84abe8e1566fb1",
+      "name": "I need",
+      "pages": [
+        {
+          "id": "0f78dfdaf5624dfa8e2ffa18a39f6071",
+          "slots": [
+            "ed8b2f9d222f461ca63fb9d20dc4e7bb",
+            "3bbbaacf64c14aca8521dc257460b273",
+            "657ae4c6ed024c1f903e04521b577b5e",
+            "98582c52a1784504b4ee56d2b89d5bb7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3fa48228bf55414fa5629eacc4d00a4b",
+      "name": "Let\u0027s play",
+      "pages": [
+        {
+          "id": "c26d83379ade4a9abc835ade21af699a",
+          "slots": [
+            "3fca062f52a2406c94ca64ecd69a75e5",
+            "016a5c675ef947f18f904ea0b0f81961",
+            "73c1ad442c9749d7b4dbd7e4d410c32a",
+            "39d7fe0572614513832c90cce51df0f1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7e4dbb0e8b0146808d1385b827c25eb4",
+      "name": "Talk",
+      "pages": [
+        {
+          "id": "9bc13108856d4882be88f0e9e991df0f",
+          "slots": [
+            "700d09f7d0234876a7bb2f8d80cbd3dd",
+            "5fc7789624ff45fca0827ed6f267b73b",
+            "154e518bf25a4e5cad41badf5b040b38",
+            "ec22bfa1172645178c1ca35a5f6e5200"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "id": "02ca6d7f96914ddf90919b2a4a5f2c30",
+      "label": "People",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "4de612d63b2740028f4a9143b94e1e86",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "52974986fbd8438199b7a96a6080241e",
+      "label": "Family",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "f68b5356d8644e03bf96b2ea2e87bd74",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "e7d4c2e14aa348e1b147bf37e284daf3",
+      "label": "Friends",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "061994ba51c84513adb6b0de6747bec6",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "c0750d18a0694dd5a58ce7425abe1b81",
+      "label": "I need",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "d48804ec05aa497cbe84abe8e1566fb1",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "ed8b2f9d222f461ca63fb9d20dc4e7bb",
+      "label": "Water",
+      "kind": "Phrase",
+      "phrase": "Can I please have some water?",
+      "targetFolderId": null,
+      "imageAssetId": "65ad8b1b87be4a5caa387486645e7567",
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "3bbbaacf64c14aca8521dc257460b273",
+      "label": "Food",
+      "kind": "Phrase",
+      "phrase": "Food",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "657ae4c6ed024c1f903e04521b577b5e",
+      "label": "Bathroom",
+      "kind": "Phrase",
+      "phrase": "Bathroom",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "98582c52a1784504b4ee56d2b89d5bb7",
+      "label": "Help",
+      "kind": "Phrase",
+      "phrase": "Help",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "ea586fc5d6e74430b7d4f7784278d591",
+      "label": "Let\u0027s play",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "3fa48228bf55414fa5629eacc4d00a4b",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "3fca062f52a2406c94ca64ecd69a75e5",
+      "label": "Play with me",
+      "kind": "Phrase",
+      "phrase": "Play with me",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "016a5c675ef947f18f904ea0b0f81961",
+      "label": "Outside",
+      "kind": "Phrase",
+      "phrase": "Outside",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "73c1ad442c9749d7b4dbd7e4d410c32a",
+      "label": "Toys",
+      "kind": "Phrase",
+      "phrase": "Toys",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "39d7fe0572614513832c90cce51df0f1",
+      "label": "More",
+      "kind": "Phrase",
+      "phrase": "More",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "1a04ada64cc84cae8a862c26bed469bf",
+      "label": "Talk",
+      "kind": "Folder",
+      "phrase": "",
+      "targetFolderId": "7e4dbb0e8b0146808d1385b827c25eb4",
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "700d09f7d0234876a7bb2f8d80cbd3dd",
+      "label": "Yes",
+      "kind": "Phrase",
+      "phrase": "Yes",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "5fc7789624ff45fca0827ed6f267b73b",
+      "label": "No",
+      "kind": "Phrase",
+      "phrase": "No",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "154e518bf25a4e5cad41badf5b040b38",
+      "label": "Stop",
+      "kind": "Phrase",
+      "phrase": "Stop",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    },
+    {
+      "id": "ec22bfa1172645178c1ca35a5f6e5200",
+      "label": "Hello",
+      "kind": "Phrase",
+      "phrase": "Hello",
+      "targetFolderId": null,
+      "imageAssetId": null,
+      "audioAssetId": null,
+      "background": "#E7F0EB",
+      "foreground": "#163D3B",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "size": 1
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "65ad8b1b87be4a5caa387486645e7567",
+      "fileName": "assets/images/65ad8b1b87be4a5caa387486645e7567.png",
+      "mediaType": "image/png",
+      "sha256": "45349F9938E649CE73C1444D8CECFC46FBC43D4E40A2C039F249D03DC8C983B1",
+      "source": "PlayLink GenericSymbols.cs",
+      "author": "The Ryann Project contributors",
+      "license": "GPL-3.0",
+      "attribution": "Original draft PlayLink illustration"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:playlink:profile:1",
+  "title": "PlayLink master profile version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "revision", "displayName", "language", "homeFolderId", "pictureAssetId", "applicationVersion", "minimumFirmwareVersion", "voice", "folders", "tiles", "assets"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "displayName": {"$ref": "#/$defs/name"},
+    "language": {"type": "string", "minLength": 1, "maxLength": 35},
+    "homeFolderId": {"$ref": "#/$defs/id"},
+    "pictureAssetId": {"$ref": "#/$defs/nullableId"},
+    "applicationVersion": {"type": "string", "minLength": 1, "maxLength": 80},
+    "minimumFirmwareVersion": {"type": ["string", "null"], "maxLength": 80},
+    "voice": {
+      "type": "object", "additionalProperties": false, "required": ["name", "rate", "volume"],
+      "properties": {"name": {"type": "string", "maxLength": 300}, "rate": {"type": "integer", "minimum": -10, "maximum": 10}, "volume": {"type": "integer", "minimum": 0, "maximum": 100}}
+    },
+    "folders": {"type": "array", "minItems": 1, "maxItems": 256, "items": {"$ref": "#/$defs/folder"}},
+    "tiles": {"type": "array", "maxItems": 2048, "items": {"$ref": "#/$defs/tile"}},
+    "assets": {"type": "array", "maxItems": 512, "items": {"$ref": "#/$defs/asset"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "nullableId": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "name": {"type": "string", "minLength": 1, "maxLength": 80, "pattern": "\\S"},
+    "color": {"type": "string", "pattern": "^#[A-Fa-f0-9]{6}$"},
+    "folder": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "pages"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/name"}, "pages": {"type": "array", "minItems": 1, "maxItems": 512, "items": {"$ref": "#/$defs/page"}}}
+    },
+    "page": {
+      "type": "object", "additionalProperties": false, "required": ["id", "slots"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "slots": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"$ref": "#/$defs/nullableId"}}}
+    },
+    "tile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "kind", "phrase", "targetFolderId", "imageAssetId", "audioAssetId", "background", "foreground", "crop"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "label": {"$ref": "#/$defs/name"}, "kind": {"enum": ["Phrase", "Folder"]},
+        "phrase": {"type": "string", "maxLength": 500}, "targetFolderId": {"$ref": "#/$defs/nullableId"}, "imageAssetId": {"$ref": "#/$defs/nullableId"}, "audioAssetId": {"$ref": "#/$defs/nullableId"},
+        "background": {"$ref": "#/$defs/color"}, "foreground": {"$ref": "#/$defs/color"},
+        "crop": {"type": "object", "additionalProperties": false, "required": ["x", "y", "size"], "properties": {"x": {"type": "number", "minimum": 0, "maximum": 1}, "y": {"type": "number", "minimum": 0, "maximum": 1}, "size": {"type": "number", "minimum": 0.2, "maximum": 1}}}
+      },
+      "allOf": [{"if": {"properties": {"kind": {"const": "Folder"}}}, "then": {"properties": {"targetFolderId": {"$ref": "#/$defs/id"}}}, "else": {"properties": {"targetFolderId": {"type": "null"}}}}]
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["id", "fileName", "mediaType", "sha256", "source", "author", "license", "attribution"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "fileName": {"type": "string", "pattern": "^assets/(images/[a-f0-9]{32}\\.(png|jpg)|audio/[a-f0-9]{32}\\.wav)$"},
+        "mediaType": {"enum": ["image/png", "image/jpeg", "audio/wav"]}, "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "source": {"type": "string", "minLength": 1, "maxLength": 300}, "author": {"type": "string", "minLength": 1, "maxLength": 300}, "license": {"type": "string", "minLength": 1, "maxLength": 300}, "attribution": {"type": "string", "maxLength": 1000}
+      }
+    }
+  }
+}

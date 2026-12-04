@@ -1,0 +1,25 @@
+@echo off
+if exist "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-FourViews\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-FourViews\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-Clean\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Clean\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-Portable\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Portable\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-device-screen\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-device-screen\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-simple\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-simple\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-vision\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-vision\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-400\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-400\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio-update\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-update\PlayLink.Studio.exe"
+) else if exist "%~dp0..\dist\PlayLink-Studio\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio\PlayLink.Studio.exe"
+) else (
+  echo PlayLink Studio has not been published. See desktop\STUDIO-README.md for build instructions.
+  pause
+)
