@@ -31,7 +31,8 @@ esp_err_t nvs_set_blob(nvs_handle_t h,const char *key,const void *data,size_t si
 esp_err_t nvs_commit(nvs_handle_t h) {
     (void)h; if(commit_error) return commit_error;
     if(blob_pending) { memcpy(stored,pending,12); stored_size=12; }
-    if(layout_pending) stored_layout=pending_layout; return ESP_OK;
+    if(layout_pending) stored_layout=pending_layout;
+    return ESP_OK;
 }
 void nvs_close(nvs_handle_t h) { (void)h;blob_pending=layout_pending=false; }
 esp_err_t nvs_set_u8(nvs_handle_t h,const char *key,uint8_t value) { (void)h;assert(!strcmp(key,"layout"));if(write_error)return write_error;pending_layout=value;layout_pending=true;return ESP_OK; }
