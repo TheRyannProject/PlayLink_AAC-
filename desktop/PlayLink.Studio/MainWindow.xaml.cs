@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -20,8 +20,8 @@ public partial class MainWindow : Window
     public StudioViewModel VM { get; }
     private bool rendering;
     public sealed record NavigationItem(string Label, string Section);
-    private static readonly NavigationItem[] MainSections = [new("Home", "Dashboard"), new("Edit board", "Communication Editor"), new("Pictures", "Photos & Symbols"), new("Try it", "Watch Preview")];
-    private static readonly NavigationItem[] OtherSections = [new("Profiles", "Profiles"), new("Voice", "Phrases & Voice"), new("Backups", "Backup & Restore"), new("Display", "Settings"), new("Device", "Device & Sync"), new("Help", "Help & Safety")];
+    private static readonly NavigationItem[] MainSections = [new("Home", "Dashboard"), new("Edit board", "Communication Editor"), new("Try it", "Watch Preview"), new("Send to watch", "Device & Sync")];
+    private static readonly NavigationItem[] OtherSections = [new("Saved boards", "Profiles"), new("Choose a picture", "Photos & Symbols"), new("Voice", "Phrases & Voice"), new("Backups", "Backup & Restore"), new("Display", "Settings"), new("Help", "Help & Safety")];
     private string pictureSearch = "";
     private string pictureCategory = "All categories";
     public MainWindow(StudioViewModel vm)
@@ -70,6 +70,11 @@ public partial class MainWindow : Window
         else { MoreNavigation.IsExpanded = true; SecondaryNavigation.SelectedItem = item; }
     }
     private void Save(object sender, RoutedEventArgs e) => Run(VM.Save);
+    private void OpenSettingsMenu(object sender,RoutedEventArgs e) { var b=(Button)sender; b.ContextMenu.PlacementTarget=b; b.ContextMenu.Placement=PlacementMode.Bottom; b.ContextMenu.IsOpen=true; }
+    private void ChooseSettingsPage(object sender,RoutedEventArgs e) => Go((string)((MenuItem)sender).Tag);
+    private void SetupWatch(object sender,RoutedEventArgs e) => Run(OpenFirmwareSetup);
+    private void CopyWatchBoard(object sender,RoutedEventArgs e) => Run(OpenBoardImport);
+    private Button Primary(string label,Action action,bool enabled=true) { var b=Button(label,action,enabled); b.Background=new SolidColorBrush(Color.FromRgb(0,102,204)); b.Foreground=Brushes.White; b.BorderBrush=b.Background; b.FontWeight=FontWeights.SemiBold; return b; }
     private static TextBlock Text(string text, double size = 15) => new() { Text = text, FontSize = size, Margin = new(0, 0, 0, 10) };
     private static StackPanel Stack(params UIElement[] children) { var p = new StackPanel(); foreach (var child in children) p.Children.Add(child); return p; }
     private static WrapPanel Row(params UIElement[] children) { var p = new WrapPanel(); foreach (var child in children) p.Children.Add(child); return p; }
@@ -95,7 +100,8 @@ public partial class MainWindow : Window
         {
             SizeWorkspace();
             PageTitle.Text = MainSections.Concat(OtherSections).Single(x => x.Section == VM.Section).Label;
-            PageIntro.Text = VM.Section switch { "Dashboard" => "Different needs. Different devices. Shared possibilities.", "Communication Editor" => "Choose a tile to change its words or picture.", "Watch Preview" => "Tap a picture to speak or open a folder.", "Photos & Symbols" => "Your original photographs stay on this computer. Cropping creates a separate preview.", _ => "Personalize locally, at your own pace." };
+            SaveButton.Visibility=VM.Document is null || (VM.Section=="Communication Editor" && VM.SelectedTile is not null)?Visibility.Collapsed:Visibility.Visible;
+            PageIntro.Text = VM.Section switch { "Dashboard" => "A few familiar pictures. More ways to connect.", "Communication Editor" => "Choose a picture to edit it. Drag pictures onto each other to swap places.", "Watch Preview" => "Tap a picture to speak or open a folder.", "Photos & Symbols" => "Your original photographs stay on this computer. Cropping creates a separate preview.", "Device & Sync" => "Your board, ready to take along.", _ => "" };
             Workspace.Content = VM.Section switch
             {
                 "Dashboard" => Dashboard(), "Profiles" => Profiles(), "Communication Editor" => EditorView(), "Photos & Symbols" => Photos(), "Phrases & Voice" => Voice(), "Watch Preview" => Watch(), "Device & Sync" => Devices(), "Backup & Restore" => Backups(), "Settings" => Settings(), _ => Help()
@@ -105,19 +111,22 @@ public partial class MainWindow : Window
     }
     private void SizeWorkspace()
     {
-        var width = Math.Max(600, ActualWidth - 292);
+        var width = Math.Min(1040, Math.Max(600, ActualWidth - 104));
         Workspace.Width = width;
         PageIntro.MaxWidth = width;
     }
-    private UIElement NeedProfile() => Card(Stack(Text("First, create or open a communication profile.", 20), Button("Go to profiles", () => Go("Profiles"))));
+    private UIElement NeedProfile() => Card(Stack(Text("Let's start with a board.",24),Text("A board is a set of pictures and words for your watch."),Primary("Create a board",CreateWizard),Button("Open a saved board",()=>Go("Profiles"))));
     private UIElement Dashboard()
     {
-        var content = Stack(Card(Stack(Text(VM.Document?.Profile.DisplayName ?? "Welcome to PlayLink", 26),
-
-            VM.Document is null ? Button("Create your first profile", CreateWizard) : Button("Edit board", () => Go("Communication Editor")),
-            Row(Button("Open a profile", () => Go("Profiles")), Button("Try it", () => Go("Watch Preview"), VM.Document is not null)))));
-        content.Children.Add(Button("Set up or update PlayLink",OpenFirmwareSetup));
-        content.Children.Add(Button("How to use PlayLink (PDF)",OpenGuide));
+        var content=Stack();content.MaxWidth=680;content.HorizontalAlignment=HorizontalAlignment.Left;
+        if(VM.Document is not null) {
+            content.Children.Add(Card(Stack(Text(VM.Document.Profile.DisplayName,28),Text("Make the words and pictures feel familiar."),Primary("Edit this board",()=>Go("Communication Editor")),Button("Choose another board",()=>Go("Profiles")))));
+        } else {
+            content.Children.Add(Card(Stack(Text("Make a board for someone you love.",28),Text("Start with familiar choices. Change any picture or word."),Primary("Create a board",CreateWizard),Button("Use the board already on my watch",OpenBoardImport))));
+            foreach(var entry in VM.Store.List().OrderByDescending(x=>x.Modified).Take(3))
+                content.Children.Add(Button("Open "+entry.Name,()=>{if(CanLeave()){VM.Open(entry.Id);Go("Communication Editor");}}));
+        }
+        content.Children.Add(Text("Everything stays on this computer. No account needed.",13));
         return content;
     }
     private UIElement Profiles()
@@ -200,13 +209,13 @@ public partial class MainWindow : Window
         var target = new ComboBox { ItemsSource = PreviewTarget.All, SelectedItem = VM.Target, FontSize = 12 };
         AutomationProperties.SetName(target,"Preview hardware target");
         target.SelectionChanged += (_,_) => { if (!rendering && target.SelectedItem is PreviewTarget t) { VM.Target=t; VM.Refresh(); } };
-        var center = Stack(Text("Your board",20), LayoutControls(), Preview(), NavigationControls(), Button("Add a tile", VM.AddPhrase), Button("Send board to PlayLink",OpenBoardSync));
+        var center = Stack(Preview(), NavigationControls(), Button("Add a picture", VM.AddPhrase));
 
         if (wide) grid.Children.Add(Card(left));
-        else center.Children.Add(new Expander { Header="More tools", Content=Stack(left,new Expander { Header="Preview settings",Content=Stack(target,VisionPanel()) }), Margin=new(0,16,0,0) });
+        else center.Children.Add(new Expander { Header="Board options", Content=Stack(LayoutControls(),left,new Expander { Header="Preview settings",Content=Stack(target,VisionPanel()) }), Margin=new(0,16,0,0) });
         var previewCard=Card(center); Grid.SetColumn(previewCard,wide ? 1 : 0); grid.Children.Add(previewCard);
         var properties=Card(TileProperties()); Grid.SetColumn(properties,wide ? 2 : 1); grid.Children.Add(properties);
-        return grid;
+        return Stack(Card(BoardVoiceControls()), grid);
     }
     private UIElement PreviewControls()
     {
@@ -228,7 +237,18 @@ public partial class MainWindow : Window
         for (var i = 0; i < VM.Display.TileCount; i++)
         {
             var r = rects[i]; var tile = tiles[i];
-            if (tile is null) continue;
+            if (tile is null)
+            {
+                if (VM.Section == "Communication Editor" && VM.Display.TileCount == 4)
+                {
+                    var empty = Button("Drop tile here", () => { });
+                    empty.Width = r.Width; empty.Height = r.Height; empty.MinHeight = 0; empty.Margin = new(0);
+                    empty.Background = Brushes.Transparent; empty.Foreground = Brushes.White; empty.FontSize = 12;
+                    EnableTileDrag(empty, null, i);
+                    Canvas.SetLeft(empty, r.X); Canvas.SetTop(empty, r.Y); canvas.Children.Add(empty);
+                }
+                continue;
+            }
             var scale = target.Width / 240.0;
             var palette=TileColors(tile.Background,tile.Foreground);
             var contents = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
@@ -248,25 +268,27 @@ public partial class MainWindow : Window
             b.BorderBrush = VM.Display.HighContrast ? palette.Foreground : new SolidColorBrush(Color.FromRgb(57,120,167));
             b.BorderThickness = new(VM.SelectedTile?.Id == tile.Id ? 5 : VM.Display.HighContrast ? 2 : 0);
             if (VM.SelectedTile?.Id == tile.Id) b.ToolTip="Selected: "+tile.Label; b.ToolTip = tile.Kind == TileKind.Folder ? $"Open {tile.Label}" : tile.Phrase;
+            EnableTileDrag(b, tile, i);
             Canvas.SetLeft(b, r.X); Canvas.SetTop(b, r.Y); canvas.Children.Add(b);
         }
         double displayWidth = VM.Enlarged ? 320 : target.Width;
-        if (VM.Section == "Communication Editor") displayWidth = Math.Min(240, Math.Min(displayWidth, Math.Max(200, (ActualWidth - 292) / 2 - 64)));
+        if (VM.Section == "Communication Editor") displayWidth = ActualWidth<1040?190:230;
         var face = new Border { Child = new Viewbox { Child = canvas, Width = displayWidth, Height = displayWidth * target.Height / target.Width, Stretch = Stretch.Uniform }, Background = new SolidColorBrush(Color.FromRgb(41,52,65)), Padding = new(10), CornerRadius = new(24), HorizontalAlignment = HorizontalAlignment.Center };
         Border Strap() => new() { Width=displayWidth*.38, Height=26, Background=new SolidColorBrush(Color.FromRgb(52,66,82)), CornerRadius=new(6), HorizontalAlignment=HorizontalAlignment.Center };
+        if(VM.Section=="Communication Editor")return Stack(Text($"{VM.Navigator.Folder.Name} · page {VM.Navigator.PageIndex+1}/{VM.Navigator.PageCount}",15),face);
         return Stack(Text($"{VM.Navigator.Folder.Name} · page {VM.Navigator.PageIndex + 1}/{VM.Navigator.PageCount}", 15),
             Strap(), face, Strap());
     }
     private UIElement NavigationControls() => Row(Button("Back", () => { VM.Navigator!.Back(); VM.Refresh(); }, VM.Navigator?.CanBack == true), Button("Home", () => { VM.Navigator!.Home(); VM.Refresh(); }), Button("More", () => { VM.Navigator!.More(); VM.Refresh(); }, VM.Navigator?.CanMore == true));
     private UIElement TileProperties()
     {
-        var p = Stack(Text("Edit this tile", 20)); p.Margin = new(12, 0, 0, 0);
+        var p = Stack(Text("Make it familiar", 22)); p.Margin = new(12, 0, 0, 0);
         var tile = VM.SelectedTile;
-        if (tile is null) { p.Children.Add(Text("Select a tile to edit.")); return p; }
-        Field(p, "Tile label", tile.Label, s => { tile.Label = s; VM.MarkDirty(); });
-        Field(p, "Spoken phrase", tile.Phrase, s => { tile.Phrase = s; tile.AudioAssetId = null; VM.MarkDirty(); }, 500);
-        p.Children.Add(Button("Choose a picture", () => Go("Photos & Symbols")));
-        p.Children.Add(Row(Button("Update preview", VM.Refresh), Button("Hear phrase", () => VM.Speak(tile.Phrase), tile.Kind == TileKind.Phrase)));
+        if (tile is null) { p.Children.Add(Text("Choose a picture on the left. Its words and picture will appear here.")); return p; }
+        Field(p, "Name under the picture", tile.Label, s => { tile.Label = s; VM.MarkDirty(); });
+        Field(p, "What the watch says", tile.Phrase, s => { tile.Phrase = s; tile.AudioAssetId = null; VM.MarkDirty(); }, 500);
+        p.Children.Add(Row(Button("Choose a picture", () => Go("Photos & Symbols")), Button("Listen", () => VM.SpeakTile(tile))));
+        p.Children.Add(Primary("Save changes",VM.Save));
         if (tile.Kind == TileKind.Folder) p.Children.Add(Button("Open this folder", () => { VM.Navigator!.Open(tile.TargetFolderId!); VM.SelectedTile = null; VM.Refresh(); }));
         var advanced = Stack();
         var swatches=Row();
@@ -276,8 +298,9 @@ public partial class MainWindow : Window
             swatch.Background=new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)); swatch.Content=""; swatch.Width=34; swatch.Height=32; swatch.MinHeight=32; swatch.Padding=new(0); swatch.ToolTip=hex; swatches.Children.Add(swatch);
         }
         advanced.Children.Add(Text("Tile color",13)); advanced.Children.Add(swatches);
-        p.Children.Add(new Expander { Header = "More tile options", Content = advanced, Margin = new(0,18,0,12) });
-        advanced.Children.Add(Button("Change tile type", () =>
+        // Less-used appearance controls follow the everyday tile actions.
+        var tileActions = Row();
+        tileActions.Children.Add(Button(tile.Kind == TileKind.Folder ? "Turn into a speaking tile" : "Turn into a folder", () =>
         {
             if (tile.Kind == TileKind.Folder)
             {
@@ -285,7 +308,7 @@ public partial class MainWindow : Window
                 Editor.ConvertToPhrase(VM.Document!.Profile,tile);
                 if (!VM.Document.Profile.Folders.Any(f=>f.Id==VM.Navigator!.FolderId)) VM.Navigator=new(VM.Document.Profile);
             }
-            else { var f = new Folder { Name = tile.Label }; VM.Document!.Profile.Folders.Add(f); tile.Kind = TileKind.Folder; tile.TargetFolderId = f.Id; }
+            else { var f = Editor.ConvertToFolder(VM.Document!.Profile, tile); VM.Navigator!.Open(f.Id); VM.SelectedTile = null; }
             VM.MarkDirty(); VM.Refresh();
         }));
         if (tile.Kind == TileKind.Folder)
@@ -298,12 +321,14 @@ public partial class MainWindow : Window
         Field(advanced, "Text color (#RRGGBB)", tile.Foreground, s => { if (ValidColor(s)) { tile.Foreground = s; VM.MarkDirty(); } }, 7);
         advanced.Children.Add(Button("Move / reorder tile", () => MoveTile(tile)));
         advanced.Children.Add(Button("Duplicate tile", () => { var copy = ProfileJson.Clone(tile); copy.Id = ProfileJson.Id(); Editor.AddTile(VM.Document!.Profile, VM.Navigator!.Folder, copy); VM.SelectedTile = copy; VM.MarkDirty(); VM.Refresh(); }));
-        advanced.Children.Add(Button("Delete tile", () => { if (Confirm("Delete this tile and any folders only reachable through it? Other tile positions will stay in place.")) { Editor.DeleteTile(VM.Document!.Profile, tile.Id); VM.Navigator =ResetNavigator(); VM.SelectedTile = null; VM.MarkDirty(); VM.Refresh(); } }));
+        tileActions.Children.Add(Button("Delete tile", () => { if (Confirm("Delete this tile and any folders only reachable through it? Other tile positions will stay in place.")) { Editor.DeleteTile(VM.Document!.Profile, tile.Id); if (!VM.Document.Profile.Folders.Any(f => f.Id == VM.Navigator!.FolderId)) VM.Navigator = ResetNavigator(); VM.SelectedTile = null; VM.MarkDirty(); VM.Refresh(); } }));
+        p.Children.Add(tileActions);
+        p.Children.Add(new Expander { Header = "More tile options", Content = advanced, Margin = new(0,18,0,12) });
         var warnings = new List<string>();
         if (PreviewLayout.LabelClips(tile.Label,VM.Target)) warnings.Add("Label exceeds the two-line preview area. Shorten it or check both display targets.");
         if (tile.ImageAssetId is null) warnings.Add("No photograph or symbol assigned.");
         if (PreviewLayout.Contrast(tile.Foreground, tile.Background) < 4.5) warnings.Add("Low text contrast (below 4.5:1). Choose darker text or a lighter background.");
-        if (tile.AudioAssetId is not null) warnings.Add("An audio asset is attached. This preview uses Windows speech; device audio regeneration is planned.");
+        if (tile.AudioAssetId is not null) warnings.Add("The selected board voice speaks these words. With no board voice selected, the original watch recording is used. Check the words before sending.");
         if (tile.Kind == TileKind.Phrase && string.IsNullOrWhiteSpace(tile.Phrase)) warnings.Add("Spoken phrase is empty.");
         p.Children.Add(Text(string.Join("\n", warnings), 12)); return p;
     }
@@ -322,12 +347,12 @@ public partial class MainWindow : Window
     private UIElement Watch()
     {
         if (VM.Document is null) return NeedProfile();
-        return Stack(LayoutControls(),Preview(), NavigationControls(), Button("Stop speech", () => VM.Speech?.Stop()), new Expander { Header = "More options", Content = Stack(PreviewControls(),VisionPanel()), Margin = new(0,16,0,16) });
+        return Stack(Preview(),NavigationControls(),Button("Stop speech",VM.StopSpeech),Primary("Ready? Send to watch",()=>Go("Device & Sync")));
     }
     private UIElement Photos()
     {
         if (VM.Document is null) return NeedProfile();
-        var p = Stack(Text(VM.SelectedTile is null ? "Choose the communication tile you want to personalize." : $"Picture for: {VM.SelectedTile.Label}", 20));
+        var p = Stack(Button("Done — back to my board",()=>Go("Communication Editor")),Text(VM.SelectedTile is null ? "Choose the picture you want to change." : $"Picture for: {VM.SelectedTile.Label}", 20));
         var tilePicker=new ComboBox { ItemsSource=VM.Document.Profile.Tiles, SelectedItem=VM.SelectedTile, DisplayMemberPath="Label", IsTextSearchEnabled=true };
         AutomationProperties.SetName(tilePicker,"Communication tile for this picture"); p.Children.Add(tilePicker);
         tilePicker.SelectionChanged += (_,_)=>{if(!rendering && tilePicker.SelectedItem is Tile chosen){VM.SelectedTile=chosen;VM.Refresh();}};
@@ -395,16 +420,14 @@ public partial class MainWindow : Window
     private UIElement Voice()
     {
         if (VM.Document is null) return NeedProfile();
-        var prefs = VM.Document.Profile.Voice; var p = Stack(Text("Installed offline Windows voices", 20));
-        var voice = new ComboBox { ItemsSource = VM.Speech?.Voices, SelectedItem = prefs.Name }; AutomationProperties.SetName(voice, "Offline voice");
-        voice.SelectionChanged += (_, _) => { if (!rendering && voice.SelectedItem is string name) { prefs.Name = name; VM.MarkDirty(); } }; p.Children.Add(voice);
+        var prefs = VM.Document.Profile.Voice; var p = Stack(BoardVoiceControls());
         void Slider(string title, int initial, int min, int max, Action<int> set) { p.Children.Add(Text(title)); var slider = new Slider { Minimum = min, Maximum = max, Value = initial, TickFrequency = 1, IsSnapToTickEnabled = true, Width = 350, HorizontalAlignment = HorizontalAlignment.Left, Margin = new(0, 0, 0, 15) }; AutomationProperties.SetName(slider, title); slider.ValueChanged += (_, _) => { if (!rendering) { set((int)slider.Value); VM.MarkDirty(); } }; p.Children.Add(slider); }
         Slider("Speaking rate", prefs.Rate, -10, 10, n => prefs.Rate = n); Slider("Preview volume", prefs.Volume, 0, 100, n => prefs.Volume = n);
-        p.Children.Add(Button("Stop speech", () => VM.Speech?.Stop()));
+        p.Children.Add(Button("Stop speech", VM.StopSpeech));
         p.Children.Add(Text("Preview speech is generated when played. Send board to PlayLink creates WAV recordings using this voice and speaking rate. Watch volume is adjusted on the watch. Pitch and microphone recording are not available. Choosing a new phrase stops the previous preview."));
         foreach (var tile in VM.Document.Profile.Tiles.Where(t => t.Kind == TileKind.Phrase))
         {
-            var row = Stack(Text(tile.Label, 18)); Field(row, "Spoken phrase", tile.Phrase, s => { tile.Phrase = s; tile.AudioAssetId = null; VM.MarkDirty(); }, 500); row.Children.Add(Button("Preview phrase", () => VM.Speak(tile.Phrase))); p.Children.Add(Card(row));
+            var row = Stack(Text(tile.Label, 18)); Field(row, "Spoken phrase", tile.Phrase, s => { tile.Phrase = s; tile.AudioAssetId = null; VM.MarkDirty(); }, 500); row.Children.Add(Button("Preview phrase", () => VM.SpeakTile(tile))); p.Children.Add(Card(row));
         }
         return p;
     }
@@ -419,13 +442,10 @@ public partial class MainWindow : Window
     }
     private UIElement Devices()
     {
-        return Stack(Button("Send board to PlayLink",OpenBoardSync,VM.Document is not null),Card(Stack(Text("Set up or update PlayLink",24),
-            Text("Connect the supported 1.83-inch PlayLink with a USB data cable. The installer checks the board, saves a full backup, installs bundled firmware and verifies startup."),
-            Button("Open device setup",OpenFirmwareSetup),
-            Text("New setup includes starter choices and speech. Use Send board to PlayLink for your own pictures, words and generated speech.",13))),
-            new Expander { Header="PlayLink screen settings (microSD)",Content=Card(DeviceDisplayControls()),Margin=new(0,12,0,16) },
-            new Expander { Header="Developer simulation",Content=Card(Stack(Text("Simulation only - no USB access",18),Row(Button("Simulate sync",()=>Simulate(false),VM.Document is not null),Button("Simulate failed transfer",()=>Simulate(true),VM.Document is not null)))) });
+        if(VM.Document is null)return NeedProfile();
+        return Card(Stack(Text(VM.Document.Profile.DisplayName,28),Text("1. Connect your watch with its USB cable.\n2. Send your board. We'll prepare the pictures and speech for you."),Primary("Send to watch",OpenBoardSync),Text("This replaces the board on the watch. Your saved board stays on this computer.",13),new Expander {Header="First time connecting this watch?",Margin=new(0,20,0,0),Content=Stack(Text("Install PlayLink on a new watch before sending a board."),Button("Set up my watch",OpenFirmwareSetup))}));
     }
+
     private void Simulate(bool fail)
     {
         if (VM.Document is null) return;
@@ -441,6 +461,14 @@ public partial class MainWindow : Window
         grid.Children.Add(Card(VisionControls()));
         var preview=Card(Stack(Text("Preview",20),VM.Document is null?Text("Open a board to preview its pictures."):Preview()));Grid.SetColumn(preview,1);grid.Children.Add(preview);
         return Stack(grid,new Expander {Header="Watch and advanced settings",Content=Stack(Card(DeviceDisplayControls()),Card(PreviewControls()),Button("Open local storage folder",OpenStorage))});
+    }
+    private void OpenBoardImport() => ImportBoardFromWatch(null);
+    internal void ImportBoardFromWatch(string? testPort) {
+        if(!CanLeave())return;
+        var window=new BoardImportWindow(this,VM.Store.Root);
+        if(testPort is not null)window.Loaded+=async(_,_)=>{try{await window.ImportForSmoke(testPort);}catch(Exception e){VM.SetStatus(e.Message);window.Close();}};
+        if(window.ShowDialog()!=true || window.Imported is not { } imported)return;
+        Run(()=>{VM.Store.Save(imported.Document);VM.Display.TileCount=imported.Layout;VM.Display.Save(VM.Store.Root);VM.Target=window.Model?.Contains("amoled")==true?PreviewTarget.Amoled:PreviewTarget.Lcd;VM.Adopt(imported.Document);Go("Communication Editor");VM.SetStatus("Imported into a new profile. The watch is unchanged until you send your edits.");});
     }
     private void OpenBoardSync() { if(VM.Document is null)return;VM.Save();new BoardSyncWindow(this,VM.Document,VM.Store.Root,VM.Display.TileCount,(int)VM.Display.EffectiveTiles).ShowDialog(); }
     private void OpenFirmwareSetup() => new FirmwareSetupWindow(this,VM.Store.Root).ShowDialog();

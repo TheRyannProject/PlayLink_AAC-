@@ -8,11 +8,13 @@ static esp_pm_lock_handle_t awake_lock;
 static bool standby;
 static i2c_master_dev_handle_t pmic;
 static esp_err_t reg_read(uint8_t reg,uint8_t *v) { return i2c_master_transmit_receive(pmic,&reg,1,v,1,100); }
+#ifndef PL_AMOLED
 static esp_err_t reg_update(uint8_t reg,uint8_t mask,uint8_t value) {
     uint8_t old; esp_err_t e=reg_read(reg,&old); if(e) return e;
     uint8_t data[]={reg,(old & (uint8_t)~mask) | (value & mask)};
     return i2c_master_transmit(pmic,data,sizeof(data),100);
 }
+#endif
 esp_err_t board_start(void) {
     const esp_pm_config_t power={.max_freq_mhz=240,.min_freq_mhz=80,.light_sleep_enable=false};
     ESP_ERROR_CHECK(esp_pm_configure(&power));
@@ -31,6 +33,7 @@ esp_err_t board_start(void) {
     if (e || reg_read(0x03,&id)!=ESP_OK || id!=0x4a) {
         ESP_LOGW("board","AXP2101 not identified; telemetry disabled"); pmic=NULL;
     }
+    #ifndef PL_AMOLED
     if(pmic) {
         /* Schematic A3V3 = ALDO1. Official example sets 3.3 V: (3300-500)/100.
            Only this audio rail is enabled; retain other outputs and all charger limits. */
@@ -38,10 +41,11 @@ esp_err_t board_start(void) {
         if(!e) e=reg_update(0x90,0x01,0x01);
         if(e) ESP_LOGE("board","Audio power rail initialization: %s",esp_err_to_name(e));
     }
+    #endif
     /* Official display path; no charger-register writes. */
     if (!bsp_display_start()) return ESP_FAIL;
     board_brightness(settings.brightness);
-    ESP_LOGI("board","PlayLink display/touch initialized, portrait 240x284; verify physically");
+    ESP_LOGI("board","PlayLink display/touch initialized, portrait %dx%d; verify physically",PL_SCREEN_WIDTH,PL_SCREEN_HEIGHT);
     return ESP_OK;
 }
 bool board_settings_pressed(void) { return gpio_get_level(GPIO_NUM_0)==0; }

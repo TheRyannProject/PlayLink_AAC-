@@ -1,5 +1,10 @@
 # PlayLink Studio 0.1.0
 
+## Two watch models
+
+Studio device setup now offers **1.83-inch LCD** (16 MB flash) and **2.06-inch AMOLED** (32 MB flash). Choose the exact printed model before checking the USB device. Both models have separate pinned firmware 0.4.8 bundles. Home > Import board from PlayLink reads the connected watch into a new editable profile, keeping its pictures and recordings. First-time setup saves and verifies a complete device backup before installing PlayLink and starter speech. See [AMOLED setup](../docs/development/AMOLED-SETUP.md). Earlier milestone notes below may describe the LCD-only package.
+
+
 Local-first Windows profile editor for The Ryann Project Of Florida Inc. **Built to Empower.** Studio is separate from the existing PlayLink Demo and includes an offline firmware installer for the supported 1.83-inch LCD board. Edited-profile USB synchronization remains unavailable.
 
 ## Launch

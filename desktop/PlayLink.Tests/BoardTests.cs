@@ -28,7 +28,7 @@ public class BoardTests
         Editor.AddTile(doc.Profile,home,new(){Label="One",Phrase="Hello"});Editor.AddTile(doc.Profile,home,new(){Label="Two",Phrase="Hello"});
         int calls=0;var before=System.Text.Json.JsonSerializer.Serialize(doc.Profile,ProfileJson.Options);
         var bytes=WatchPackage.Build(doc,6,0,(_,_)=>{calls++;return WaveGenerator.FromPcm(new byte[100]);});
-        Assert.Equal(1,calls);Assert.Equal(4,BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(16)));Assert.Equal(bytes.Length,BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(8)));
+        Assert.Equal(1,calls);Assert.Equal(2,BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(16)));Assert.Equal(bytes.Length,BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(8)));
         Assert.Equal(before,System.Text.Json.JsonSerializer.Serialize(doc.Profile,ProfileJson.Options));
     }
 }

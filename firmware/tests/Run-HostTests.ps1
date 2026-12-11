@@ -20,3 +20,13 @@ if($recordings.Count) {
 if($LASTEXITCODE) { throw 'Settings host compilation failed' }
 & "$build/test_settings.exe"
 if($LASTEXITCODE) { throw 'Settings tests failed' }
+
+& $python -m ziglang cc -std=c11 -Wall -Wextra -Werror -O2 "-I$core/include" "$PSScriptRoot/test_speech.c" "$core/speech.c" -lm -o "$build/test_speech.exe"
+if($LASTEXITCODE) { throw 'Speech test compilation failed' }
+& "$build/test_speech.exe"
+if($LASTEXITCODE) { throw 'Speech tests failed' }
+
+& $python -m ziglang cc -std=c11 -Wall -Wextra -Werror -O2 "-I$core/include" "$PSScriptRoot/test_speech.c" "$core/speech.c" -o "$build/test_speech.exe"
+if($LASTEXITCODE) { throw 'Speech test compilation failed' }
+& "$build/test_speech.exe"
+if($LASTEXITCODE) { throw 'Speech tests failed' }

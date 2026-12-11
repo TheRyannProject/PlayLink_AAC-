@@ -13,10 +13,10 @@ public partial class MainWindow
     {
         var high=VM.Display.HighContrast;
         var colors=new Dictionary<string,string> {
-            ["Ink"]=high ? "#000000" : "#20354A", ["CanvasBrush"]=high ? "#FFFFFF" : "#F5F7FA",
+            ["Ink"]=high ? "#000000" : "#202124", ["CanvasBrush"]=high ? "#FFFFFF" : "#F6F7F9",
             ["SurfaceBrush"]="#FFFFFF", ["SidebarBrush"]=high ? "#FFFFFF" : "#E7EDF4",
-            ["LineBrush"]=high ? "#000000" : "#D5DEE7", ["SelectedBrush"]=high ? "#FFE000" : "#D0E2F6",
-            ["HeaderBrush"]=high ? "#000000" : "#172B42", ["ButtonBrush"]=high ? "#FFFFFF" : "#E1EBF5"
+            ["LineBrush"]=high ? "#000000" : "#D5DEE7", ["SelectedBrush"]=high ? "#FFE000" : "#E7F0FC",
+            ["HeaderBrush"]=high ? "#000000" : "#172B42", ["ButtonBrush"]=high ? "#FFFFFF" : "#F0F2F5"
         };
         foreach(var (name,color) in colors) Application.Current.Resources[name]=new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
         ContrastToggle.IsChecked=high;

@@ -5,7 +5,8 @@ import secrets
 import struct
 import time
 from pathlib import Path
-from layout_config import BOARD, exchange as layout_exchange
+from serial_lines import read_line
+from layout_config import BOARD, BOARDS, exchange as layout_exchange
 
 CAPACITY=0x3f0000
 
@@ -15,10 +16,10 @@ def exchange(port,command,timeout=8,retries=0):
         port.write(f'PLX {nonce} {command}\n'.encode('ascii'));port.flush()
         end=time.monotonic()+timeout
         while time.monotonic()<end:
-            try: reply=json.loads(port.read_until(b'\n',2048))
+            try: reply=json.loads(read_line(port,2048))
             except (ValueError,UnicodeDecodeError):continue
             if not isinstance(reply,dict) or reply.get('type')!='board' or reply.get('nonce')!=nonce:continue
-            if reply.get('protocol')!=1 or reply.get('board')!=BOARD:raise ValueError('Unsupported PlayLink board protocol.')
+            if reply.get('protocol')!=1 or reply.get('board') not in BOARDS:raise ValueError('Unsupported PlayLink board protocol.')
             if reply.get('ok') is not True:raise OSError('PlayLink rejected the transfer. Its previous board remains active unless commit was already confirmed.')
             return reply
     raise TimeoutError('No board-transfer reply. Install firmware 0.4.6 or later, start normally and close other USB tools.')

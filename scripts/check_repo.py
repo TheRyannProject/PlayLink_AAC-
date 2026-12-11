@@ -7,12 +7,16 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
-excluded = {'.git','build','managed_components','.local','dist','__pycache__','.venv','bin','obj','TestResults'}
+excluded = {'.git','build','managed_components','.local','dist','__pycache__','.venv','bin','obj','TestResults','amoled-project'}
 files = [p for p in root.rglob('*') if p.is_file() and not any(x in excluded for x in p.relative_to(root).parts)]
 errors = []
 firmware_root = root/'desktop/PlayLink.Studio/Assets/Firmware'
 firmware_manifest = json.loads((firmware_root/'manifest.json').read_text())
 generated_firmware = {f"desktop/PlayLink.Studio/Assets/Firmware/{item['file']}": item for item in firmware_manifest['files']}
+amoled_root = root/'desktop/PlayLink.Studio/Assets/Firmware-Amoled'
+if (amoled_root/'manifest.json').exists():
+    amoled_manifest=json.loads((amoled_root/'manifest.json').read_text())
+    generated_firmware.update({f"desktop/PlayLink.Studio/Assets/Firmware-Amoled/{item['file']}": item for item in amoled_manifest['files']})
 for p in files:
     rel = p.relative_to(root).as_posix()
     if p.stat().st_size >= 95*1024*1024:

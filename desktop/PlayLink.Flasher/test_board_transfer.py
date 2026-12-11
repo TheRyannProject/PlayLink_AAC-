@@ -40,6 +40,10 @@ class Tests(unittest.TestCase):
     def test_success_and_idempotent_chunks(self):
         for mode in ('normal','retry','lost-commit'):
             port=Port(mode);result=self.run_send(port);self.assertTrue(result['ok']);self.assertEqual(port.active,result['sha256']);self.assertTrue(port.closed)
+    def test_amoled_can_send_picture_and_speech_package(self):
+        with patch.object(transfer,"BOARD","waveshare-esp32-s3-touch-amoled-2.06"):
+            result=self.run_send(Port())
+            self.assertTrue(result["ok"])
     def test_wrong_board_gets_no_write(self):
         port=Port('wrong')
         with self.assertRaises(ValueError):self.run_send(port)

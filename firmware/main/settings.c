@@ -4,6 +4,7 @@
 #include "esp_log.h"
 pl_settings settings={35,70,0,20};
 unsigned device_tile_count=4;
+atomic_bool device_even_sound=true;
 static bool ready;
 static bool display_preference;
 bool settings_has_display_preference(void) { return display_preference; }
@@ -11,12 +12,15 @@ bool settings_has_display_preference(void) { return display_preference; }
 typedef struct { uint32_t version; pl_settings value; uint8_t contrast, display_set; } saved_settings;
 _Static_assert(sizeof(saved_settings)==12,"Preserve existing NVS layout");
 void settings_load(void) {
+    atomic_store(&device_even_sound,true);
     device_tile_count=4; ready=false; display_preference=false; device_high_contrast=false; device_display_mode=PL_VIEW_ORIGINAL;
     settings=(pl_settings){35,70,0,20};
     esp_err_t e=nvs_flash_init();
     if (e!=ESP_OK) { ESP_LOGE("settings","NVS unavailable (%s); keeping defaults, no erase",esp_err_to_name(e)); return; }
     ready=true; nvs_handle_t h;
     if (nvs_open("playlink",NVS_READONLY,&h)!=ESP_OK) return;
+    uint8_t sound=1;
+    if(nvs_get_u8(h,"even_sound",&sound)==ESP_OK && sound<=1)atomic_store(&device_even_sound,sound!=0);
     uint8_t layout=4;
     if(nvs_get_u8(h,"layout",&layout)==ESP_OK && pl_layout_valid(layout)) device_tile_count=layout;
     saved_settings stored={0}; size_t size=sizeof(stored);
@@ -53,5 +57,15 @@ bool settings_set_layout(unsigned count) {
     if(e==ESP_OK) e=nvs_commit(h);
     nvs_close(h);
     if(e==ESP_OK) device_tile_count=count;
+    return e==ESP_OK;
+}
+
+bool settings_set_sound(bool enabled) {
+    if(!ready)return false;
+    nvs_handle_t h;if(nvs_open("playlink",NVS_READWRITE,&h)!=ESP_OK)return false;
+    esp_err_t e=nvs_set_u8(h,"even_sound",enabled?1:0);
+    if(e==ESP_OK)e=nvs_commit(h);
+    nvs_close(h);
+    if(e==ESP_OK)atomic_store(&device_even_sound,enabled);
     return e==ESP_OK;
 }

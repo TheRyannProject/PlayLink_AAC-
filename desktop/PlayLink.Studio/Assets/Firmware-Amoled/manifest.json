@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.10",
+  "boardId": "waveshare-esp32-s3-touch-amoled-2.06",
+  "boardName": "Waveshare ESP32-S3-Touch-AMOLED-2.06",
+  "chip": "ESP32-S3",
+  "flashBytes": 33554432,
+  "files": [
+    {
+      "file": "bootloader.bin",
+      "offset": 0,
+      "kind": "bootloader",
+      "size": 22288,
+      "sha256": "99ac002e8914fee2d910fecef446771a2566f099f90fbfc81b64a931db6eb491",
+      "md5": "8894a02683350776107a6e38a55a9bca"
+    },
+    {
+      "file": "partition-table.bin",
+      "offset": 32768,
+      "kind": "partitions",
+      "size": 3072,
+      "sha256": "cbac5d2e7bc7db4c1c70ccc11ae305a850765d79cfb9f5bfcba665b61cc71596",
+      "md5": "11e3839b744314805e8a9d5937baebde"
+    },
+    {
+      "file": "playlink.bin",
+      "offset": 65536,
+      "kind": "application",
+      "size": 1545920,
+      "sha256": "337a1905fda1407f012b97338e3cd8000258027d4baf86d1945fc76f69374330",
+      "md5": "3da8229923a7eb6c696f0af8f5083987"
+    },
+    {
+      "file": "speech.bin",
+      "offset": 4259840,
+      "kind": "speech",
+      "size": 4194304,
+      "sha256": "59f317f072276dbf00704347953f96faa5952558b4604b855850699d2cf49fa0",
+      "md5": "fac62a20de9c5acd281658df2d76ef0f"
+    },
+    {
+      "file": "new-settings.bin",
+      "offset": 36864,
+      "kind": "new-settings",
+      "size": 28672,
+      "sha256": "1a18623767da32c6945d41d1ee5c0535776239517ee7e6aa14a313e06bc7a4bb",
+      "md5": "4fc15162ee25093ad4ba8ae9142aebac"
+    }
+  ]
+}

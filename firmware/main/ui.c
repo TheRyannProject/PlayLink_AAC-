@@ -7,7 +7,23 @@
 #include "esp_log.h"
 #include "esp_heap_caps.h"
 #include <string.h>
-static lv_obj_t *root,*status_label,*battery_label;
+static lv_obj_t *root,*status_label,*battery_label,*battery_header;
+static pl_power latest_power;
+static void refresh_battery_header(void) {
+    if(!battery_header) return;
+    const pl_power p=latest_power;
+    const char *icon=LV_SYMBOL_BATTERY_EMPTY;
+    if(p.percent>=90) icon=LV_SYMBOL_BATTERY_FULL;
+    else if(p.percent>=60) icon=LV_SYMBOL_BATTERY_3;
+    else if(p.percent>=35) icon=LV_SYMBOL_BATTERY_2;
+    else if(p.percent>=15) icon=LV_SYMBOL_BATTERY_1;
+    char text[40];
+    if(!p.valid) snprintf(text,sizeof(text),LV_SYMBOL_BATTERY_EMPTY " --");
+    else if(!p.battery) snprintf(text,sizeof(text),LV_SYMBOL_USB " USB");
+    else if(p.percent<0) snprintf(text,sizeof(text),LV_SYMBOL_BATTERY_EMPTY " ?");
+    else snprintf(text,sizeof(text),"%s%s %d%%",p.charging?LV_SYMBOL_CHARGE:"",icon,p.percent);
+    lv_label_set_text(battery_header,text);
+}
 static lv_image_dsc_t view_pictures[6];
 static uint8_t *view_pixels[6];
 static unsigned picture_slot;
@@ -32,7 +48,7 @@ static void push(void) {
     history[history_size++]=(location){page,category,view};
 }
 static void flash(const char *s) { snprintf(banner,sizeof(banner),"%s",s); banner_until=now()+5000; }
-enum { BACK=1000, MORE, MENU, REPEAT, STOP, VOL_DOWN, VOL_UP, BRIGHT, DELAY, DIM, SAVE, CONTRAST };
+enum { BACK=1000, MORE, MENU, REPEAT, STOP, VOL_DOWN, VOL_UP, BRIGHT, DELAY, DIM, SAVE, CONTRAST, SOUND };
 static void activate(int action) {
     if(action<PL_MAX_PHRASES) {
         const pl_phrase *p=&catalog.items[action];
@@ -48,6 +64,9 @@ static void activate(int action) {
     case MENU: view=(view==2)?0:2; break;
     case REPEAT: if(last_id>=0) audio_submit(&catalog.items[last_id]); else flash("Choose a phrase first"); return;
     case STOP: audio_stop(); return;
+    case SOUND:
+        audio_stop();
+        flash(settings_set_sound(!atomic_load(&device_even_sound))?"Sound saved":"Sound save failed");break;
     case VOL_DOWN: settings.volume=settings.volume>=5?settings.volume-5:0; audio_set_volume(settings.volume); break;
     case VOL_UP: settings.volume=(settings.volume+5>PL_MAX_VOLUME)?PL_MAX_VOLUME:settings.volume+5; audio_set_volume(settings.volume); break;
     case BRIGHT: settings.brightness=settings.brightness>=100?20:settings.brightness+20; board_brightness(settings.brightness); break;
@@ -92,8 +111,10 @@ static void event(lv_event_t *e) {
         wake_touch=false;
     }
 }
+static int sx(int value) { return value*PL_SCREEN_WIDTH/240; }
+static int sy(int value) { return value*PL_SCREEN_HEIGHT/284; }
 static lv_obj_t *button(int x,int y,int w,int h,const char *text,int action,uint32_t color) {
-    lv_obj_t *b=lv_button_create(root); lv_obj_set_pos(b,x,y); lv_obj_set_size(b,w,h);
+    lv_obj_t *b=lv_button_create(root); lv_obj_set_pos(b,sx(x),sy(y)); lv_obj_set_size(b,sx(w),sy(h));
     lv_obj_remove_flag(b,LV_OBJ_FLAG_SCROLLABLE); lv_obj_set_style_bg_color(b,lv_color_hex(device_high_contrast?view_background():color),0);
     lv_obj_set_style_text_color(b,lv_color_hex(device_high_contrast?view_foreground():0x172333),0); lv_obj_set_style_radius(b,10,0);
     if(device_high_contrast) {
@@ -104,11 +125,19 @@ static lv_obj_t *button(int x,int y,int w,int h,const char *text,int action,uint
     }
     lv_obj_set_style_pad_all(b,2,0); lv_obj_set_style_shadow_width(b,0,0);
     lv_obj_add_event_cb(b,event,LV_EVENT_ALL,(void *)(intptr_t)action);
-    lv_obj_t *l=lv_label_create(b); lv_label_set_text(l,text); lv_obj_set_width(l,w-4);
-    lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0); lv_obj_center(l); return b;
+    lv_obj_t *l=lv_label_create(b); lv_label_set_text(l,text); lv_obj_set_width(l,sx(w)-4);
+    lv_obj_set_style_text_align(l,LV_TEXT_ALIGN_CENTER,0);
+    if(PL_SCREEN_WIDTH>240) lv_obj_set_style_text_font(l,&lv_font_montserrat_20,0);
+    lv_obj_center(l); return b;
 }
 static void phrase_picture(lv_obj_t *b,const pl_phrase *p) {
     lv_obj_clean(b);
+    lv_obj_update_layout(b);
+    const int content_width=lv_obj_get_content_width(b);
+    const int content_height=lv_obj_get_content_height(b);
+    const int label_height=sy(32);
+    const int inset=sx(6), top=sy(6), gap=sy(4), bottom=sy(6);
+    const int picture_height=content_height-top-gap-label_height-bottom;
     const lv_image_dsc_t *picture=profile_active_id()[0]?profile_picture(p->icon):pl_picture(p->icon);
     if(picture) {
         if(device_display_mode!=PL_VIEW_ORIGINAL && picture_slot<6 && picture->header.cf==LV_COLOR_FORMAT_ARGB8888 && picture->data_size<=16384) {
@@ -122,14 +151,28 @@ static void phrase_picture(lv_obj_t *b,const pl_phrase *p) {
             } else flash("Picture view unavailable");
         }
         lv_obj_t *im=lv_image_create(b); lv_image_set_src(im,picture);
-        lv_image_set_scale(im,device_tile_count==1?640:device_tile_count==6?176:352);
-        lv_obj_align(im,LV_ALIGN_TOP_MID,0,device_tile_count==6?0:18);
+        /* LVGL transforms pixels without enlarging the object's layout box.
+         * Anchor the transform at its origin and center the rendered bounds,
+         * otherwise a scaled image grows upward into the tile's clipping edge. */
+        int available_width=content_width-2*inset;
+        if(picture->header.w && picture->header.h && available_width>0 && picture_height>0) {
+            unsigned scale_x=available_width*256/picture->header.w;
+            unsigned scale_y=picture_height*256/picture->header.h;
+            unsigned scale=scale_x<scale_y?scale_x:scale_y;
+            unsigned preferred=sx(device_tile_count==1?640:device_tile_count==6?176:352);
+            if(scale>preferred) scale=preferred;
+            lv_image_set_pivot(im,0,0);
+            lv_image_set_scale(im,scale);
+            int width=picture->header.w*scale/256;
+            int height=picture->header.h*scale/256;
+            lv_obj_set_pos(im,(content_width-width)/2,top+(picture_height-height)/2);
+        }
     }
     lv_obj_t *label=lv_label_create(b); lv_label_set_text(label,p->label);
-    lv_obj_set_width(label,device_tile_count==1?220:106);
-    lv_label_set_long_mode(label,LV_LABEL_LONG_DOT); lv_obj_set_height(label,32); lv_obj_set_style_text_align(label,LV_TEXT_ALIGN_CENTER,0);
-    lv_obj_set_style_text_font(label,&lv_font_montserrat_14,0);
-    lv_obj_align(label,LV_ALIGN_BOTTOM_MID,0,-4);
+    lv_obj_set_width(label,content_width-2*inset);
+    lv_label_set_long_mode(label,LV_LABEL_LONG_DOT); lv_obj_set_height(label,label_height); lv_obj_set_style_text_align(label,LV_TEXT_ALIGN_CENTER,0);
+    lv_obj_set_style_text_font(label,PL_SCREEN_WIDTH>240?&lv_font_montserrat_20:&lv_font_montserrat_14,0);
+    lv_obj_align(label,LV_ALIGN_BOTTOM_MID,0,-bottom);
 }
 static const char *screen_title(void) {
     if(!strcmp(category,"home")) return "PlayLink";
@@ -138,32 +181,46 @@ static const char *screen_title(void) {
 }
 static void render(void) {
     lv_obj_clean(root);
+    battery_header=NULL; battery_label=NULL;
     for(unsigned i=0;i<6;i++) if(view_pixels[i]) lv_image_cache_drop(&view_pictures[i]);
     picture_slot=0;
     lv_obj_set_style_bg_color(root,lv_color_hex(device_high_contrast?0x000000:0x102e34),0);
-    status_label=lv_label_create(root); lv_obj_set_pos(status_label,6,2); lv_obj_set_width(status_label,228);
+    status_label=lv_label_create(root); lv_obj_set_pos(status_label,sx(6),sy(2)); lv_obj_set_width(status_label,sx(154));
+    if(PL_SCREEN_WIDTH>240) { lv_obj_set_pos(status_label,64,16);lv_obj_set_width(status_label,PL_SCREEN_WIDTH-218); }
     lv_obj_set_style_text_color(status_label,lv_color_white(),0);
-    lv_obj_set_style_text_font(status_label,&lv_font_montserrat_12,0);
+    lv_obj_set_style_text_font(status_label,PL_SCREEN_WIDTH>240?&lv_font_montserrat_16:&lv_font_montserrat_12,0);
     lv_label_set_long_mode(status_label,LV_LABEL_LONG_DOT);
+    battery_header=lv_label_create(root);
+    lv_obj_set_pos(battery_header,PL_SCREEN_WIDTH>240?PL_SCREEN_WIDTH-148:sx(164),PL_SCREEN_WIDTH>240?16:sy(2));
+    lv_obj_set_width(battery_header,PL_SCREEN_WIDTH>240?84:sx(70));
+    lv_obj_set_style_text_align(battery_header,LV_TEXT_ALIGN_RIGHT,0);
+    lv_obj_set_style_text_color(battery_header,lv_color_white(),0);
+    lv_obj_set_style_text_font(battery_header,PL_SCREEN_WIDTH>240?&lv_font_montserrat_16:&lv_font_montserrat_12,0);
+    refresh_battery_header();
     if(view==0) {
         for(unsigned i=0;i<device_tile_count;i++) {
             const pl_phrase *p=pl_layout_slot(&catalog,category,page,i,device_tile_count); if(!p) continue;
             unsigned cols=device_tile_count==1?1:2, rows=device_tile_count/cols;
-            unsigned cell=260/rows;
-            lv_obj_t *b=button(4+(i%cols)*118,24+(i/cols)*cell,cols==1?232:114,cell-4,"",(int)(p-catalog.items),p->color);
+            /* AMOLED's rounded visible corners need a larger safe margin. */
+            bool rounded=PL_SCREEN_WIDTH>240;
+            unsigned cell=(rounded?240:260)/rows;
+            int left=rounded?12:4, top=rounded?30:24;
+            int step=rounded?110:118, width=cols==1?(rounded?216:232):(rounded?106:114);
+            lv_obj_t *b=button(left+(i%cols)*step,top+(i/cols)*cell,width,cell-4,"",(int)(p-catalog.items),p->color);
             phrase_picture(b,p);
         }
     } else {
-        char text[40]; snprintf(text,sizeof(text),"Volume %u -",settings.volume); button(4,24,113,42,text,VOL_DOWN,0xc8e6ff);
-        button(123,24,113,42,"Volume +",VOL_UP,0xc8e6ff);
-        snprintf(text,sizeof(text),"Brightness %u%%",settings.brightness); button(4,70,232,32,text,BRIGHT,0xffe4a3);
-        snprintf(text,sizeof(text),"Touch delay %u ms",settings.activation_ms); button(4,106,232,32,text,DELAY,0xdde3eb);
-        button(4,142,232,32,view_names[device_display_mode],CONTRAST,0xffffff);
-        button(4,178,232,32,settings.dim_seconds?"Sleep: after 20 sec":"Sleep: off",DIM,0xdde3eb);
-        battery_label=lv_label_create(root); lv_obj_set_pos(battery_label,6,212); lv_obj_set_style_text_font(battery_label,&lv_font_montserrat_12,0); lv_obj_set_style_text_color(battery_label,lv_color_white(),0); lv_label_set_text(battery_label,"Battery: checking");
-        button(4,232,74,42,"Save",SAVE,0xcdeecd);
-        button(83,232,74,42,"Repeat",REPEAT,0xc8e6ff);
-        button(162,232,74,42,"Stop",STOP,0xffc6bb);
+        char text[40]; snprintf(text,sizeof(text),"Volume %u -",settings.volume); button(12,30,106,30,text,VOL_DOWN,0xc8e6ff);
+        button(122,30,106,30,"Volume +",VOL_UP,0xc8e6ff);
+        snprintf(text,sizeof(text),"Brightness %u%%",settings.brightness); button(12,64,216,26,text,BRIGHT,0xffe4a3);
+        snprintf(text,sizeof(text),"Touch delay %u ms",settings.activation_ms); button(12,94,216,26,text,DELAY,0xdde3eb);
+        button(12,124,216,26,view_names[device_display_mode],CONTRAST,0xffffff);
+        button(12,154,216,26,atomic_load(&device_even_sound)?"Sound: Even":"Sound: Original",SOUND,0xc8e6ff);
+        button(12,184,216,26,settings.dim_seconds?"Sleep: after 20 sec":"Sleep: off",DIM,0xdde3eb);
+        battery_label=lv_label_create(root); lv_obj_set_pos(battery_label,sx(16),sy(214)); lv_obj_set_style_text_font(battery_label,&lv_font_montserrat_12,0); lv_obj_set_style_text_color(battery_label,lv_color_white(),0); lv_label_set_text(battery_label,"Battery: checking");
+        button(16,232,66,32,"Save",SAVE,0xcdeecd);
+        button(87,232,66,32,"Repeat",REPEAT,0xc8e6ff);
+        button(158,232,66,32,"Stop",STOP,0xffc6bb);
     }
 }
 static void navigate_after_gesture(void *argument) {
@@ -218,7 +275,7 @@ static void tick(lv_timer_t *timer) {
         board_standby(true); sleeping=true;
         /* A full-screen touch target also wakes on headers and gaps between tiles. */
         lv_obj_t *cover=lv_obj_create(root);
-        lv_obj_remove_style_all(cover); lv_obj_set_pos(cover,0,0); lv_obj_set_size(cover,240,284);
+        lv_obj_remove_style_all(cover); lv_obj_set_pos(cover,0,0); lv_obj_set_size(cover,PL_SCREEN_WIDTH,PL_SCREEN_HEIGHT);
         lv_obj_remove_flag(cover,LV_OBJ_FLAG_SCROLLABLE);
         lv_obj_add_flag(cover,LV_OBJ_FLAG_CLICKABLE);
         lv_obj_add_event_cb(cover,event,LV_EVENT_ALL,(void *)(intptr_t)-1);
@@ -230,6 +287,8 @@ static void power_task(void *arg) {
     while(true) {
         pl_power p=board_power();
         bsp_display_lock(0);
+        latest_power=p;
+        if(!sleeping) refresh_battery_header();
         if(view==2 && !sleeping) {
             char text[48];
             if(!p.valid) snprintf(text,sizeof(text),"Battery: unavailable");

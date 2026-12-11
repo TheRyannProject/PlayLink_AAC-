@@ -39,4 +39,9 @@ subprocess.run(compiler + ['-std=c11', '-Wall', '-Wextra', '-Werror', '-O1',
     str(root/'firmware/main/settings.c'), '-o', str(settings_exe)], check=True, env=env)
 subprocess.run([str(settings_exe)], check=True)
 
+speech_exe=build/('test_speech.exe' if os.name=='nt' else 'test_speech')
+subprocess.run(compiler+['-std=c11','-Wall','-Wextra','-Werror','-O2',
+    '-I'+str(core/'include'),str(root/'firmware/tests/test_speech.c'),str(core/'speech.c'),'-lm','-o',str(speech_exe)],check=True,env=env)
+subprocess.run([str(speech_exe)],check=True)
+
 subprocess.run([sys.executable,str(root/"scripts/test_board_storage.py"),"--firmware",str(root/"firmware"),"--idf-path",a.idf_path]+(["--zig"] if a.zig else []),check=True)

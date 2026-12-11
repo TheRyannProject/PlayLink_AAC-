@@ -12,7 +12,7 @@ import sys
 import threading
 import time
 import uuid
-from release_identity import MANIFEST_SHA256
+from release_identity import MANIFEST_SHA256, AMOLED_MANIFEST_SHA256
 
 BOARD = 'waveshare-esp32-s3-touch-lcd-1.83'
 FLASH_BYTES = 16 * 1024 * 1024
@@ -56,11 +56,16 @@ class ToolOutput:
     def isatty(self): return False
 
 def load_bundle(folder):
+    global BOARD, FLASH_BYTES
     folder = Path(folder).resolve()
     raw = (folder / 'manifest.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest() != MANIFEST_SHA256:
-        raise ValueError('The firmware manifest is damaged or is not the bundled release. Re-extract the complete app download.')
     manifest = json.loads(raw)
+    selected = manifest.get('boardId')
+    supported = {'waveshare-esp32-s3-touch-lcd-1.83': (MANIFEST_SHA256, 16 * 1024 * 1024),
+                 'waveshare-esp32-s3-touch-amoled-2.06': (AMOLED_MANIFEST_SHA256, 32 * 1024 * 1024)}
+    if selected not in supported or hashlib.sha256(raw).hexdigest() != supported[selected][0]:
+        raise ValueError('The firmware manifest is damaged or is not the bundled release. Re-extract the complete app download.')
+    BOARD, FLASH_BYTES = selected, supported[selected][1]
     if manifest['boardId'] != BOARD or manifest['chip'] != 'ESP32-S3' or manifest['flashBytes'] != FLASH_BYTES:
         raise ValueError('Unsupported firmware bundle.')
     if len(manifest['files']) != len(LAYOUT): raise ValueError('Incomplete firmware bundle.')
@@ -99,7 +104,7 @@ def connect(port, baud=460800):
         esp = esp.run_stub()
         esp.change_baud(baud)
         size_code = (esp.flash_id() >> 16) & 255
-        if size_code != 24: raise ValueError('This package requires a 16 MB flash device. No firmware was written.')
+        if (1 << size_code) != FLASH_BYTES: raise ValueError(f'This device has {(1 << size_code)//(1024*1024)} MB flash, but the selected model requires {FLASH_BYTES//(1024*1024)} MB. Select the correct watch model. No firmware was written.')
         esp.flash_set_parameters(FLASH_BYTES)
         return esp, mac
     except Exception:
@@ -123,7 +128,7 @@ def inspect_device(esp, manifest, mac):
             cancel_check()
             matched = (esp.flash_md5sum(item['offset'], item['size']).lower() == item['md5']) and matched
     return dict(mac=mac, chip='ESP32-S3', flashBytes=FLASH_BYTES, installedVersion=version if project == 'playlink' else '',
-                project=project, updateCompatible=matched, boardName=manifest['boardName'], releaseVersion=manifest['version'])
+                project=project, updateCompatible=matched, boardName=manifest['boardName'], boardId=BOARD, releaseVersion=manifest['version'])
 
 def install_plan(manifest, device, mode):
     if mode not in ('update', 'setup'): raise ValueError('Choose update or new device setup.')
@@ -140,7 +145,7 @@ def write_record(folder, record):
 def backup(esp, folder, record, reconnect=None):
     if shutil.disk_usage(folder).free < FLASH_BYTES + 64 * 1024 * 1024:
         raise OSError('Not enough free space for the device backup. Free at least 80 MB and try again.')
-    status('Backing up your device. This can take 5–8 minutes.', 0)
+    status(f'Backing up all {FLASH_BYTES//(1024*1024)} MB. Keep the device connected.', 0)
     partial = folder / 'device-backup.partial'
     sha, md5 = hashlib.sha256(), hashlib.md5()
     with partial.open('xb') as f:
@@ -179,8 +184,13 @@ def boot_check(esp, folder, version):
         raw.extend(esp._port.read(max(1, esp._port.in_waiting)))
     text = raw.decode('utf-8', errors='replace')
     (folder / 'startup.txt').write_text(text, encoding='utf-8')
+    return startup_ok(text, version)
+
+def startup_ok(text, version):
     errors = any(marker in text for marker in ('Guru Meditation', 'panic_abort', 'Display bring-up failed', 'Audio initialization failed'))
-    return f'PlayLink {version},' in text and 'display/touch initialized' in text and 'Bundled demo speech: ESP_OK' in text and not errors
+    descriptor = re.search(r'app_init: Project name:\s+playlink(?:\s|$)',text) and re.search(r'app_init: App version:\s+'+re.escape(version)+r'(?:\s|$)',text)
+    version_ok = bool(descriptor) or f'PlayLink {version},' in text
+    return version_ok and 'display/touch initialized' in text and 'Bundled demo speech: ESP_OK' in text and not errors
 
 def install(esp, manifest, bundle, device, mode, folder):
     import esptool
@@ -238,7 +248,7 @@ def cancellation_reader():
 def run():
     global LOG
     parser=argparse.ArgumentParser()
-    parser.add_argument('action',choices=['ports','inspect','install','check-bundle','configure-layout','send-board'])
+    parser.add_argument('action',choices=['ports','inspect','install','check-bundle','configure-layout','send-board','read-board'])
     parser.add_argument('--package')
     parser.add_argument('--tiles',type=int,choices=[1,4,6])
     parser.add_argument('--port'); parser.add_argument('--bundle'); parser.add_argument('--mode',choices=['update','setup'])
@@ -250,6 +260,10 @@ def run():
         if args.action=='ports':
             from serial.tools.list_ports import comports
             emit('ports',items=[dict(port=p.device,label=f'{p.device} — {p.description}') for p in comports() if re.fullmatch(r'COM[1-9][0-9]{0,3}',p.device,re.I)])
+            return 0
+        if args.action=='read-board':
+            from board_download import download
+            emit('result',**download(args.port,args.package,status,cancel_check))
             return 0
         if args.action=='send-board':
             from board_transfer import send

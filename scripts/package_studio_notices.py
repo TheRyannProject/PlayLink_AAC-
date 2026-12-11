@@ -32,7 +32,7 @@ for name in ['system.speech','microsoft.netcore.app.runtime.win-x64','microsoft.
 shutil.copytree(repo/'licenses/third-party',notices/'Firmware-dependencies',dirs_exist_ok=True)
 (notices/'flasher-versions.json').write_text(json.dumps(inventory,indent=2),encoding='utf-8')
 # Include the project's editable source, build scripts, tests, and pinned firmware sources.
-excluded={'.git','.local','dist','build','bin','obj','managed_components','__pycache__','TestResults','.venv'}
+excluded={'.git','.local','dist','build','bin','obj','managed_components','__pycache__','TestResults','.venv','amoled-project'}
 with zipfile.ZipFile(out/'PlayLink-Source.zip','w',zipfile.ZIP_DEFLATED) as archive:
     for path in repo.rglob('*'):
         if not path.is_file() or any(part in excluded for part in path.relative_to(repo).parts):continue
@@ -61,20 +61,25 @@ Write-Output 'PlayLink Studio desktop shortcut created.'
 1. Extract the entire ZIP to a folder on your computer.
 2. Open PlayLink.Studio.exe. Python, .NET and ESP-IDF installation are not needed.
 3. Optional: double-click Create Desktop Shortcut.cmd.
-4. From Home choose Set up or update PlayLink.
-5. Connect a Waveshare ESP32-S3-Touch-LCD-1.83 with a USB data cable.
-6. Check device, confirm the exact board model, and choose Update or Set up.
-7. Keep it connected until the app finishes. Full backup may take 5-8 minutes.
+4. Choose Create a board, or import the board already on your watch.
+5. In Edit board, choose a picture and change its words or picture. Save changes.
+6. Choose Try it to try the board on this computer.
+7. Connect your watch and choose Send to watch. Speech is prepared for you.
+
+For a new watch, open Settings > Set up or update a watch first. Select the
+printed model (1.83 LCD or 2.06 AMOLED), check the device, then choose Set up.
+Keep it connected until the app finishes. Full backup may take several minutes.
 
 Update preserves settings and speech. Set up replaces firmware/settings and
 installs starter choices and speech after backing up the complete device.
-Other ESP32 boards and the 2.06-inch AMOLED are not supported by this package.
+Other ESP32 boards are not supported by this package.
 USB chip detection cannot identify the screen/wiring: verify the printed model.
-Full transfer of edited Studio profiles is not implemented yet.
+Sending a board replaces the watch's current board after verification.
 
-Keep every file in this folder together. Use the PDF guide from Home.
+Keep every file in this folder together. Help is in Settings. The bundled PDF
+shows the earlier interface; use the steps above for this simplified build.
 Backups and logs: Local AppData / The Ryann Project / PlayLink Studio / DeviceBackups.
 If interrupted, reconnect, check the device again and retry. Preserve the backup.
-This is an unsigned local prototype build, not a signed public installer.
+This portable app is unsigned. Windows may ask you to confirm before opening it.
 ''',encoding='utf-8')
 print('Packaged notices, source snapshot, portable launch instructions and shortcut helper.')

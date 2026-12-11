@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using PlayLink.Audio;
@@ -25,7 +25,7 @@ public sealed class StudioViewModel : INotifyPropertyChanged, IDisposable
     public bool Dirty { get; private set; }
     public string Status { get; private set; } = "Ready.";
     public string Section { get; set; } = "Dashboard";
-    public string Header => $"{Document?.Profile.DisplayName ?? "No profile open"}{(Dirty ? "  •  Unsaved changes" : "")}";
+    public string Header => $"{Document?.Profile.DisplayName ?? ""}{(Dirty ? "  •  Unsaved changes" : "")}";
     public event PropertyChangedEventHandler? PropertyChanged;
     public event Action? Changed;
     public StudioViewModel(string? root = null)
@@ -33,7 +33,11 @@ public sealed class StudioViewModel : INotifyPropertyChanged, IDisposable
         Store = new(root);
         try { Display = DisplayPreferences.Load(Store.Root); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException) { Status = "Display preferences could not be loaded. Using the standard view; profiles are unchanged."; }
-        try { Speech = new WindowsSpeech(); }
+        try {
+            var speech = new WindowsSpeech();
+            speech.PlaybackFailed += message => System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() => SetStatus("Voice could not play: " + message + " Check Windows sound output and Voice settings.")));
+            Speech = speech;
+        }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidOperationException or PlatformNotSupportedException) { Status = "Offline speech is unavailable on this Windows installation. Profile editing is available."; }
     }
     public void Notify([CallerMemberName] string? name = null) => PropertyChanged?.Invoke(this, new(name));
@@ -60,16 +64,25 @@ public sealed class StudioViewModel : INotifyPropertyChanged, IDisposable
         if (Document is null || Navigator is null) return;
         var folder = Editor.AddFolder(Document.Profile, Navigator.Folder, name); Navigator.Open(folder.Id); SelectedTile = null; MarkDirty(); Refresh();
     }
+    private System.Media.SoundPlayer? recording;
+    private MemoryStream? recordingStream;
+    public void StopSpeech(){Speech?.Stop();recording?.Stop();recording?.Dispose();recording=null;recordingStream?.Dispose();recordingStream=null;}
+    public void SpeakTile(Tile tile) {
+        if(Document is not null && TileSpeech.UseRecording(Document.Profile,tile) && tile.AudioAssetId is string id && Document.AssetBytes.TryGetValue(id,out var bytes)) {
+            StopSpeech();recordingStream=new MemoryStream(bytes,false);recording=new System.Media.SoundPlayer(recordingStream);recording.Load();recording.Play();SetStatus("Playing the recording imported from PlayLink.");
+        } else Speak(tile.Phrase);
+    }
     public void Speak(string text)
     {
         if (Speech is null) throw new InvalidOperationException("No offline speech engine is available.");
-        Speech.Speak(text, Document?.Profile.Voice ?? new()); SetStatus("Playing through this computer's offline Windows voice.");
+        if (Document?.Profile.Voice.Volume == 0) throw new InvalidOperationException("Voice preview is muted. Open Settings → Voice and raise Preview volume.");
+        StopSpeech();Speech.Speak(text, Document?.Profile.Voice ?? new()); SetStatus("Playing through this computer's offline Windows voice.");
     }
     public void Select(Tile tile)
     {
-        if (CommunicationMode) { if (tile.Kind == TileKind.Folder) Navigator!.Open(tile.TargetFolderId!); else Speak(tile.Phrase); }
+        if (CommunicationMode) { if (tile.Kind == TileKind.Folder) {if(tile.AudioAssetId is not null || !string.IsNullOrWhiteSpace(tile.Phrase))SpeakTile(tile);Navigator!.Open(tile.TargetFolderId!);} else SpeakTile(tile); }
         else SelectedTile = tile;
         Refresh();
     }
-    public void Dispose() => Speech?.Dispose();
+    public void Dispose() {StopSpeech();Speech?.Dispose();}
 }

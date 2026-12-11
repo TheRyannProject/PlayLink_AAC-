@@ -11,11 +11,10 @@ namespace PlayLink.Studio;
 public sealed class SetupWindow : Window
 {
     private readonly StackPanel content = new();
-    private readonly TextBox name = new() { Text = "My communication", MaxLength = 80 };
+    private readonly TextBox name = new() { Text = "My board", MaxLength = 80 };
     private readonly TextBox language = new() { Text = "en-US", MaxLength = 35 };
     private readonly ComboBox device = new() { ItemsSource = PreviewTarget.All };
-    private readonly CheckBox empty = new() { Content = "Start with an empty editable profile" };
-    private int step;
+    private readonly CheckBox empty = new() { Content = "Start with a blank board" };
     public string ProfileName => name.Text.Trim();
     public string PreferredLanguage => language.Text.Trim();
     public PreviewTarget Target => (PreviewTarget)device.SelectedItem;
@@ -23,7 +22,7 @@ public sealed class SetupWindow : Window
     public string? PicturePath { get; private set; }
     public SetupWindow(Window owner, PreviewTarget target)
     {
-        Owner = owner; Title = "Welcome to PlayLink Studio"; Width = 650; Height = 640; WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        Owner = owner; Title = "Welcome to PlayLink Studio"; Width = 560; Height = 640; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         device.SelectedItem = target; Content = new ScrollViewer { Content = content, Margin = new(30), VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
         AutomationProperties.SetName(name, "Profile display name"); AutomationProperties.SetName(language, "Preferred language"); AutomationProperties.SetName(device, "Preview device"); ShowStep();
     }
@@ -31,29 +30,22 @@ public sealed class SetupWindow : Window
     private Button Button(string text, Action action) { var b = new Button { Content = text }; b.Click += (_, _) => action(); return b; }
     private void ShowStep()
     {
-        content.Children.Clear(); Text($"STEP {step + 1} OF 6", 12);
-        switch (step)
-        {
-            case 0: Text("A familiar picture. A way to connect.", 28); Text("PlayLink helps you personalize a picture-based communication device for someone you care about."); Text("PlayLink is a prototype under development. It is not a replacement for professional AAC evaluation or an established communication system."); break;
-            case 1:
-                Text("Create a profile", 28); Text("A nickname is enough. No account, diagnosis or medical details are needed.");
-                Text("Profile display name"); content.Children.Add(name); Text("Preferred language"); content.Children.Add(language);
-                content.Children.Add(Button(PicturePath is null ? "Add optional profile picture" : "Profile picture selected — change", () => { var file = new OpenFileDialog { Filter = "Photographs|*.png;*.jpg;*.jpeg" }; if (file.ShowDialog(this) == true) { PicturePath = file.FileName; ShowStep(); } })); break;
-            case 2: Text("Choose a preview device", 28); content.Children.Add(device); Text("The AMOLED is experimental and hardware support is pending. You can change this preview later without rebuilding your vocabulary. Physical synchronization is unavailable."); break;
-            case 3: Text("Choose a starting layout", 28); Text("The starter layout includes People, I need, Let's play and Talk. Everything can be personalized."); content.Children.Add(empty); Text("Empty profiles can be edited and saved, but cannot be synchronized until they contain usable communication choices."); break;
-            case 4: Text("Make it familiar", 28); Text("After setup, choose a tile in Edit board. Change its label and phrase, add familiar photographs, then adjust the crop under Pictures. Save when you are ready."); break;
-            case 5:
-                Text("Your starting layout", 28);
-                var panel = new UniformGrid { Columns = 2, Rows = 2, Width = 280, Height = 250 };
-                foreach (var label in Empty ? new[] { "Empty", "Empty", "Empty", "Empty" } : new[] { "People", "I need", "Let's play", "Talk" }) panel.Children.Add(new Button { Content = label, IsEnabled = false });
-                content.Children.Add(panel); Text($"{ProfileName} · {Target.Name}"); Text("Next, try your profile in Try it. Use Device setup from Home to install or update firmware. Sending your edited profile over USB is not available yet."); break;
-        }
-        var buttons = new WrapPanel();
-        if (step > 0) buttons.Children.Add(Button("Back", () => { step--; ShowStep(); }));
-        buttons.Children.Add(Button(step == 5 ? "Create profile" : "Continue", () =>
-        {
-            if (step == 1 && (string.IsNullOrWhiteSpace(ProfileName) || string.IsNullOrWhiteSpace(PreferredLanguage))) { MessageBox.Show(this, "Enter a display name and preferred language."); return; }
-            if (step == 5) DialogResult = true; else { step++; ShowStep(); }
-        })); content.Children.Add(buttons);
+        content.Children.Clear();
+        Text("Let's make a board.",28);
+        Text("Start with People, I need, Let's play and Talk. You can change every picture and word.");
+        Text("Who is this board for?",15); content.Children.Add(name);
+        Text("A first name or nickname is enough.",13);
+        var options=new StackPanel();
+        options.Children.Add(new TextBlock {Text="Watch preview",Margin=new(0,8,0,4)}); options.Children.Add(device);
+        options.Children.Add(new TextBlock {Text="Language",Margin=new(0,8,0,4)}); options.Children.Add(language);
+        options.Children.Add(empty);
+        content.Children.Add(new Expander {Header="Optional choices",Content=options,Margin=new(0,12,0,24)});
+        var create=Button("Create my board",()=>{
+            if(string.IsNullOrWhiteSpace(ProfileName)||string.IsNullOrWhiteSpace(PreferredLanguage)) {MessageBox.Show(this,"Give your board a name.");name.Focus();return;}
+            DialogResult=true;
+        });
+        create.IsDefault=true;create.Background=new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0,102,204));create.Foreground=System.Windows.Media.Brushes.White;
+        content.Children.Add(create);
+        content.Children.Add(Button("Not now",()=>DialogResult=false));
     }
 }

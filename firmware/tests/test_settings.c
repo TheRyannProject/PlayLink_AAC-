@@ -12,7 +12,8 @@ static unsigned char stored[12],pending[12];
 static size_t stored_size;
 static uint8_t stored_layout=4,pending_layout=4;
 static bool blob_pending,layout_pending;
-esp_err_t nvs_get_u8(nvs_handle_t h,const char *key,uint8_t *out) { (void)h;assert(!strcmp(key,"layout"));*out=stored_layout;return ESP_OK; }
+static uint8_t stored_sound=255,pending_sound;static bool sound_pending;
+esp_err_t nvs_get_u8(nvs_handle_t h,const char *key,uint8_t *out) { (void)h;if(!strcmp(key,"even_sound")){if(stored_sound==255)return 1;*out=stored_sound;return ESP_OK;}assert(!strcmp(key,"layout"));*out=stored_layout;return ESP_OK; }
 static int init_error,write_error,commit_error;
 esp_err_t nvs_flash_init(void) { return init_error; }
 esp_err_t nvs_open(const char *name,int mode,nvs_handle_t *h) {
@@ -32,10 +33,11 @@ esp_err_t nvs_commit(nvs_handle_t h) {
     (void)h; if(commit_error) return commit_error;
     if(blob_pending) { memcpy(stored,pending,12); stored_size=12; }
     if(layout_pending) stored_layout=pending_layout;
+    if(sound_pending)stored_sound=pending_sound;
     return ESP_OK;
 }
-void nvs_close(nvs_handle_t h) { (void)h;blob_pending=layout_pending=false; }
-esp_err_t nvs_set_u8(nvs_handle_t h,const char *key,uint8_t value) { (void)h;assert(!strcmp(key,"layout"));if(write_error)return write_error;pending_layout=value;layout_pending=true;return ESP_OK; }
+void nvs_close(nvs_handle_t h) { (void)h;blob_pending=layout_pending=sound_pending=false; }
+esp_err_t nvs_set_u8(nvs_handle_t h,const char *key,uint8_t value) { (void)h;if(write_error)return write_error;if(!strcmp(key,"even_sound")){pending_sound=value;sound_pending=true;return ESP_OK;}assert(!strcmp(key,"layout"));pending_layout=value;layout_pending=true;return ESP_OK; }
 static void legacy(unsigned version,unsigned volume,unsigned sleep) {
     memset(stored,0,sizeof(stored)); stored_size=12;
     stored[0]=(unsigned char)version;stored[4]=(unsigned char)volume;
@@ -79,7 +81,12 @@ int main(void) {
     legacy(3,80,20);settings_load();assert(settings.volume==35); /* invalid boolean bytes */
     stored_size=8;settings_load();assert(settings.volume==35);
     legacy(9,80,20);settings_load();assert(settings.volume==35);
-    init_error=1;settings_load();assert(!settings_save());
+    assert(atomic_load(&device_even_sound));assert(settings_set_sound(false));settings_load();assert(!atomic_load(&device_even_sound));
+    commit_error=1;assert(!settings_set_sound(true));commit_error=0;settings_load();assert(!atomic_load(&device_even_sound));
+    write_error=1;assert(!settings_set_sound(true));write_error=0;settings_load();assert(!atomic_load(&device_even_sound));
+    assert(settings_set_sound(true));settings_load();assert(atomic_load(&device_even_sound));
+    stored_sound=2;settings_load();assert(atomic_load(&device_even_sound));
+    init_error=1;settings_load();assert(!settings_save());assert(!settings_set_sound(false));
     puts("PASS: settings v1/v2 migration, 100 volume, contrast ON/OFF persistence, failed writes, invalid data and no-erase defaults");
     return 0;
 }

@@ -1,4 +1,32 @@
 @echo off
+if exist "%~dp0..\dist\PlayLink-Studio-Voice-Fix-Final\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Voice-Fix-Final\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Voice-Fix\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Voice-Fix\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Board-Voice\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Board-Voice\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Drag-Tiles\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Drag-Tiles\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Tile-Editor\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Tile-Editor\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Simple\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Simple\PlayLink.Studio.exe"
+  exit /b
+)
+if exist "%~dp0..\dist\PlayLink-Studio-Amoled-Ready\PlayLink.Studio.exe" (
+  start "" "%~dp0..\dist\PlayLink-Studio-Amoled-Ready\PlayLink.Studio.exe"
+  exit /b
+)
 if exist "%~dp0..\dist\PlayLink-Studio-Personalize\PlayLink.Studio.exe" (
   start "" "%~dp0..\dist\PlayLink-Studio-Personalize\PlayLink.Studio.exe"
 ) else if exist "%~dp0..\dist\PlayLink-Studio-Layouts\PlayLink.Studio.exe" (

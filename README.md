@@ -1,5 +1,10 @@
 # PlayLink
 
+## Two watch models
+
+Studio device setup supports the **1.83-inch LCD** (16 MB flash) and **2.06-inch AMOLED** (32 MB flash), with separate pinned firmware 0.4.10 bundles. Choose the exact printed model before checking the USB device. Home > Import board from PlayLink reads the connected watch into a new editable profile, keeping its pictures and recordings. First-time setup saves and verifies a complete device backup before installing PlayLink and starter speech. See [AMOLED setup](docs/development/AMOLED-SETUP.md). Earlier milestone notes below describe earlier releases.
+
+
 An offline picture-based communication prototype from **The Ryann Project**.
 
 Our goal is an open-source communication ecosystem that families can adapt without software subscription fees. The current prototype is a touchscreen watch; broader ESP32 tablet-style and physical-keyboard support is a future goal. Hardware and printing still have costs, and a free-device distribution program is not established.

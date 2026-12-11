@@ -14,3 +14,5 @@ const lv_image_dsc_t *profile_picture(const char *name);
 bool ui_profile_lock(void);
 void ui_profile_refresh(void);
 void ui_profile_unlock(void);
+
+unsigned profile_copy_active(uint8_t *out,unsigned capacity);

@@ -86,3 +86,11 @@ const lv_image_dsc_t *profile_picture(const char *name) {
     char file[32];snprintf(file,sizeof(file),"%s.bgra",name);
     const pl_board_file *f=pl_board_find(active,file);return f?&pictures[f-active->files]:NULL;
 }
+
+unsigned profile_copy_active(uint8_t *out,unsigned capacity) {
+    if(!active || active_slot<0)return 0;
+    uint8_t header[64];if(esp_partition_read(slots[active_slot],0,header,sizeof(header))!=ESP_OK)return 0;
+    unsigned n=header[8]|((unsigned)header[9]<<8)|((unsigned)header[10]<<16)|((unsigned)header[11]<<24);
+    if(n<64 || n>capacity || n>PL_BOARD_CAPACITY)return 0;
+    return esp_partition_read(slots[active_slot],0,out,n)==ESP_OK?n:0;
+}

@@ -27,12 +27,50 @@ class InstallerTests(unittest.TestCase):
         self.manifest=w.load_bundle(BUNDLE);w.CANCEL.clear();w.WRITE_STARTED=False;w.LOG=None
         self.events=[];self.emitter=patch.object(w,'emit',lambda kind,**data:self.events.append(dict(type=kind,**data)));self.emitter.start()
     def tearDown(self):self.emitter.stop();self.temp.cleanup();w.CANCEL.clear();w.WRITE_STARTED=False
+    def test_startup_uses_real_app_descriptor_and_rejects_errors(self):
+        text='app_init: Project name: playlink\napp_init: App version: 0.4.7\nPlayLink 0.4.6, offline\ndisplay/touch initialized\nBundled demo speech: ESP_OK'
+        self.assertTrue(w.startup_ok(text,'0.4.7'))
+        self.assertFalse(w.startup_ok(text,'0.4.10'))
+        self.assertFalse(w.startup_ok(text+'\nGuru Meditation','0.4.7'))
+        self.assertFalse(w.startup_ok(text.replace('display/touch initialized','display failed'),'0.4.7'))
     def test_bundle_rejects_changed_manifest(self):
         shutil.copytree(BUNDLE,self.folder/'bundle');p=self.folder/'bundle/manifest.json';p.write_bytes(p.read_bytes()+b' ')
         with self.assertRaises(ValueError):w.load_bundle(p.parent)
     def test_bundle_rejects_changed_image(self):
         shutil.copytree(BUNDLE,self.folder/'bundle');(self.folder/'bundle/playlink.bin').write_bytes(b'bad')
         with self.assertRaises(ValueError):w.load_bundle(self.folder/'bundle')
+    def test_pinned_amoled_bundle_selects_matching_hardware(self):
+        bundle=BUNDLE.parent/'Firmware-Amoled'
+        if not (bundle/'playlink.bin').exists():self.skipTest('Local AMOLED binary not supplied')
+        try:
+            manifest=w.load_bundle(bundle)
+            self.assertEqual('waveshare-esp32-s3-touch-amoled-2.06',w.BOARD)
+            self.assertEqual(32*1024*1024,w.FLASH_BYTES)
+            self.assertEqual('0.4.10',manifest['version'])
+        finally:w.load_bundle(BUNDLE)
+    def test_amoled_backup_covers_full_32mb(self):
+        with patch.object(w,'FLASH_BYTES',32*1024*1024):
+            esp=FakeFlash();esp.memory[-4:]=b'TAIL';record={}
+            w.backup(esp,self.folder,record)
+            saved=Path(record['backup']).read_bytes()
+            self.assertEqual(32*1024*1024,len(saved));self.assertEqual(b'TAIL',saved[-4:])
+            self.assertTrue(record['backupVerified'])
+    def test_lcd_selection_rejects_32mb_hardware_before_backup(self):
+        esp=types.SimpleNamespace()
+        esp.run_stub=lambda:esp;esp.change_baud=lambda baud:None
+        esp.flash_id=lambda:0x1940c8
+        esp.hard_reset=lambda:None;esp._port=types.SimpleNamespace(close=lambda:None)
+        esp.flash_set_parameters=lambda size:self.fail('wrong flash size accepted')
+        import esptool
+        with patch.object(esptool,'detect_chip',return_value=esp), patch.object(w,'check_identity',return_value='test'):
+            with self.assertRaisesRegex(ValueError,'Select the correct watch model'):
+                w.connect('COM5')
+    def test_wrong_model_cannot_reuse_lcd_pin(self):
+        shutil.copytree(BUNDLE,self.folder/'bundle')
+        p=self.folder/'bundle/manifest.json';data=json.loads(p.read_text())
+        data['boardId']='waveshare-esp32-s3-touch-amoled-2.06';data['flashBytes']=32*1024*1024
+        p.write_text(json.dumps(data))
+        with self.assertRaises(ValueError):w.load_bundle(p.parent)
     def test_update_only_selects_application(self):
         self.assertEqual(['application'],[x['kind'] for x in w.install_plan(self.manifest,dict(updateCompatible=True),'update')])
     def test_previous_release_remains_update_compatible(self):
@@ -44,7 +82,7 @@ class InstallerTests(unittest.TestCase):
         esp.memory[0x10000+48:0x10000+80]=b'0.4.3'+bytes(27)
         device=w.inspect_device(esp,self.manifest,'00:01:02:03:04:05')
         self.assertEqual('0.4.3',device['installedVersion'])
-        self.assertEqual('0.4.6',device['releaseVersion'])
+        self.assertEqual('0.4.10',device['releaseVersion'])
         self.assertTrue(device['updateCompatible'])
     def test_unknown_layout_cannot_update(self):
         with self.assertRaises(ValueError):w.install_plan(self.manifest,dict(updateCompatible=False),'update')

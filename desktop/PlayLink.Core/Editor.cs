@@ -25,6 +25,17 @@ public static class Editor
         p.Tiles.RemoveAll(t => t.Id == id);
         PruneUnreachable(p);
     }
+    public static Folder ConvertToFolder(Profile p, Tile tile)
+    {
+        if (!p.Tiles.Contains(tile)) throw new InvalidOperationException("The selected tile is not in this profile.");
+        if (tile.Kind == TileKind.Folder) return p.Folders.Single(f => f.Id == tile.TargetFolderId);
+        if (p.Folders.Count >= 256) throw new InvalidOperationException("This profile has reached the 256 folder limit.");
+        var folder = new Folder { Name = tile.Label };
+        p.Folders.Add(folder);
+        tile.Kind = TileKind.Folder;
+        tile.TargetFolderId = folder.Id;
+        return folder;
+    }
     public static void ConvertToPhrase(Profile p, Tile tile)
     {
         if (!p.Tiles.Contains(tile)) throw new InvalidOperationException("The selected tile is not in this profile.");
@@ -89,6 +100,16 @@ public sealed class Navigator
         }
     }
     public void Open(string id) { if (!profile.Folders.Any(f => f.Id == id)) throw new InvalidOperationException("Folder is missing."); history.Push((FolderId, PageIndex)); FolderId = id; PageIndex = 0; }
+    public void MoveTileHere(string tileId, int visibleSlot)
+    {
+        if (visibleSlot < 0 || visibleSlot >= TileCount) throw new ArgumentOutOfRangeException(nameof(visibleSlot));
+        if (!OrderedIds.Contains(tileId)) throw new InvalidOperationException("Choose a tile in this folder.");
+        var target = Tiles[visibleSlot];
+        if (TileCount == 4) { Editor.Move(profile, tileId, Folder, PageIndex, visibleSlot); return; }
+        if (target is null) throw new InvalidOperationException("Drop onto another tile to swap positions.");
+        var page = Folder.Pages.Single(p => p.Slots.Contains(target.Id));
+        Editor.Move(profile, tileId, Folder, Folder.Pages.IndexOf(page), Array.IndexOf(page.Slots, target.Id));
+    }
     public void More() { if (!CanMore) return; history.Push((FolderId, PageIndex)); PageIndex++; }
     public void Back() { if (history.TryPop(out var state)) { FolderId = state.Folder; PageIndex = state.Page; } }
     public void Home() { history.Clear(); FolderId = profile.HomeFolderId; PageIndex = 0; }

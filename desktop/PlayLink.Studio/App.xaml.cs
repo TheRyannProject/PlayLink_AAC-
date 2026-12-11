@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 
 namespace PlayLink.Studio;
@@ -12,7 +12,13 @@ public partial class App : Application
             var rootIndex = Array.IndexOf(e.Args, "--data-root");
             var root = rootIndex >= 0 && rootIndex + 1 < e.Args.Length ? e.Args[rootIndex + 1] : null;
             var vm = new StudioViewModel(root); var window = new MainWindow(vm); MainWindow = window; window.Show();
-            if (e.Args.Contains("--smoke"))
+            var openIndex = Array.IndexOf(e.Args, "--open-board");
+            if (openIndex >= 0 && openIndex + 1 < e.Args.Length) { vm.Open(e.Args[openIndex + 1]); window.Go("Communication Editor"); }
+            if(e.Args.Contains("--prepare-saved-board"))
+                window.Dispatcher.BeginInvoke(new Action(async()=>await PrepareSavedBoard.Run(window,vm,e.Args)));
+            else if(e.Args.Contains("--import-watch"))
+                window.Dispatcher.BeginInvoke(new Action(()=>ImportUiSmoke.Run(window,vm,e.Args)));
+            else if (e.Args.Contains("--smoke"))
                 window.Dispatcher.BeginInvoke(new Action(() => SmokeCheck.Run(window, vm, e.Args)));
             else if(e.Args.Contains("--board-ui-smoke"))
                 window.Dispatcher.BeginInvoke(new Action(async()=>await BoardUiSmoke.Run(window,vm.Store.Root,e.Args)));

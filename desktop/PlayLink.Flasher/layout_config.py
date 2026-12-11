@@ -3,8 +3,10 @@ import json
 import re
 import secrets
 import time
+from serial_lines import read_line
 
 BOARD = 'waveshare-esp32-s3-touch-lcd-1.83'
+BOARDS = (BOARD, 'waveshare-esp32-s3-touch-amoled-2.06')
 
 def exchange(port, command, timeout=5):
     nonce=secrets.token_hex(8)
@@ -12,11 +14,11 @@ def exchange(port, command, timeout=5):
     port.flush()
     end=time.monotonic()+timeout
     while time.monotonic()<end:
-        line=port.read_until(b'\n',1024)
+        line=read_line(port,1024)
         try: reply=json.loads(line)
         except (ValueError,UnicodeDecodeError): continue
         if not isinstance(reply,dict) or reply.get('type')!='config' or reply.get('nonce')!=nonce: continue
-        if reply.get('protocol')!=1 or reply.get('board')!=BOARD or reply.get('layouts')!=[1,4,6]:
+        if reply.get('protocol')!=1 or reply.get('board') not in BOARDS or reply.get('layouts')!=[1,4,6]:
             raise ValueError('This device does not support PlayLink layout settings. Update its PlayLink firmware first.')
         if reply.get('ok') is not True: raise OSError('PlayLink could not save the layout. Reconnect and try again.')
         if type(reply.get('tileCount')) is not int or reply['tileCount'] not in (1,4,6): raise ValueError('Invalid layout reply from device.')

@@ -19,3 +19,9 @@ On the supported 16 MB device, dynamically registered internal-flash data slots 
 ## Validation limits
 
 Host tests exercise the real parser and storage implementation using flash/NVS/hash doubles, including incomplete upload, repeated chunk, bad hash, failed flash writes, failed NVS commit and persisted reload. Real Windows-generated WAVs and a Studio board are parsed by the firmware C code. These are not physical USB, power-loss, battery or hardware-audio tests. Physical acceptance is pending.
+
+## Read-only board import (0.4.8)
+
+PLX EXPORT creates a RAM snapshot of the active personalized package or current starter/SD catalog, watch pictures and available recordings. The response supplies size and SHA-256. PLX READ offset returns up to 512 bytes as hex, with the exact offset; PLX CLOSE releases the snapshot. No flash or NVS writes occur. Snapshot storage expires after 30 seconds without reads; mutating PLX commands are rejected while it is open. The host checks bounds, per-chunk offset and length, the full digest, then the catalog/assets before saving a new profile. Cancellation releases the snapshot. The supported board identities are waveshare-esp32-s3-touch-lcd-1.83 and waveshare-esp32-s3-touch-amoled-2.06. Original full-resolution photos are not stored in the watch package.
+
+New catalog entries may include spoken text for later editing. Firmware treats it as optional metadata; old packages still work. Imported recordings are retained through resend until their phrase is edited. Identical images/recordings are deduplicated in the outgoing package.

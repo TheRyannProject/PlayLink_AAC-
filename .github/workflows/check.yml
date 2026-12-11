@@ -30,8 +30,20 @@ jobs:
           python scripts/package_release.py
       - uses: actions/upload-artifact@v4
         with:
-          name: PlayLink-0.4.6-no-audio
-          path: dist/PlayLink-0.4.6-no-audio.zip
+          name: PlayLink-0.4.10-no-audio
+          path: dist/PlayLink-0.4.10-no-audio.zip
+  amoled:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build AMOLED firmware without recordings
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          . /opt/esp/idf/export.sh
+          python firmware/Prepare-Amoled.py
+          idf.py -C firmware/amoled-project build
   desktop:
     runs-on: windows-latest
     steps:

@@ -4,6 +4,7 @@
 #include "lvgl.h"
 #include "esp_log.h"
 #include "esp_system.h"
+#include "esp_app_desc.h"
 #include "esp_spiffs.h"
 #include <stdlib.h>
 #include <string.h>
@@ -12,7 +13,7 @@ bool device_high_contrast;
 pl_display_mode device_display_mode;
 static char notice[96];
 void app_main(void) {
-    ESP_LOGI("playlink","PlayLink 0.4.6, offline; reset reason %d",esp_reset_reason());
+    ESP_LOGI("playlink","PlayLink %s, offline; reset reason %d",esp_app_get_description()->version,esp_reset_reason());
     settings_load();
     if (board_start()!=ESP_OK) { ESP_LOGE("playlink","Display bring-up failed; stopped"); return; }
     bsp_display_lock(0);

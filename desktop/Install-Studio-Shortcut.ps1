@@ -1,4 +1,4 @@
-param([string]$ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio/PlayLink.Studio.exe")
+﻿param([string]$ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio/PlayLink.Studio.exe")
 $ErrorActionPreference = 'Stop'
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-update/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-update/PlayLink.Studio.exe" }
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-400/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-400/PlayLink.Studio.exe" }
@@ -10,6 +10,13 @@ if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -Lite
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-FourViews/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-FourViews/PlayLink.Studio.exe" }
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Layouts/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Layouts/PlayLink.Studio.exe" }
 if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Personalize/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Personalize/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Amoled-Ready/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Amoled-Ready/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Simple/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Simple/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Tile-Editor/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Tile-Editor/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Drag-Tiles/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Drag-Tiles/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Board-Voice/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Board-Voice/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Voice-Fix/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Voice-Fix/PlayLink.Studio.exe" }
+if (-not $PSBoundParameters.ContainsKey('ApplicationPath') -and (Test-Path -LiteralPath "$PSScriptRoot/../dist/PlayLink-Studio-Voice-Fix-Final/PlayLink.Studio.exe")) { $ApplicationPath = "$PSScriptRoot/../dist/PlayLink-Studio-Voice-Fix-Final/PlayLink.Studio.exe" }
 $application = [IO.Path]::GetFullPath($ApplicationPath)
 if (-not (Test-Path -LiteralPath $application -PathType Leaf)) { throw 'Build/publish Studio before installing its shortcut.' }
 $desktopPath = [Environment]::GetFolderPath('Desktop')

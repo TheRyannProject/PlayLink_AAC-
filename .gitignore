@@ -25,3 +25,6 @@ Thumbs.db
 **/TestResults/
 *.user
 *.suo
+
+amoled-project/
+!firmware/amoled.dependencies.lock

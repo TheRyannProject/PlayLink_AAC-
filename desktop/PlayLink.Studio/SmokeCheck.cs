@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -19,7 +19,21 @@ internal static class SmokeCheck
         Directory.CreateDirectory(output);
         try
         {
+            window.UpdateLayout();
+            void FamilyCapture(string name) {
+                window.Dispatcher.Invoke(()=>{},System.Windows.Threading.DispatcherPriority.ApplicationIdle);window.UpdateLayout();
+                var frame=new RenderTargetBitmap((int)window.ActualWidth,(int)window.ActualHeight,96,96,PixelFormats.Pbgra32);
+                frame.Render(window);File.WriteAllBytes(Path.Combine(output,name+".png"),ImageService.Png(frame));
+            }
+            FamilyCapture("Family-welcome");
             vm.Create("Fictional studio smoke profile", "en-US", false);
+            window.Go("Communication Editor"); window.UpdateLayout();
+            var voicePicker = Find<ComboBox>(window).Single(x => AutomationProperties.GetName(x) == "Voice for this board");
+            var testVoice = vm.Speech!.Voices.Last();
+            voicePicker.SelectedValue = testVoice;
+            if (vm.Document!.Profile.Voice.Name != testVoice || !vm.Dirty) throw new InvalidOperationException("Board voice selection did not update the board.");
+            vm.Save(); vm.Open(vm.Document.Profile.Id);
+            if (vm.Document!.Profile.Voice.Name != testVoice) throw new InvalidOperationException("Board voice was not saved.");
             var doc=vm.Document!;
             var originalId=doc.Profile.Id;
             var folder=Editor.AddFolder(doc.Profile,doc.Profile.Folders[0],"Smoke nested folder");
@@ -69,14 +83,16 @@ internal static class SmokeCheck
             }
             vm.Target=PreviewTarget.Lcd;
             window.Go("Communication Editor");window.UpdateLayout();
+            void OpenBoardOptions() { Find<Expander>(window).Single(x=>(string?)x.Header=="Board options").IsExpanded=true;window.UpdateLayout(); }
             foreach(var count in new[]{1,4,6}) {
+                OpenBoardOptions();
                 Find<Button>(window).Single(x=>AutomationProperties.GetName(x)==$"{count} tile{(count==1?"":"s")}").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Capture("Layout-"+count);
                 vm.Display.LargeLabels=true;window.Render();Capture("Layout-large-"+count);
                 vm.Display.LargeLabels=false;window.Render();window.UpdateLayout();
                 if(vm.Navigator!.Tiles.Length!=count || DisplayPreferences.Load(vm.Store.Root).TileCount!=count)throw new InvalidOperationException("Layout selection did not persist.");
             }
-            Find<Button>(window).Single(x=>AutomationProperties.GetName(x)=="4 tiles").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            OpenBoardOptions();Find<Button>(window).Single(x=>AutomationProperties.GetName(x)=="4 tiles").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var retired=new DisplayPreferences { Tiles=(TileView)4,Images=ImageAppearance.Grayscale,HighContrast=true,LargeLabels=true };
             retired.Save(vm.Store.Root);
             var migrated=DisplayPreferences.Load(vm.Store.Root);
@@ -109,6 +125,8 @@ internal static class SmokeCheck
             var guideFolder=vm.Document.Profile.Folders.Single(x=>x.Pages.Any(pg=>pg.Slots.Contains(guideTile.Id)));
             vm.Navigator!.Open(guideFolder.Id); vm.SelectedTile=guideTile;
             window.Go("Communication Editor"); window.Render(); Capture("Guide-edit");
+            window.Width=960;window.Height=700;Capture("Family-edit-small");window.Width=1180;window.Height=860;
+            window.Go("Device & Sync");Capture("Family-send");
             window.Go("Photos & Symbols"); Capture("Guide-pictures");
             window.Go("Settings"); Capture("Guide-vision");
             window.Go("Dashboard"); Capture("Guide-home");
@@ -132,7 +150,7 @@ internal static class SmokeCheck
             });
             File.WriteAllBytes(Path.Combine(output,"personalized.plboard"),boardBytes);
             if(masterBefore!=System.Text.Json.JsonSerializer.Serialize(personal.Profile,ProfileJson.Options))throw new InvalidOperationException("Board generation mutated the master profile.");
-            File.WriteAllText(Path.Combine(output, "result.txt"), "PASS: launched release WPF; created, edited, moved and saved fictional vocabulary; assigned/cropped a library picture; saved/reopened; backup/restored; exported/imported with assets; verified all 411 library entries, search/category filtering and selection with retained filters; rendered all ten navigation sections and AMOLED preview. Verified 1/4/6 layout selection and persistence, larger layout labels; high contrast, larger labels, all four tile presets and transformed pictures, persisted preferences, original asset/profile preservation, reset and narrow editor rendering. Verified independent device high-contrast selection and generated both microSD configurations. Generated two actual Windows-voice WAVs and a personalized image/speech package, preserving the master profile. No audible speech or physical hardware exercised. Keyboard/display scaling require manual review.");
+            File.WriteAllText(Path.Combine(output, "result.txt"), "PASS: launched release WPF; created, edited, moved and saved fictional vocabulary; assigned/cropped a library picture; saved/reopened; backup/restored; exported/imported with assets; verified all 411 library entries, search/category filtering and selection with retained filters; rendered all ten navigation sections and AMOLED preview. Verified 1/4/6 layout selection and persistence, larger layout labels; high contrast, larger labels, all four tile presets and transformed pictures, persisted preferences, original asset/profile preservation, reset and narrow editor rendering. Verified independent device high-contrast selection and generated both microSD configurations. Verified board voice selection and save/reopen persistence. Generated two actual Windows-voice WAVs and a personalized image/speech package, preserving the master profile. No audible speech or physical hardware exercised. Keyboard/display scaling require manual review.");
             Application.Current.Shutdown(0);
         }
         catch (Exception ex) { File.WriteAllText(Path.Combine(output, "result.txt"), "FAIL: " + ex); Application.Current.Shutdown(1); }
