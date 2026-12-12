@@ -1,11 +1,11 @@
 # PlayLink Studio 0.1.0
 
-## Two watch models
+## Current device focus
 
-Studio device setup now offers **1.83-inch LCD** (16 MB flash) and **2.06-inch AMOLED** (32 MB flash). Choose the exact printed model before checking the USB device. Both models have separate pinned firmware 0.4.8 bundles. Home > Import board from PlayLink reads the connected watch into a new editable profile, keeping its pictures and recordings. First-time setup saves and verifies a complete device backup before installing PlayLink and starter speech. See [AMOLED setup](../docs/development/AMOLED-SETUP.md). Earlier milestone notes below may describe the LCD-only package.
+The **2.06-inch AMOLED** is the current development target and is selected by default. The 1.83-inch LCD firmware remains in the app as a **legacy maintenance** option for existing watches. Studio loads device choices from its pinned firmware catalog and selects the matching bundle for the model chosen. USB alone cannot identify the display or wiring. Future board firmware ships in the app when the catalog and app package are updated; see [firmware installer and packaging](../docs/development/STUDIO-FIRMWARE-INSTALLER.md) and [AMOLED setup](../docs/development/AMOLED-SETUP.md).
 
 
-Local-first Windows profile editor for The Ryann Project Of Florida Inc. **Built to Empower.** Studio is separate from the existing PlayLink Demo and includes an offline firmware installer for the supported 1.83-inch LCD board. Edited-profile USB synchronization remains unavailable.
+Local-first Windows profile editor for The Ryann Project Of Florida Inc. **Built to Empower.** Studio is separate from the existing PlayLink Demo and includes an offline firmware installer for catalogued PlayLink boards. Edited-profile USB synchronization remains unavailable.
 
 ## Launch
 
@@ -70,7 +70,7 @@ Firmware 0.4.2 adds **High contrast: ON/OFF** directly to watch Settings (press 
 
 ## Firmware setup and portable packaging
 
-Choose **Home > Set up or update PlayLink**. Update preserves settings and speech; new-device setup installs the bundled starter firmware after confirmation. Both require a verified full device backup before writing. Only Waveshare ESP32-S3-Touch-LCD-1.83 is supported. See [installer behavior, packaging and validation](../docs/development/STUDIO-FIRMWARE-INSTALLER.md). The packaged updater passed a full backup, same-version 0.4.1 reinstall, write verification and serial startup check on the supported board. Fresh setup has simulated-flash coverage; a blank-board physical test remains pending.
+Choose **Home > Set up or update PlayLink**. The 2.06-inch AMOLED is the current focus; the 1.83-inch LCD is listed for legacy maintenance. Select the exact model printed on the watch and Studio uses that model's firmware bundle. Update preserves settings and speech; new-device setup installs the bundled starter firmware after confirmation. Both require a verified full device backup before writing. See [installer behavior, packaging and validation](../docs/development/STUDIO-FIRMWARE-INSTALLER.md). Physical setup and hardware qualification remain separate from app checks.
 
 The current portable package contains firmware 0.4.2, ready for the user to test the update from 0.4.1. That new release has not been flashed during preparation.
 

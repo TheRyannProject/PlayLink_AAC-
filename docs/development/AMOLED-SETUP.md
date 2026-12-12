@@ -1,6 +1,6 @@
 # First-time setup: 2.06-inch AMOLED
 
-Select the model printed on the watch in Studio's Set up or update PlayLink window. The 1.83-inch LCD and 2.06-inch AMOLED use separate pinned firmware bundles. An ESP32 USB identifier alone does not identify the display or wiring. The connected 2.06-inch board was identified as ESP32-S3 with 8 MB embedded PSRAM and 32 MB flash.
+The **2.06-inch AMOLED is the current device focus** and Studio selects its firmware by default. The 1.83-inch LCD bundle remains catalogued only for legacy-device maintenance. Select the exact model printed on the watch in Set up or update PlayLink; USB identification alone cannot identify the display or wiring. The connected 2.06-inch board was identified as ESP32-S3 with 8 MB embedded PSRAM and 32 MB flash.
 
 Connect using a USB data cable, choose 2.06-inch AMOLED, Find devices, then Check device. For a factory device choose Set up a device and confirm replacement. Studio verifies a complete 32 MB backup before writing firmware, starter speech and initial settings. Keep USB connected until startup verification finishes. A full backup can take 5-15 minutes. Device backups remain private local files.
 

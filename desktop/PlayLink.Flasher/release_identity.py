@@ -1,4 +1,2 @@
-# Pinned offline firmware release manifest.
-MANIFEST_SHA256 = "4fe9f24bec51cf12d37cffb6b2c6fb02bd85b0ac29c914e6446f950e1449935d"
-
-AMOLED_MANIFEST_SHA256 = "911efb365e622d4c2074e87badddfb5fe3cce1c984a3b6bfe65c5988c494bede"
+# Pinned catalog of offline firmware releases bundled with Studio.
+CATALOG_SHA256 = "c1c3435b871c42dbd7cbaa76f7a6126a9d9591b92f065bc56a08e7c5ab3aa539"

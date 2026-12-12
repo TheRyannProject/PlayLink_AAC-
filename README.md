@@ -1,8 +1,8 @@
 # PlayLink
 
-## Two watch models
+## Current device focus
 
-Studio device setup supports the **1.83-inch LCD** (16 MB flash) and **2.06-inch AMOLED** (32 MB flash), with separate pinned firmware 0.4.10 bundles. Choose the exact printed model before checking the USB device. Home > Import board from PlayLink reads the connected watch into a new editable profile, keeping its pictures and recordings. First-time setup saves and verifies a complete device backup before installing PlayLink and starter speech. See [AMOLED setup](docs/development/AMOLED-SETUP.md). Earlier milestone notes below describe earlier releases.
+The **2.06-inch AMOLED** is the current development target. Studio opens with its matching firmware selected. A separate **1.83-inch LCD** bundle remains marked legacy for existing-device maintenance; it is not the product focus. Studio reads its device choices from a pinned firmware catalog, so a release can bundle several board-specific builds and select the matching build when someone chooses their printed device model. USB alone cannot identify a display or board wiring. Future device firmware is included when it is added to the catalog and a new Studio package is built. Home > Import board from PlayLink reads the connected watch into a new editable profile, keeping its pictures and recordings. First-time setup saves and verifies a complete device backup before installing PlayLink and starter speech. See [AMOLED setup](docs/development/AMOLED-SETUP.md). Earlier milestone notes below describe earlier releases.
 
 
 An offline picture-based communication prototype from **The Ryann Project**.
@@ -22,7 +22,7 @@ Our goal is an open-source communication ecosystem that families can adapt witho
 
 ## Current prototype
 
-Prepared firmware **0.4.6** targets **Waveshare ESP32-S3-Touch-LCD-1.83** only: 240 × 284 display, 16 MB flash and 8 MB PSRAM. Studio selects 1, 4 or 6 tiles per page and sends the layout over USB. Four tiles remains the default. People, I need, Let's play and Talk are the home categories. People includes Family and Friends.
+Firmware **0.4.10** has separate builds for the Waveshare 2.06-inch AMOLED (current focus) and 1.83-inch LCD (legacy maintenance). Studio selects 1, 4 or 6 tiles per page and sends the layout over USB. Four tiles remains the default. People, I need, Let's play and Talk are the home categories. People includes Family and Friends.
 
 Swipe left for another page and right to go back. Press BOOT normally after startup for Settings; press it again to return. PWR retains its power function. After 20 seconds without activity the screen turns off and the CPU can slow down; one touch wakes to Home without selecting a tile. This is standby, not deep sleep. Speech and held touches keep the device awake.
 

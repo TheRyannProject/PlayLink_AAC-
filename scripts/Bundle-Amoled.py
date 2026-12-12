@@ -1,5 +1,5 @@
 """Build a pinned Studio bundle from a completed AMOLED firmware build."""
-import hashlib,json,shutil,sys
+import hashlib,json,shutil,subprocess,sys
 from pathlib import Path
 build=Path(sys.argv[1]).resolve()
 out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -19,7 +19,5 @@ version=app[48:80].split(bytes([0]),1)[0].decode()
 manifest=dict(schemaVersion=1,version=version,boardId='waveshare-esp32-s3-touch-amoled-2.06',boardName='Waveshare ESP32-S3-Touch-AMOLED-2.06',chip='ESP32-S3',flashBytes=32*1024*1024,files=files)
 raw=(json.dumps(manifest,indent=2)+'\n').encode()
 (out/'manifest.json').write_bytes(raw);(assets/'manifest.json').write_bytes(raw)
-p=assets.parents[2]/'PlayLink.Flasher/release_identity.py'
-import re
-p.write_text(re.sub(r'AMOLED_MANIFEST_SHA256 = "[^"]+"','AMOLED_MANIFEST_SHA256 = "'+hashlib.sha256(raw).hexdigest()+'"',p.read_text()))
+subprocess.run([sys.executable,str(assets.parents[3]/'scripts/pin_firmware_catalog.py'),'waveshare-esp32-s3-touch-amoled-2.06'],check=True)
 print('Pinned AMOLED '+version+' bundle: '+str(out))

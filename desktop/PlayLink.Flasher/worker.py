@@ -12,7 +12,7 @@ import sys
 import threading
 import time
 import uuid
-from release_identity import MANIFEST_SHA256, AMOLED_MANIFEST_SHA256
+from release_identity import CATALOG_SHA256
 
 BOARD = 'waveshare-esp32-s3-touch-lcd-1.83'
 FLASH_BYTES = 16 * 1024 * 1024
@@ -61,12 +61,20 @@ def load_bundle(folder):
     raw = (folder / 'manifest.json').read_bytes()
     manifest = json.loads(raw)
     selected = manifest.get('boardId')
-    supported = {'waveshare-esp32-s3-touch-lcd-1.83': (MANIFEST_SHA256, 16 * 1024 * 1024),
-                 'waveshare-esp32-s3-touch-amoled-2.06': (AMOLED_MANIFEST_SHA256, 32 * 1024 * 1024)}
-    if selected not in supported or hashlib.sha256(raw).hexdigest() != supported[selected][0]:
+    catalog_raw = (folder.parent / 'firmware-catalog.json').read_bytes()
+    if hashlib.sha256(catalog_raw).hexdigest() != CATALOG_SHA256:
+        raise ValueError('The firmware catalog is damaged or is not the bundled release. Re-extract the complete app download.')
+    catalog = json.loads(catalog_raw)
+    if catalog.get('schemaVersion') != 1:
+        raise ValueError('Unsupported firmware catalog version.')
+    entries = {item['boardId']: item for item in catalog.get('devices', [])}
+    entry = entries.get(selected)
+    if (entry is None or folder.name != entry.get('directory') or
+            hashlib.sha256(raw).hexdigest() != entry.get('manifestSha256')):
         raise ValueError('The firmware manifest is damaged or is not the bundled release. Re-extract the complete app download.')
-    BOARD, FLASH_BYTES = selected, supported[selected][1]
-    if manifest['boardId'] != BOARD or manifest['chip'] != 'ESP32-S3' or manifest['flashBytes'] != FLASH_BYTES:
+    BOARD, FLASH_BYTES = selected, entry['flashBytes']
+    if (manifest['boardId'] != BOARD or manifest['chip'] != entry['chip'] or
+            manifest['flashBytes'] != FLASH_BYTES):
         raise ValueError('Unsupported firmware bundle.')
     if len(manifest['files']) != len(LAYOUT): raise ValueError('Incomplete firmware bundle.')
     seen = set()

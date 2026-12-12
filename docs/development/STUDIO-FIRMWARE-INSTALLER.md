@@ -1,6 +1,6 @@
 # In-app device setup
 
-Home > **Set up or update PlayLink** opens the offline installer. The supported target is the Waveshare ESP32-S3-Touch-LCD-1.83 with 16 MB flash and 8 MB embedded PSRAM. Other ESP32 boards, the pocket prototype, and AMOLED variants are not supported. The user confirms the printed board model because chip detection cannot establish wiring or display type.
+Home > **Set up or update PlayLink** opens the offline installer. The current target is the Waveshare ESP32-S3-Touch-AMOLED-2.06 with 32 MB flash and 8 MB embedded PSRAM. The 1.83-inch LCD bundle is retained as a legacy maintenance option. Studio reads model choices from `Assets/firmware-catalog.json`, opens with its `defaultBoardId`, and selects the matching firmware folder as soon as a model is chosen. The user confirms the printed board model because USB chip detection cannot establish wiring or display type.
 
 **Update my PlayLink** writes only the application partition, retaining settings and bundled speech. It is enabled only when the installed PlayLink descriptor, bootloader, partition table and speech match the bundled layout. **Set up a device** installs the bootloader, partition table, application and starter speech, and resets the settings region. Setup requires an explicit replacement checkbox. Neither flow transfers an edited Studio profile.
 
@@ -8,7 +8,13 @@ The package includes firmware 0.4.4, a self-contained .NET 10 Windows x64 applic
 
 ## Integrity and recovery
 
-The helper verifies the pinned manifest SHA-256 and every binary hash before opening the device, then checks chip, flash capacity, embedded PSRAM, secure boot and encryption state. It refuses unsupported secure devices. Each installation rechecks the inspected device MAC before proceeding.
+The helper verifies the pinned catalog, selected manifest and every binary hash before opening the device, then checks chip, flash capacity, embedded PSRAM, secure boot and encryption state. It refuses unsupported secure devices. Each installation rechecks the inspected device MAC before proceeding.
+
+## Adding a future device
+
+Each app release is offline and contains the firmware bundles listed in `desktop/PlayLink.Studio/Assets/firmware-catalog.json` when it is packaged. Adding a firmware build to the repository does not update app downloads already in users' hands; publish a new Studio package to distribute it.
+
+For a new board, add its pinned manifest and binaries under a dedicated `Assets/Firmware-<model>` folder, add its board ID, folder, display label, chip, flash size and manifest SHA-256 to the catalog, and update `defaultBoardId` when it becomes the main target. Add the device's flashing layout to the installer if its partition offsets differ. Run `scripts/pin_firmware_catalog.py <board-id>` after updating a listed bundle; this refreshes the catalog hash embedded in Studio and the flasher. Package with `-AdditionalFirmwareFolders @{ '<board-id>' = '<build-output-folder>' }`. The packager checks every catalog entry and includes each one. New hardware still needs model-specific build and physical validation.
 
 Every installation creates a unique backup/log folder under Studio's DeviceBackups directory. A complete 16 MB flash backup must pass the device's full-flash MD5 comparison and be durably saved before any write. Partial files never authorize writing. Backup reads can reconnect twice after transient errors, checking device identity again; repeated failure stops before writing. Cancel works during preparation and backup. Once writing begins, the app disables cancellation and closing the setup window.
 

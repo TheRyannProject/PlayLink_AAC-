@@ -14,9 +14,11 @@ public sealed class FirmwareSetupWindow : Window
     private sealed record Port(string Name,string Label) { public override string ToString()=>Label; }
     private readonly FirmwareInstaller installer=new();
     private readonly string storage;
-    private readonly ComboBox models=new() { MinWidth=320, ItemsSource=new[] { "PlayLink 1.83-inch LCD", "PlayLink 2.06-inch AMOLED" }, SelectedIndex=0 };
-    private string BoardId => models.SelectedIndex==1?"waveshare-esp32-s3-touch-amoled-2.06":"waveshare-esp32-s3-touch-lcd-1.83";
-    private string BundlePath => models.SelectedIndex==1?Path.Combine(AppContext.BaseDirectory,"Assets","Firmware-Amoled"):FirmwareInstaller.BundlePath;
+    private readonly ComboBox models=new() { MinWidth=320 };
+    private string AssetsPath=>Path.Combine(AppContext.BaseDirectory,"Assets");
+    private FirmwareTarget SelectedFirmware=>models.SelectedItem as FirmwareTarget??throw new InvalidOperationException("Choose the model printed on your watch.");
+    private string BoardId=>SelectedFirmware.BoardId;
+    private string BundlePath=>Path.Combine(AssetsPath,SelectedFirmware.Directory);
     private readonly ComboBox ports=new() { MinWidth=320 };
     private readonly TextBlock deviceInfo=new() { Text="Connect PlayLink with a USB data cable, then check the device.", Margin=new(0,8,0,14) };
     private readonly TextBlock status=new() { Text="1. Connect your PlayLink",FontSize=20,FontWeight=FontWeights.SemiBold,Margin=new(0,14,0,10) };
@@ -38,10 +40,13 @@ public sealed class FirmwareSetupWindow : Window
     {
         Owner=owner;Title="Set up or update PlayLink";Width=820;Height=900;MinWidth=680;MinHeight=650;WindowStartupLocation=WindowStartupLocation.CenterOwner;
         storage=Path.Combine(dataRoot,"DeviceBackups");
+        var catalog=FirmwareCatalog.Load(AssetsPath);
+        models.ItemsSource=catalog.Targets;
+        models.SelectedItem=catalog.Targets.Single(x=>x.BoardId==catalog.DefaultBoardId);
         var content=new StackPanel { Margin=new(26) };
         void Text(string text,int size=14)=>content.Children.Add(new TextBlock { Text=text,FontSize=size,Margin=new(0,0,0,10) });
         Text("Set up or update PlayLink",26);
-        Text("Choose the model printed on your watch. USB alone cannot identify its screen.");
+        Text("Choose the model printed on your watch. The matching firmware is selected automatically. USB alone cannot identify the screen.");
         content.Children.Add(models);
         content.Children.Add(ports);content.Children.Add(Row(refresh,check));content.Children.Add(deviceInfo);content.Children.Add(board);
         Text("2. Choose what to do",18);content.Children.Add(update);content.Children.Add(setup);content.Children.Add(replacement);
@@ -64,7 +69,8 @@ public sealed class FirmwareSetupWindow : Window
     internal async Task CheckForSmoke(string portName,bool amoled=false)
     {
         await InitialScan;
-        models.SelectedIndex=amoled?1:0;
+        var boardId=amoled?"waveshare-esp32-s3-touch-amoled-2.06":"waveshare-esp32-s3-touch-lcd-1.83";
+        models.SelectedItem=models.Items.Cast<FirmwareTarget>().Single(x=>x.BoardId==boardId);
         ports.SelectedItem=ports.Items.Cast<Port>().Single(x=>x.Name==portName);
         await CheckDevice();
         if(inspected is null) throw new InvalidOperationException("Installer inspection did not complete: "+result.Text);

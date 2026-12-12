@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "defaultBoardId": "waveshare-esp32-s3-touch-amoled-2.06",
+  "devices": [
+    {
+      "boardId": "waveshare-esp32-s3-touch-amoled-2.06",
+      "directory": "Firmware-Amoled",
+      "manifestSha256": "911efb365e622d4c2074e87badddfb5fe3cce1c984a3b6bfe65c5988c494bede",
+      "chip": "ESP32-S3",
+      "flashBytes": 33554432,
+      "label": "2.06-inch AMOLED (current)"
+    },
+    {
+      "boardId": "waveshare-esp32-s3-touch-lcd-1.83",
+      "directory": "Firmware",
+      "manifestSha256": "4fe9f24bec51cf12d37cffb6b2c6fb02bd85b0ac29c914e6446f950e1449935d",
+      "chip": "ESP32-S3",
+      "flashBytes": 16777216,
+      "label": "1.83-inch LCD (legacy)"
+    }
+  ]
+}
