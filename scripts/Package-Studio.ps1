@@ -35,7 +35,7 @@ foreach($device in $catalog.devices) {
 }
 & $DotNet restore "$repo/desktop/PlayLink.Studio/PlayLink.Studio.csproj" --runtime win-x64 --configfile "$repo/desktop/NuGet.Config" -m:1 /p:SelfContained=true /p:RuntimeFrameworkVersion=10.0.15
 if($LASTEXITCODE){throw 'Runtime restore failed'}
-& $DotNet publish "$repo/desktop/PlayLink.Studio/PlayLink.Studio.csproj" --no-restore -c Release -r win-x64 --self-contained true -o $output -m:1 /p:RuntimeFrameworkVersion=10.0.15 /p:UseSharedCompilation=false
+& $DotNet publish "$repo/desktop/PlayLink.Studio/PlayLink.Studio.csproj" --no-restore -c Release -r win-x64 --self-contained true -o $output -m:1 /p:RuntimeFrameworkVersion=10.0.15 /p:UseSharedCompilation=false /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:DebugType=None
 if($LASTEXITCODE){throw 'Studio publish failed'}
 # Incremental publishes can leave the platform-neutral System.Speech stub in
 # the output. Ship the Windows runtime asset selected by NuGet, and verify it.
